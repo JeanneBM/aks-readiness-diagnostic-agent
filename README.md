@@ -4,6 +4,16 @@
 
 I compare explicit rules (A1), one model request (C1), and a rules-to-model cascade (H) on exactly the same recorded evidence. The question is whether a model improves diagnosis or explanation enough to justify its latency, cost and failure modes. Recommendations are displayed as text and never executed.
 
+## Latest result: GPT-4.1 and a stronger frozen script
+
+On 60 newly prepared laboratory cases, GPT-4.1 classified **58/60 correctly versus 22/60 for A2**. Correct cause plus the frozen citation rubric was 42/60 versus 2/60. The model made two unjustified specific diagnoses on controls; A2 made none. The original decision rule returned **`NO_STRONG_ADVANTAGE`**.
+
+The corpus was prepared by a separate AI agent after the implementation freeze. Native HTTP requests were captured, but Kubernetes status was simulated and framework logs were emulated. Audit found that even the intended known-format cohort changed the status/probe/log representations expected by A2. Shared templates also prevent independent-incident inference. **This shows tolerance of format drift in this laboratory test; it does not establish LLM necessity or a confirmatory win over a well-matched script.**
+
+[Phase 3 result and preparation audit](eval/2026-11-30-phase3-lab/REPORT.md) · [Aggregate metrics](eval/2026-11-30-phase3-lab/summary.json) · [Frozen study protocol](experiments/phase3_readiness/PROTOCOL.md)
+
+## Original development pilot
+
 | Development pilot | Correct attempts | Provider failures | Model calls |
 | --- | ---: | ---: | ---: |
 | A1 — rules | 24/24 | 0 | 0 |
@@ -59,9 +69,9 @@ python tools/rescore_recorded_pilot.py --output .local/review/rubric-v2.json
 
 The original evidence, labels and result files remain unchanged. New model recommendations use fixed, read-only templates, while dynamic strict schemas restrict citation IDs to the current bundle. Summary and uncertainty text remain untrusted model output.
 
-## Phase 2: is a model suitable at all? (preregistered, not yet run)
+## Phase 2: completed development suitability study
 
-The first pilot could not answer the question this repository exists for, because every recorded case matched the rules' patterns and H never consulted the model. [docs/phase-2-protocol.md](docs/phase-2-protocol.md) preregisters a 13-case matrix in three cohorts, with the decision rule committed before any recording or model request:
+The first pilot could not answer the question this repository exists for, because every recorded case matched the rules' patterns and H never consulted the model. Phase 2 was subsequently recorded in kind and replayed with gpt-4.1-nano on 30 November 2026. [docs/phase-2-protocol.md](docs/phase-2-protocol.md) preregisters a 13-case matrix in three cohorts, with the decision rule committed before any recording or model request:
 
 | Cohort | Cases | What the evidence looks like | Expected A1 | What the model must do |
 | --- | ---: | --- | --- | --- |
@@ -77,6 +87,18 @@ readiness-agent evaluate --cases data/dev-phase2-synthetic --variants A1 --outpu
 
 A1 solves 3 of 3 in-pattern cases, abstains on all 6 out-of-pattern cases and abstains correctly on all 4 controls. That is the floor the model is measured against.
 
+The completed 13-case development replay produced:
+
+| Variant | Majority-correct cases | Provider errors | Model calls |
+| --- | ---: | ---: | ---: |
+| A1 | 7/13 | 0 | 0 |
+| C1 — gpt-4.1-nano | 9/13 | 0 | 39 |
+| H | 10/13 | 0 | 30 |
+
+The gate returned **`NOT_SUITABLE`**: both model variants made risky conclusions on 2/4 controls, exceeding the allowed maximum of one. An earlier run was `INCONCLUSIVE` after 43 HTTP 429 failures across 69 model calls; increasing pacing to 15 seconds removed provider errors. The final run improved coverage but did not meet the safety criterion. It is a small development study, with model/runtime configuration selected after recording, not independent held-out confirmation. The [free kind recording](https://github.com/JeanneBM/aks-readiness-diagnostic-agent/actions/runs/46390901884) is available through GitHub Actions; full local model results remain privately retained.
+
+A2 then incorporated the already inspected Go JSON/Node formats and solved all 13 recorded phase-2 cases on development review. Phase 3 tested that new comparator on fresh laboratory data, with the limitations reported above.
+
 ## Run and inspect
 
 - [Local recorder and cleanup](docs/local-lab.md): dedicated kind lab, not Azure provisioning.
@@ -85,7 +107,7 @@ A1 solves 3 of 3 in-pattern cases, abstains on all 6 out-of-pattern cases and ab
 - [Security](docs/security.md): collector RBAC, CodeQL, Trivy and authorization checks.
 - [GitHub recording workflow](docs/github-actions-pilot.md): eight real development recordings and A1 replay.
 - [Phase 2 protocol](docs/phase-2-protocol.md): preregistered LLM-suitability matrix, thresholds and limits.
-- [Phase 3 preparation](experiments/phase3_readiness/PROTOCOL.md): stronger A2 script and a frozen comparison on 60 independently prepared incidents; no phase-3 model result exists.
+- [Phase 3 result](eval/2026-11-30-phase3-lab/REPORT.md): completed frozen A2/GPT-4.1 laboratory comparison, original negative gate and preparation audit.
 
 ## Boundaries
 
