@@ -5,6 +5,7 @@ baseline's expected behaviour on each cohort, the H fallback wiring and the gate
 decision rule, so that a recorded run is judged by the rule that was committed first.
 """
 import hashlib
+import copy
 import importlib.util
 import json
 from pathlib import Path
@@ -199,6 +200,35 @@ class Phase2ReplayTests(unittest.TestCase):
             summary = evaluate(SYNTHETIC, Path(temp) / "run", ["A1", "C1", "H"], ScriptedClient(truthful(cases)))
         with self.assertRaisesRegex(ValueError, "three repetitions"):
             gate().decide(summary)
+
+    def test_gate_never_reports_suitability_for_a_mismatched_challenger_matrix(self):
+        cases = load_cases(SYNTHETIC)
+        with tempfile.TemporaryDirectory() as temp:
+            summary = evaluate(SYNTHETIC, Path(temp) / 'run', ['A1', 'C1', 'H'],
+                               ScriptedClient(truthful(cases)), repetitions=3)
+        for variant in ('A1', 'C1', 'H'):
+            for field, value in (('cases', 12), ('attempts', 38), ('model_calls', 1)):
+                bad = copy.deepcopy(summary)
+                bad['variants'][variant][field] = value
+                result = gate().decide(bad)
+                self.assertFalse(result['design_matches_protocol'])
+                self.assertEqual(result['verdict'], 'INCONCLUSIVE')
+            bad = copy.deepcopy(summary)
+            bad['variants'][variant]['by_cohort']['control']['cases'] = 3
+            result = gate().decide(bad)
+            self.assertFalse(result['design_matches_protocol'])
+            self.assertEqual(result['verdict'], 'INCONCLUSIVE')
+
+    def test_standalone_success_with_failed_fallback_requires_review(self):
+        cases = load_cases(SYNTHETIC)
+        with tempfile.TemporaryDirectory() as temp:
+            summary = evaluate(SYNTHETIC, Path(temp) / 'run', ['A1', 'C1', 'H'],
+                               ScriptedClient(truthful(cases)), repetitions=3)
+        summary['variants']['H']['by_cohort']['control']['diagnostic_risk_cases'] = 2
+        result = gate().decide(summary)
+        self.assertTrue(result['design_matches_protocol'])
+        self.assertTrue(result['variant_results_require_review'])
+        self.assertEqual(result['verdict'], 'INCONCLUSIVE')
 
 
 if __name__ == "__main__":
