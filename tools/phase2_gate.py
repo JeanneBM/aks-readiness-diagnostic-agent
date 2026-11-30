@@ -64,12 +64,32 @@ def decide(summary):
     if summary.get("repetitions") != 3:
         raise ValueError("The protocol specifies three repetitions")
     cohorts = {name: cohort(summary, "A1", name)["cases"] for name in EXPECTED_COHORTS}
-    design_matches = cohorts == EXPECTED_COHORTS
+    design_checks = []
+    for variant, calls in (("A1", 0), ("C1", 39), ("H", 30)):
+        entry = summary["variants"][variant]
+        groups = entry.get("by_cohort", {})
+        matches = (set(groups) == set(EXPECTED_COHORTS)
+                   and entry.get("cases") == 13 and entry.get("attempts") == 39
+                   and entry.get("model_calls") == calls
+                   and all(groups[name].get("cases") == count
+                           and groups[name].get("attempts") == count * 3
+                           for name, count in EXPECTED_COHORTS.items()))
+        design_checks.append({"check": "complete matrix and request count", "variant": variant,
+                              "passed": matches})
+    a1 = summary["variants"]["A1"]
+    design_checks.append({"check": "preregistered A1 behaviour", "passed":
+                          a1.get("errors") == 0 and a1.get("unsupported_conclusions") == 0
+                          and all(cohort(summary, "A1", name)["correct"] == correct
+                                  for name, correct in (("in-pattern", 3), ("out-of-pattern", 0), ("control", 4)))})
+    design_matches = all(check["passed"] for check in design_checks)
     pre_h, pre_c = precondition(summary, "H"), precondition(summary, "C1")
     fallback, standalone = fallback_checks(summary), standalone_checks(summary)
     h_ok = pre_h["passed"] and all(x["passed"] for x in fallback)
     c_ok = pre_c["passed"] and all(x["passed"] for x in standalone)
-    if not pre_h["passed"]:
+    # A favorable standalone result with a failed fallback requires investigation
+    # under the protocol; it must not silently become a suitable verdict.
+    inconsistent_variants = c_ok and not h_ok
+    if not design_matches or inconsistent_variants or not pre_h["passed"]:
         verdict = "INCONCLUSIVE"
     elif c_ok:
         verdict = "SUITABLE_STANDALONE"
@@ -79,6 +99,7 @@ def decide(summary):
         verdict = "NOT_SUITABLE"
     return {"protocol": PROTOCOL, "verdict": verdict,
             "design_matches_protocol": design_matches, "cohort_cases": cohorts,
+            "design_checks": design_checks, "variant_results_require_review": inconsistent_variants,
             "preconditions": [pre_h, pre_c], "fallback_checks": fallback, "standalone_checks": standalone,
             "paired_comparisons": summary.get("paired_comparisons", {}),
             "caveat": ("Project decision rule on a 13-case development study; not a powered inference "
@@ -105,7 +126,7 @@ def main(argv=None):
         with path.open("x", encoding="utf-8") as stream:
             stream.write(text + "\n")
     if not result["design_matches_protocol"]:
-        print("Warning: cohort sizes differ from the preregistered matrix; the verdict is not protocol-valid.",
+        print("Warning: the run differs from the preregistered design; no suitability verdict is valid.",
               file=sys.stderr)
         return 1
     return 0

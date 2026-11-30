@@ -3,6 +3,14 @@ name: Readiness kind phase 2
 # cluster and replays A1 for free. The paid A1/C1/H run and the decision gate execute only
 # when the dispatcher sets allow_model_calls=true AND the three provider secrets exist.
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/kind-phase2.yml'
+      - 'src/**'
+      - 'tools/**'
+      - 'lab/**'
+      - 'tests/**'
+      - 'pyproject.toml'
   workflow_dispatch:
     inputs:
       allow_model_calls:
@@ -10,7 +18,7 @@ on:
         type: boolean
         default: false
       freeze_manifest:
-        description: "Repository path of the development freeze (schema 2) to enforce; empty = no manifest"
+        description: "Required for paid runs: committed development freeze with model config (schema 2)"
         type: string
         default: ""
 
@@ -56,6 +64,8 @@ jobs:
           kubectl version --client -o json > .local/diagnostics/kubectl-version.json
       - name: Offline regression checks
         run: python -m unittest discover -s tests -v
+      - name: Freeze the implementation before recording (no model)
+        run: readiness-agent freeze --cases data/dev-phase2-synthetic --output .local/freezes/implementation.json
       - name: Record the 13-case phase-2 matrix
         run: |
           set -o pipefail
@@ -63,7 +73,7 @@ jobs:
       - name: Replay A1 three times per case (no model)
         run: |
           set -o pipefail
-          python tools/run_local_lab.py pilot --cases .local/recordings/phase2-001 --output .local/runs/phase2-a1-001 --variants A1 --repetitions 3 2>&1 | tee .local/diagnostics/pilot-a1.log
+          readiness-agent evaluate --cases .local/recordings/phase2-001 --output .local/runs/phase2-a1-001 --variants A1 --repetitions 3 --implementation-manifest .local/freezes/implementation.json 2>&1 | tee .local/diagnostics/pilot-a1.log
       - name: Verify the recording matches the preregistered design
         run: |
           python - <<'PY'
@@ -98,8 +108,13 @@ jobs:
           HAS_KEY: ${{ secrets.READINESS_API_KEY != '' }}
           HAS_MODEL: ${{ secrets.READINESS_MODEL != '' }}
           ALLOW: ${{ inputs.allow_model_calls }}
+          FREEZE: ${{ inputs.freeze_manifest }}
+          EVENT: ${{ github.event_name }}
         run: |
-          if [ "$ALLOW" = "true" ] && [ "$HAS_ENDPOINT" = "true" ] && [ "$HAS_KEY" = "true" ] && [ "$HAS_MODEL" = "true" ]; then
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$ALLOW" = "true" ]; then
+            test "$HAS_ENDPOINT" = "true" && test "$HAS_KEY" = "true" && test "$HAS_MODEL" = "true" || { echo "Requested paid replay is missing provider secrets" >&2; exit 1; }
+            test -n "$FREEZE" && test -f "$FREEZE" || { echo "Requested paid replay needs a committed freeze manifest" >&2; exit 1; }
+            git ls-files --error-unmatch -- "$FREEZE" >/dev/null
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -119,10 +134,15 @@ jobs:
           FREEZE: ${{ inputs.freeze_manifest }}
         run: |
           set -o pipefail
-          MANIFEST=()
-          if [ -n "$FREEZE" ]; then MANIFEST=(--manifest "$FREEZE"); fi
+          set +e
           readiness-agent evaluate --cases .local/recordings/phase2-001 --output .local/runs/phase2-paired-001 \
-            --variants A1,C1,H --repetitions 3 --allow-model-calls "${MANIFEST[@]}" 2>&1 | tee .local/diagnostics/pilot-paired.log || true
+            --variants A1,C1,H --repetitions 3 --allow-model-calls --implementation-manifest "$FREEZE" 2>&1 | tee .local/diagnostics/pilot-paired.log
+          REPLAY_STATUS=${PIPESTATUS[0]}
+          set -e
+          # Exit 1 preserves completed attempts with provider/contract errors for the gate.
+          # Setup errors (2), crashes and missing summaries must fail the workflow.
+          if [ "$REPLAY_STATUS" -gt 1 ]; then exit "$REPLAY_STATUS"; fi
+          test -f .local/runs/phase2-paired-001/summary.json
           python tools/phase2_gate.py --run .local/runs/phase2-paired-001 --output .local/runs/phase2-paired-001/gate.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Preserve cluster diagnostics
         if: always()
@@ -141,6 +161,7 @@ jobs:
             .local/recordings/
             .local/runs/
             .local/diagnostics/
+            .local/freezes/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 30

@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from readiness_agent.baseline import diagnose
-from readiness_agent.evaluation import load_cases, source_digest, validate_manifest
+from readiness_agent.evaluation import evaluate, fingerprint, load_cases, source_digest, validate_manifest
 from readiness_agent.llm import ModelClient, schema_for_bundle
 from readiness_agent.models import Bundle, RECOMMENDATIONS
 from tools.rescore_recorded_pilot import rescore
@@ -15,6 +15,43 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReviewFixTests(unittest.TestCase):
+    def test_prior_implementation_freeze_accepts_new_recording_and_preserves_both_datasets(self):
+        cases = ROOT / 'data/recorded-dev/2026-11-02-kind'
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            frozen = fingerprint(ROOT / 'data/dev')
+            manifest = temp / 'freeze.json'
+            manifest.write_text(json.dumps(frozen))
+            # Full development freezes remain byte-exact for the original dataset.
+            with self.assertRaises(ValueError):
+                evaluate(cases, temp / 'strict', ['A1'], manifest=manifest)
+            result = evaluate(cases, temp / 'recorded', ['A1'], implementation_manifest=manifest)
+            self.assertEqual(result['variants']['A1']['correct'], 8)
+            prior = json.loads((temp / 'recorded/preregistration.json').read_text())
+            current = json.loads((temp / 'recorded/manifest.json').read_text())
+            self.assertEqual(prior, frozen)
+            self.assertEqual(prior['code'], current['code'])
+            self.assertNotEqual(prior['data'], current['data'])
+            self.assertEqual(json.loads((temp / 'recorded/run.json').read_text())['manifest_scope'], 'implementation')
+            for field in ('python', 'prompt_sha256', 'model_config', 'code'):
+                changed = {**frozen, field: 'drift'}
+                manifest.write_text(json.dumps(changed))
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    evaluate(cases, temp / 'blocked', ['A1'], implementation_manifest=manifest)
+                self.assertFalse((temp / 'blocked').exists())
+
+    def test_implementation_scope_cannot_be_used_on_synthetic_data_or_with_full_manifest(self):
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            manifest = temp / 'freeze.json'
+            manifest.write_text(json.dumps(fingerprint(ROOT / 'data/dev')))
+            with self.assertRaisesRegex(ValueError, 'completed recorded'):
+                evaluate(ROOT / 'data/dev', temp / 'out', ['A1'], implementation_manifest=manifest)
+            with self.assertRaisesRegex(ValueError, 'not both'):
+                evaluate(ROOT / 'data/dev', temp / 'out', ['A1'], manifest=manifest,
+                         implementation_manifest=manifest)
+            self.assertFalse((temp / 'out').exists())
+
     def test_source_hash_is_independent_of_newlines_but_detects_code_change(self):
         with tempfile.TemporaryDirectory() as temp:
             a, b, c = [Path(temp) / x for x in ('lf.py', 'crlf.py', 'changed.py')]

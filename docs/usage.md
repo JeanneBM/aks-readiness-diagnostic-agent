@@ -49,6 +49,20 @@ python -m readiness_agent.cli evaluate --cases data/dev --variants A1 --manifest
 
 For model runs, freeze with --include-model-config. Schema-2 manifests separate dataset identity from the frozen implementation. Held-out replay uses the earlier development manifest: code, prompt, runtime and model settings must match, while new dataset hashes are recorded separately. Development replay still requires full equality. Old schema-1 manifests must be regenerated. This detects drift, not independent authorship or chronology.
 
+For phase 2, freeze **before recording** with `--cases data/dev-phase2-synthetic` (and
+`--include-model-config` for the paid run). Commit that freeze before making requests.
+Use `evaluate --implementation-manifest <freeze>` on the completed recorded development
+dataset. This checks the frozen code, prompt, schema, Python patch version and model
+configuration, preserves the prior freeze as `preregistration.json`, and records exact
+new data hashes in `manifest.json`. It requires a completed `recording.json`; it does
+not accept synthetic fixtures or bypass held-out requirements. `--manifest` still checks
+the entire original dataset and is mutually exclusive with `--implementation-manifest`.
+
+The kind phase-2 workflow runs the free recorder and A1 replay on relevant pull requests.
+Paid execution remains manual (`workflow_dispatch`, `allow_model_calls=true`) and requires
+all provider secrets plus a committed model-config freeze. Missing prerequisites or setup
+errors fail the workflow; completed model attempts with errors are preserved for the gate.
+
 ## Optional cluster collection
 
 Install kubectl and use a disposable cluster you are authorized to inspect. The context is explicit and the tool never switches your current context.

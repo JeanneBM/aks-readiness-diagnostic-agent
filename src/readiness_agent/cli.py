@@ -31,7 +31,10 @@ def main(argv=None):
     ev.add_argument("--output", required=True)
     ev.add_argument("--variants", default="A1")
     ev.add_argument("--allow-model-calls", action="store_true")
-    ev.add_argument("--manifest")
+    manifests = ev.add_mutually_exclusive_group()
+    manifests.add_argument("--manifest")
+    manifests.add_argument("--implementation-manifest",
+                           help="Prior development freeze: enforce code/runtime/model on new recorded development data")
     ev.add_argument("--repetitions", type=int, default=1)
     freeze = sub.add_parser("freeze")
     freeze.add_argument("--cases", default="data/dev")
@@ -62,7 +65,8 @@ def main(argv=None):
                     raise ValueError("Use --allow-model-calls for chargeable provider requests")
                 client = ModelClient.from_env()
             if args.command == "evaluate":
-                result = evaluate(args.cases, args.output, variants, client, args.manifest, args.repetitions)
+                result = evaluate(args.cases, args.output, variants, client, args.manifest, args.repetitions,
+                                  implementation_manifest=args.implementation_manifest)
                 print(json.dumps(result, indent=2))
                 return 1 if any(x["errors"] for x in result["variants"].values()) else 0
             bundle = load_bundle(args.bundle)

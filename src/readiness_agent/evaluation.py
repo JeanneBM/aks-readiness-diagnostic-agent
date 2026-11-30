@@ -146,7 +146,8 @@ def model_configuration(client):
             **getattr(client, "request_settings", {"temperature": 0, "max_tokens": 700})}
 
 
-def evaluate(cases_path, output, variants, client=None, manifest=None, repetitions=1):
+def evaluate(cases_path, output, variants, client=None, manifest=None, repetitions=1,
+             implementation_manifest=None):
     if not variants or len(variants) != len(set(variants)) or not set(variants) <= {"A1", "C1", "H"}:
         raise ValueError("Select distinct variants A1, C1 or H")
     if type(repetitions) is not int or not 1 <= repetitions <= 10:
@@ -156,10 +157,20 @@ def evaluate(cases_path, output, variants, client=None, manifest=None, repetitio
     cases = load_cases(cases_path)
     held_out = cases[0][2]["split"] == "held-out"
     current = fingerprint(Path(cases_path), model_configuration(client))
-    frozen = json.loads(Path(manifest).read_text(encoding="utf-8")) if manifest else None
+    if manifest and implementation_manifest:
+        raise ValueError("Choose a dataset manifest or an implementation manifest, not both")
+    freeze_path = manifest or implementation_manifest
+    frozen = json.loads(Path(freeze_path).read_text(encoding="utf-8")) if freeze_path else None
+    if implementation_manifest:
+        recording = Path(cases_path) / "recording.json"
+        if held_out or not recording.is_file():
+            raise ValueError("Implementation-only replay requires completed recorded development cases")
+        # load_cases has already rejected incomplete recordings. This scope freezes the
+        # implementation before recording while retaining the new dataset's exact hashes.
+        validate_manifest(frozen, current, held_out=True)
     if held_out and frozen is None:
         raise ValueError("Held-out runs require the prior development freeze")
-    if frozen is not None:
+    if frozen is not None and not implementation_manifest:
         validate_manifest(frozen, current, held_out)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
@@ -169,6 +180,7 @@ def evaluate(cases_path, output, variants, client=None, manifest=None, repetitio
     if frozen is not None:
         save("preregistration.json", frozen)
     save("run.json", {"variants": variants, "repetitions": repetitions, "split": cases[0][2]["split"],
+                      "manifest_scope": "implementation" if implementation_manifest else "full",
                       "aggregation": "absolute majority of all attempts per case; errors remain in denominator"})
     rows = []
     for case_id, bundle, truth in cases:

@@ -86,6 +86,20 @@ A `NOT_SUITABLE` result is published with the same prominence as a positive one.
 - A second model is a second named run under the same protocol, never a replacement chosen after comparing results. The first pilot's `gpt-4.1-nano` is eligible; its 3-of-8 standalone result on in-pattern cases is a reason to expect C1 to fail there, not a reason to exclude it.
 - Order of operations: merge this protocol → commit a schema-2 freeze of code, prompt and schema → record the matrix in kind → replay A1 three times (free) and commit the recording → one paid run with `--variants A1,C1,H --repetitions 3 --manifest <freeze>` → run the gate → commit results, gate output and provenance unchanged.
 
+## Operational clarification, 30 November 2026 (before phase-2 recording)
+
+The earlier development freeze is supplied through `--implementation-manifest`, because
+the real recording cannot have the synthetic development dataset's byte hashes. The
+implementation/runtime/model checks remain strict; both dataset identities are preserved.
+Relevant pull requests run recording and A1 without any model requests. A paid workflow
+requires the explicit dispatch flag, provider secrets and a committed model-config freeze.
+
+The gate now checks complete cohort sizes, attempt counts and expected model-call counts
+for **all three variants**, together with the preregistered A1 behaviour. An incomplete
+design returns `INCONCLUSIVE`, never suitability. C1 success with failed H criteria is
+also `INCONCLUSIVE` pending investigation, as required by the recording-fault clause above.
+These are validation repairs; the matrix and numeric suitability thresholds are unchanged.
+
 ## What this cannot establish
 
 - **Not held-out.** The author of the Node lab and the go-json profile had read the baseline. The log vocabulary follows common conventions and was not tuned against the regexes, but that is a claim, not a control. An independent cohort authored without reading `baseline.py` is still required before any generalization claim.
