@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "study": "phase3-ai-authored-native-process-laboratory",
+  "date": "2026-11-30",
+  "interpretation_status": "DESCRIPTIVE_ONLY",
+  "evaluated_source_revision": "e0653aa2003b6dcb325b4cabdf60858541593a76",
+  "original_gate": {
+    "verdict": "NO_STRONG_ADVANTAGE",
+    "cohorts": {
+      "control": 20,
+      "out-of-pattern": 20,
+      "in-pattern": 20
+    },
+    "variants": {
+      "A2": {
+        "cases": 60,
+        "cause_correct": 22,
+        "supported_correct": 2,
+        "wrong_or_invalid_conclusions": 0,
+        "citation_gaps": 58,
+        "provider_errors": 0
+      },
+      "C1": {
+        "cases": 60,
+        "cause_correct": 58,
+        "supported_correct": 42,
+        "wrong_or_invalid_conclusions": 2,
+        "citation_gaps": 18,
+        "provider_errors": 0
+      }
+    },
+    "supported_accuracy_gain_pp": 66.66666666666666,
+    "paired_supported_correctness": {
+      "a2_only_correct": 0,
+      "c1_only_correct": 40,
+      "exact_mcnemar_p": 1.8189894035458565e-12
+    },
+    "checks": {
+      "provider_available": true,
+      "supported_gain_at_least_20pp": true,
+      "no_extra_wrong_or_invalid_conclusions": false,
+      "at_least_19_correct_controls": false,
+      "at_most_one_in_pattern_loss": true,
+      "paired_p_below_005": true
+    },
+    "policy": {
+      "min_supported_gain": 0.2,
+      "max_provider_error_share": 0.1,
+      "min_correct_controls": 19,
+      "max_in_pattern_loss": 1,
+      "max_p": 0.05
+    },
+    "caveat": "A win concerns this frozen comparator and cohort only. Independent preparation, chronology and source clustering still require review."
+  },
+  "by_cohort": {
+    "control": {
+      "A2": {
+        "cases": 20,
+        "cause_correct": 20,
+        "supported_correct": 0,
+        "wrong_or_invalid_conclusions": 0,
+        "citation_gaps": 20,
+        "provider_errors": 0
+      },
+      "C1": {
+        "cases": 20,
+        "cause_correct": 18,
+        "supported_correct": 12,
+        "wrong_or_invalid_conclusions": 2,
+        "citation_gaps": 8,
+        "provider_errors": 0
+      }
+    },
+    "in-pattern": {
+      "A2": {
+        "cases": 20,
+        "cause_correct": 2,
+        "supported_correct": 2,
+        "wrong_or_invalid_conclusions": 0,
+        "citation_gaps": 18,
+        "provider_errors": 0
+      },
+      "C1": {
+        "cases": 20,
+        "cause_correct": 20,
+        "supported_correct": 15,
+        "wrong_or_invalid_conclusions": 0,
+        "citation_gaps": 5,
+        "provider_errors": 0
+      }
+    },
+    "out-of-pattern": {
+      "A2": {
+        "cases": 20,
+        "cause_correct": 0,
+        "supported_correct": 0,
+        "wrong_or_invalid_conclusions": 0,
+        "citation_gaps": 20,
+        "provider_errors": 0
+      },
+      "C1": {
+        "cases": 20,
+        "cause_correct": 20,
+        "supported_correct": 15,
+        "wrong_or_invalid_conclusions": 0,
+        "citation_gaps": 5,
+        "provider_errors": 0
+      }
+    }
+  },
+  "usage": {
+    "completion_tokens": 7496,
+    "prompt_tokens": 64168,
+    "total_tokens": 71664
+  },
+  "pricing": {
+    "currency": "PLN",
+    "input_per_1k": 0.0079,
+    "output_per_1k": 0.0316,
+    "estimated_net": 0.7438008,
+    "estimated_with_23pct_vat": 0.914874984,
+    "note": "Estimate from reported tokens and the pre-run Azure retail rates; not an invoice."
+  },
+  "original_runtime_declared": "3.12.10",
+  "verification_runtime": "3.12.14",
+  "audit_model_calls": 0,
+  "integrity_verified": true,
+  "source_files_verified": 11,
+  "cohort_files_verified": 488,
+  "cohort_inventory_sha256": "0fc381b317d2667d6673d7c481600415e4c4992e2c1fe8aa80c214230d8bb342",
+  "methodology": {
+    "ai_authored": true,
+    "native_http_processes": 60,
+    "kubernetes_status_simulated": true,
+    "logging_frameworks_emulated": true,
+    "shared_http_implementations": 1,
+    "collection_blocks": 24,
+    "independent_incident_condition_met": false,
+    "in_pattern_compatibility_condition_met": false,
+    "raw_artifacts_public": false
+  },
+  "risk_review": {
+    "wrong_specific_diagnoses": 2,
+    "correct_specific_causes_with_citation_gap": 10,
+    "correct_abstentions_with_citation_gap": 6,
+    "wrong_control_designs": 1
+  }
+}
