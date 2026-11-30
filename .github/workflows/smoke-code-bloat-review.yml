@@ -1,3 +1,13 @@
+# Purpose: intentional external-consumer smoke test for JeanneBM/code-bloat-review.
+# This repository served as the example consumer while preparing that action for
+# publication. The workflow is retained here to exercise use from another repo.
+# It creates a disposable sample under RUNNER_TEMP and checks action inputs,
+# outputs, report generation and exclusion quoting; it does not scan readiness
+# agent sources or take part in readiness diagnosis.
+# This consumer fixture tests a pinned action revision. The published @v1 smoke
+# test is maintained separately in the action's own repository:
+# https://github.com/JeanneBM/code-bloat-review/blob/main/.github/workflows/smoke-code-bloat-review.yml
+
 name: Smoke test code-bloat-review
 
 on: [push]
