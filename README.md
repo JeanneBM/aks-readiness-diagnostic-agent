@@ -85,6 +85,7 @@ A1 solves 3 of 3 in-pattern cases, abstains on all 6 out-of-pattern cases and ab
 - [Security](docs/security.md): collector RBAC, CodeQL, Trivy and authorization checks.
 - [GitHub recording workflow](docs/github-actions-pilot.md): eight real development recordings and A1 replay.
 - [Phase 2 protocol](docs/phase-2-protocol.md): preregistered LLM-suitability matrix, thresholds and limits.
+- [Phase 3 preparation](experiments/phase3_readiness/PROTOCOL.md): stronger A2 script and a frozen comparison on 60 independently prepared incidents; no phase-3 model result exists.
 
 ## Boundaries
 
