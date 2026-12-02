@@ -1,0 +1,23 @@
+{
+  "case_id": "T03-dependency-2",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 153,
+    "prompt_tokens": 2338,
+    "total_tokens": 2491
+  },
+  "diagnosis": {
+    "cause": "dependency_unavailable",
+    "summary": "The pod's readiness probe is failing with HTTP 503. Application logs show repeated readiness check failures due to DNS lookup errors for the external database host (db-catalog.inv.example.net: no such host), indicating the readiness check fails because an external dependency is unavailable.",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+    "uncertainty": "There is high confidence that the readiness failure is due to the unavailability of the external database, as indicated by both probe results and application logs. However, the root cause of the DNS failure (network, DNS config, or database outage) is not determined from this snapshot."
+  },
+  "seconds": 15.23353060000045
+}

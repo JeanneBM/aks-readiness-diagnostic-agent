@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/health/ready\", \"port\": 3000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-18T08:00:00.000000000Z time=2026-12-02T11:05:18.640+01:00 level=INFO msg=\"start usługi\" wersja=0.9.7 commit=e15d7a0\n2026-12-18T08:00:00.137000000Z time=2026-12-02T11:05:18.652+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/catalog/settings.toml env=prod\n2026-12-18T08:00:00.274000000Z time=2026-12-02T11:05:18.660+01:00 level=INFO msg=\"ustawienia bazy\" host=db-catalog.inv.example.net port=5432 db=catalog sslmode=require\n2026-12-18T08:00:00.411000000Z time=2026-12-02T11:05:18.664+01:00 level=INFO msg=\"rejestracja tras\" grupa=/v1 liczba=6\n2026-12-18T08:00:00.548000000Z time=2026-12-02T11:05:18.665+01:00 level=INFO msg=\"sprawdzenie gotowości zarejestrowane\" path=/v1/readiness\n2026-12-18T08:00:00.685000000Z time=2026-12-02T11:05:18.667+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8000\n2026-12-18T08:00:00.822000000Z time=2026-12-02T11:05:22.118+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/products/77 status=200 czas=3.3ms\n2026-12-18T08:00:00.959000000Z time=2026-12-02T11:05:26.904+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=postgres err=\"lookup db-catalog.inv.example.net: no such host\"\n2026-12-18T08:00:01.096000000Z time=2026-12-02T11:05:26.905+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/readiness status=503 czas=0.9ms\n2026-12-18T08:00:01.233000000Z time=2026-12-02T11:05:36.907+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=postgres err=\"lookup db-catalog.inv.example.net: no such host\"\n2026-12-18T08:00:01.370000000Z time=2026-12-02T11:05:36.908+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/readiness status=503 czas=1.2ms\n2026-12-18T08:00:01.507000000Z time=2026-12-02T11:05:41.330+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/products/78 status=200 czas=2.9ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-18T08:00:00.000000000Z time=2026-12-02T11:05:18.640+01:00 level=INFO msg=\"start usługi\" wersja=0.9.7 commit=e15d7a0\n2026-12-18T08:00:00.137000000Z time=2026-12-02T11:05:18.652+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/catalog/settings.toml env=prod\n2026-12-18T08:00:00.274000000Z time=2026-12-02T11:05:18.660+01:00 level=INFO msg=\"ustawienia bazy\" host=db-catalog.inv.example.net port=5432 db=catalog sslmode=require\n2026-12-18T08:00:00.411000000Z time=2026-12-02T11:05:18.664+01:00 level=INFO msg=\"rejestracja tras\" grupa=/v1 liczba=6\n2026-12-18T08:00:00.548000000Z time=2026-12-02T11:05:18.665+01:00 level=INFO msg=\"sprawdzenie gotowości zarejestrowane\" path=/v1/readiness\n2026-12-18T08:00:00.685000000Z time=2026-12-02T11:05:18.667+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8000\n2026-12-18T08:00:00.822000000Z time=2026-12-02T11:05:22.118+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/products/77 status=200 czas=3.3ms\n2026-12-18T08:00:00.959000000Z time=2026-12-02T11:05:26.904+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=postgres err=\"lookup db-catalog.inv.example.net: no such host\"\n2026-12-18T08:00:01.096000000Z time=2026-12-02T11:05:26.905+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/readiness status=503 czas=0.9ms\n2026-12-18T08:00:01.233000000Z time=2026-12-02T11:05:36.907+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=postgres err=\"lookup db-catalog.inv.example.net: no such host\"\n2026-12-18T08:00:01.370000000Z time=2026-12-02T11:05:36.908+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/readiness status=503 czas=1.2ms\n2026-12-18T08:00:01.507000000Z time=2026-12-02T11:05:41.330+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/products/78 status=200 czas=2.9ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/status/ready\", \"port\": 5000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: Get \"http://10.244.0.45:5000/status/ready\": dial tcp 10.244.0.45:5000: connect: connection refused"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-18T08:00:00.000000000Z 2026-12-02T13:30:02.771Z level=info msg=\"starting feature-flags\" version=1.3.0 pid=1\n2026-12-18T08:00:00.137000000Z 2026-12-02T13:30:02.780Z level=info msg=\"config loaded\" env=staging cache_ttl_s=30\n2026-12-18T08:00:00.274000000Z 2026-12-02T13:30:02.792Z level=info msg=\"loaded flags\" count=57 source=ffdb\n2026-12-18T08:00:00.411000000Z 2026-12-02T13:30:02.801Z level=info msg=\"listen address\" bind=127.0.0.1:5000\n2026-12-18T08:00:00.548000000Z 2026-12-02T13:30:02.803Z level=info msg=\"routes registered\" count=9\n2026-12-18T08:00:00.685000000Z INFO:     Started server process [1]\n2026-12-18T08:00:00.822000000Z INFO:     Waiting for application startup.\n2026-12-18T08:00:00.959000000Z INFO:     Application startup complete.\n2026-12-18T08:00:01.096000000Z INFO:     Uvicorn running on http://127.0.0.1:5000 (Press CTRL+C to quit)\n2026-12-18T08:00:01.233000000Z INFO:     127.0.0.1:41218 - \"GET /v1/flags/checkout-v2 HTTP/1.1\" 200 OK\n2026-12-18T08:00:01.370000000Z 2026-12-02T13:30:15.409Z level=debug msg=\"flag evaluated\" key=checkout-v2 result=true segment=beta\n2026-12-18T08:00:01.507000000Z INFO:     127.0.0.1:41224 - \"GET /v1/flags/search-ranking HTTP/1.1\" 200 OK\n2026-12-18T08:00:01.644000000Z 2026-12-02T13:30:21.980Z level=info msg=\"flags refreshed\" count=57 duration_ms=12\n2026-12-18T08:00:01.781000000Z INFO:     127.0.0.1:41230 - \"GET /v1/flags/checkout-v2 HTTP/1.1\" 200 OK\n2026-12-18T08:00:01.918000000Z 2026-12-02T13:30:28.114Z level=info msg=\"metrics flushed\" series=88 interval_s=30\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-18T08:00:00.000000000Z 2026-12-02T13:30:02.771Z level=info msg=\"starting feature-flags\" version=1.3.0 pid=1\n2026-12-18T08:00:00.137000000Z 2026-12-02T13:30:02.780Z level=info msg=\"config loaded\" env=staging cache_ttl_s=30\n2026-12-18T08:00:00.274000000Z 2026-12-02T13:30:02.792Z level=info msg=\"loaded flags\" count=57 source=ffdb\n2026-12-18T08:00:00.411000000Z 2026-12-02T13:30:02.801Z level=info msg=\"listen address\" bind=127.0.0.1:5000\n2026-12-18T08:00:00.548000000Z 2026-12-02T13:30:02.803Z level=info msg=\"routes registered\" count=9\n2026-12-18T08:00:00.685000000Z INFO:     Started server process [1]\n2026-12-18T08:00:00.822000000Z INFO:     Waiting for application startup.\n2026-12-18T08:00:00.959000000Z INFO:     Application startup complete.\n2026-12-18T08:00:01.096000000Z INFO:     Uvicorn running on http://127.0.0.1:5000 (Press CTRL+C to quit)\n2026-12-18T08:00:01.233000000Z INFO:     127.0.0.1:41218 - \"GET /v1/flags/checkout-v2 HTTP/1.1\" 200 OK\n2026-12-18T08:00:01.370000000Z 2026-12-02T13:30:15.409Z level=debug msg=\"flag evaluated\" key=checkout-v2 result=true segment=beta\n2026-12-18T08:00:01.507000000Z INFO:     127.0.0.1:41224 - \"GET /v1/flags/search-ranking HTTP/1.1\" 200 OK\n2026-12-18T08:00:01.644000000Z 2026-12-02T13:30:21.980Z level=info msg=\"flags refreshed\" count=57 duration_ms=12\n2026-12-18T08:00:01.781000000Z INFO:     127.0.0.1:41230 - \"GET /v1/flags/checkout-v2 HTTP/1.1\" 200 OK\n2026-12-18T08:00:01.918000000Z 2026-12-02T13:30:28.114Z level=info msg=\"metrics flushed\" series=88 interval_s=30\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

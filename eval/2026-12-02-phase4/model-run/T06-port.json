@@ -1,0 +1,21 @@
+{
+  "case_id": "T06-port",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 2449,
+    "total_tokens": 2577
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check port 5000, but application logs show the server is running on port 8080. The readiness probe fails with connection refused, supporting a port mismatch.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in a port mismatch due to explicit log evidence of the application listening on port 8080 while the probe targets port 5000. However, log rotation or incomplete logs could obscure additional listeners."
+  },
+  "seconds": 15.223717099999703
+}

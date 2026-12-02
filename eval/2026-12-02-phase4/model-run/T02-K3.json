@@ -1,0 +1,23 @@
+{
+  "case_id": "T02-K3",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 174,
+    "prompt_tokens": 2769,
+    "total_tokens": 2943
+  },
+  "diagnosis": {
+    "cause": "insufficient_evidence",
+    "summary": "Although the readiness probe to /readyz on port 8000 is returning 404, application logs show that the /readyz route is registered. There is no independent evidence that the readiness path is incorrect or that the application is not serving /readyz as expected. The 404s could be due to timing, stale logs, or other transient issues. The snapshot limitation further increases uncertainty.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs",
+      "startup",
+      "snapshot-limit"
+    ],
+    "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+    "uncertainty": "There is conflicting evidence: the application claims to register /readyz, but readiness probes receive 404. Without atomic log and probe timing, it is unclear if the route was available at probe time. Further verification is required."
+  },
+  "seconds": 14.396374500000093
+}

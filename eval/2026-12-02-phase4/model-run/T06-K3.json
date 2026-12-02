@@ -1,0 +1,21 @@
+{
+  "case_id": "T06-K3",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 170,
+    "prompt_tokens": 2302,
+    "total_tokens": 2472
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check /status/ready on port 5000, but application logs show Tomcat is listening on port 8080. The probe fails with 404, and /status/ready is registered and requested, but not found on port 5000. This indicates a mismatch between the probe port and the application's listening port.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in probe_port_mismatch due to explicit evidence of the application's listening port (8080) and the probe's configured port (5000). However, log rotation or incomplete logs could obscure additional context; verify current container port mappings and probe configuration."
+  },
+  "seconds": 15.642272999999477
+}

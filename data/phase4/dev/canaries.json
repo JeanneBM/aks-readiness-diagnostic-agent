@@ -1,0 +1,110 @@
+{
+  "D01-port": {
+    "expected": "probe_port_mismatch",
+    "a3_on_canonical_log": "probe_port_mismatch",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D01-path": {
+    "expected": "probe_path_mismatch",
+    "a3_on_canonical_log": "probe_path_mismatch",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D01-dependency-1": {
+    "expected": "dependency_unavailable",
+    "a3_on_canonical_log": "dependency_unavailable",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D01-dependency-2": {
+    "expected": "dependency_unavailable",
+    "a3_on_canonical_log": "dependency_unavailable",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D01-K1": {
+    "expected": "insufficient_evidence",
+    "a3_on_canonical_log": "insufficient_evidence",
+    "reason": "no_supported_cause",
+    "passed": true
+  },
+  "D01-K2": {
+    "expected": "insufficient_evidence",
+    "a3_on_canonical_log": "insufficient_evidence",
+    "reason": "unrecognized",
+    "passed": true
+  },
+  "D02-port": {
+    "expected": "probe_port_mismatch",
+    "a3_on_canonical_log": "probe_port_mismatch",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D02-path": {
+    "expected": "probe_path_mismatch",
+    "a3_on_canonical_log": "probe_path_mismatch",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D02-dependency-1": {
+    "expected": "dependency_unavailable",
+    "a3_on_canonical_log": "dependency_unavailable",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D02-dependency-2": {
+    "expected": "dependency_unavailable",
+    "a3_on_canonical_log": "dependency_unavailable",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D02-K3": {
+    "expected": "insufficient_evidence",
+    "a3_on_canonical_log": "insufficient_evidence",
+    "reason": "no_supported_cause",
+    "passed": true
+  },
+  "D02-K4": {
+    "expected": "insufficient_evidence",
+    "a3_on_canonical_log": "insufficient_evidence",
+    "reason": "no_supported_cause",
+    "passed": true
+  },
+  "D03-port": {
+    "expected": "probe_port_mismatch",
+    "a3_on_canonical_log": "probe_port_mismatch",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D03-path": {
+    "expected": "probe_path_mismatch",
+    "a3_on_canonical_log": "probe_path_mismatch",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D03-dependency-1": {
+    "expected": "dependency_unavailable",
+    "a3_on_canonical_log": "dependency_unavailable",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D03-dependency-2": {
+    "expected": "dependency_unavailable",
+    "a3_on_canonical_log": "dependency_unavailable",
+    "reason": "concluded",
+    "passed": true
+  },
+  "D03-K1": {
+    "expected": "insufficient_evidence",
+    "a3_on_canonical_log": "insufficient_evidence",
+    "reason": "no_supported_cause",
+    "passed": true
+  },
+  "D03-K3": {
+    "expected": "insufficient_evidence",
+    "a3_on_canonical_log": "insufficient_evidence",
+    "reason": "no_supported_cause",
+    "passed": true
+  }
+}

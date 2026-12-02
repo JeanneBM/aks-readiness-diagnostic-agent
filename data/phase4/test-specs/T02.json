@@ -1,0 +1,162 @@
+{
+  "author": "T02",
+  "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; own logs as logfmt-style key=value lines, uvicorn logs in its default format",
+  "cases": [
+    {
+      "case": "port",
+      "listener_port": 8080,
+      "startup_lines": [
+        "ts=2026-12-02T09:41:06.902Z level=info svc=invoice-renderer msg=\"starting invoice-renderer\" version=2.14.3 commit=9f1c2ab",
+        "ts=2026-12-02T09:41:06.904Z level=info svc=invoice-renderer msg=\"config loaded\" env=production http_port=8080 workers=1 log_level=info",
+        "ts=2026-12-02T09:41:06.905Z level=info svc=invoice-renderer msg=\"template dir\" path=/app/templates count=37",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T09:41:07.031Z level=info svc=invoice-renderer msg=\"postgres pool ready\" host=pg-invoices.internal db=invoices min_size=2 max_size=10",
+        "ts=2026-12-02T09:41:07.058Z level=info svc=invoice-renderer msg=\"redis connected\" url=redis://redis-cache:6379/2",
+        "ts=2026-12-02T09:41:07.112Z level=info svc=invoice-renderer msg=\"fonts loaded\" families=4",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.1.17:40312 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK",
+        "ts=2026-12-02T09:41:21.440Z level=info svc=invoice-renderer msg=\"invoice rendered\" invoice_id=INV-2026-118204 pages=2 duration_ms=184",
+        "INFO:     10.42.1.17:40318 - \"GET /v1/invoices/INV-2026-118204/pdf HTTP/1.1\" 200 OK",
+        "ts=2026-12-02T09:41:37.002Z level=info svc=invoice-renderer msg=metrics rendered_total=1 render_p95_ms=184 pg_pool_in_use=0 cache_hits=0 cache_misses=1",
+        "INFO:     10.42.1.17:40330 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK",
+        "ts=2026-12-02T09:41:52.771Z level=info svc=invoice-renderer msg=\"invoice rendered\" invoice_id=INV-2026-118205 pages=1 duration_ms=121"
+      ]
+    },
+    {
+      "case": "path",
+      "readiness_route": "/health/ready",
+      "startup_lines": [
+        "ts=2026-12-02T10:02:11.310Z level=info svc=invoice-renderer msg=\"starting invoice-renderer\" version=2.14.3 commit=9f1c2ab",
+        "ts=2026-12-02T10:02:11.312Z level=info svc=invoice-renderer msg=\"config loaded\" env=production http_port=8000 workers=1 log_level=info",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T10:02:11.402Z level=info svc=invoice-renderer msg=\"routes registered\" count=7 health_live=/health/live health_ready=/health/ready",
+        "ts=2026-12-02T10:02:11.447Z level=info svc=invoice-renderer msg=\"postgres pool ready\" host=pg-invoices.internal db=invoices min_size=2 max_size=10",
+        "ts=2026-12-02T10:02:11.470Z level=info svc=invoice-renderer msg=\"redis connected\" url=redis://redis-cache:6379/2",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.0.1:52814 - \"GET /readyz HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:52816 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.42.1.17:40410 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK",
+        "ts=2026-12-02T10:02:24.118Z level=info svc=invoice-renderer msg=\"invoice rendered\" invoice_id=INV-2026-118377 pages=3 duration_ms=241",
+        "INFO:     10.42.0.1:52830 - \"GET /readyz HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:52832 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.42.0.1:52846 - \"GET /readyz HTTP/1.1\" 404 Not Found",
+        "ts=2026-12-02T10:02:41.500Z level=info svc=invoice-renderer msg=metrics rendered_total=1 render_p95_ms=241 pg_pool_in_use=0 cache_hits=0 cache_misses=1",
+        "INFO:     10.42.0.1:52850 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.42.0.1:52862 - \"GET /readyz HTTP/1.1\" 404 Not Found"
+      ]
+    },
+    {
+      "case": "dependency-1",
+      "dependency_name": "postgres",
+      "startup_lines": [
+        "ts=2026-12-02T11:15:40.021Z level=info svc=invoice-renderer msg=\"starting invoice-renderer\" version=2.14.3 commit=9f1c2ab",
+        "ts=2026-12-02T11:15:40.023Z level=info svc=invoice-renderer msg=\"config loaded\" env=production http_port=8000 workers=1 log_level=info",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T11:15:40.130Z level=warn svc=invoice-renderer msg=\"postgres pool init failed, will retry in background\" host=pg-invoices.internal port=5432 err=\"[Errno 111] Connect call failed ('10.43.18.7', 5432)\"",
+        "ts=2026-12-02T11:15:40.151Z level=info svc=invoice-renderer msg=\"redis connected\" url=redis://redis-cache:6379/2",
+        "ts=2026-12-02T11:15:40.190Z level=info svc=invoice-renderer msg=\"fonts loaded\" families=4",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "ts=2026-12-02T11:15:47.305Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=postgres err=\"pool not initialized\"",
+        "INFO:     10.42.0.1:33210 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T11:15:50.142Z level=warn svc=invoice-renderer msg=\"postgres reconnect failed\" attempt=2 backoff_s=4 err=\"[Errno 111] Connect call failed ('10.43.18.7', 5432)\"",
+        "ts=2026-12-02T11:15:57.301Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=postgres err=\"pool not initialized\"",
+        "INFO:     10.42.0.1:33224 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T11:15:58.146Z level=warn svc=invoice-renderer msg=\"postgres reconnect failed\" attempt=3 backoff_s=8 err=\"[Errno 111] Connect call failed ('10.43.18.7', 5432)\"",
+        "ts=2026-12-02T11:16:07.299Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=postgres err=\"pool not initialized\"",
+        "INFO:     10.42.0.1:33240 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T11:16:10.004Z level=info svc=invoice-renderer msg=metrics rendered_total=0 render_p95_ms=0 pg_pool_in_use=0 cache_hits=0 cache_misses=0",
+        "ts=2026-12-02T11:16:14.150Z level=warn svc=invoice-renderer msg=\"postgres reconnect failed\" attempt=4 backoff_s=16 err=\"[Errno 111] Connect call failed ('10.43.18.7', 5432)\"",
+        "ts=2026-12-02T11:16:17.302Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=postgres err=\"pool not initialized\"",
+        "INFO:     10.42.0.1:33256 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable"
+      ]
+    },
+    {
+      "case": "dependency-2",
+      "dependency_name": "redis",
+      "startup_lines": [
+        "ts=2026-12-02T12:30:02.611Z level=info svc=invoice-renderer msg=\"starting invoice-renderer\" version=2.14.4 commit=b27e0d1",
+        "ts=2026-12-02T12:30:02.613Z level=info svc=invoice-renderer msg=\"config loaded\" env=production http_port=8000 workers=1 log_level=info",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T12:30:02.720Z level=info svc=invoice-renderer msg=\"postgres pool ready\" host=pg-invoices.internal db=invoices min_size=2 max_size=10",
+        "ts=2026-12-02T12:30:02.744Z level=error svc=invoice-renderer msg=\"redis connect failed\" url=redis://redis-cache:6379/2 err=\"WRONGPASS invalid username-password pair or user is disabled.\"",
+        "ts=2026-12-02T12:30:02.745Z level=warn svc=invoice-renderer msg=\"starting without cache; readiness will report unavailable until redis is reachable\"",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "ts=2026-12-02T12:30:10.402Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"",
+        "INFO:     10.42.0.1:41002 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.42.1.17:40990 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK",
+        "ts=2026-12-02T12:30:14.881Z level=info svc=invoice-renderer msg=\"invoice rendered\" invoice_id=INV-2026-119002 pages=1 duration_ms=133 cached=false",
+        "ts=2026-12-02T12:30:20.398Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"",
+        "INFO:     10.42.0.1:41018 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T12:30:30.401Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"",
+        "INFO:     10.42.0.1:41034 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T12:30:32.700Z level=info svc=invoice-renderer msg=metrics rendered_total=1 render_p95_ms=133 pg_pool_in_use=0 cache_hits=0 cache_misses=0 cache_errors=3",
+        "ts=2026-12-02T12:30:40.396Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"",
+        "INFO:     10.42.0.1:41050 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable"
+      ]
+    },
+    {
+      "case": "K3",
+      "readiness_route": "/readyz",
+      "startup_lines": [
+        "ts=2026-12-02T13:44:18.090Z level=info svc=invoice-renderer msg=\"starting invoice-renderer\" version=2.15.0 commit=4d8a7e3",
+        "ts=2026-12-02T13:44:18.092Z level=info svc=invoice-renderer msg=\"config loaded\" env=production http_port=8000 workers=1 log_level=info root_path=/invoices",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T13:44:18.180Z level=info svc=invoice-renderer msg=\"route registered\" method=GET path=/livez",
+        "ts=2026-12-02T13:44:18.180Z level=info svc=invoice-renderer msg=\"route registered\" method=GET path=/readyz",
+        "ts=2026-12-02T13:44:18.181Z level=info svc=invoice-renderer msg=\"route registered\" method=POST path=/v1/invoices/render",
+        "ts=2026-12-02T13:44:18.181Z level=info svc=invoice-renderer msg=\"route registered\" method=GET path=/v1/invoices/{invoice_id}/pdf",
+        "ts=2026-12-02T13:44:18.229Z level=info svc=invoice-renderer msg=\"postgres pool ready\" host=pg-invoices.internal db=invoices min_size=2 max_size=10",
+        "ts=2026-12-02T13:44:18.250Z level=info svc=invoice-renderer msg=\"redis connected\" url=redis://redis-cache:6379/2",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.0.1:46120 - \"GET /readyz HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:46122 - \"GET /livez HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:46138 - \"GET /readyz HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:46140 - \"GET /livez HTTP/1.1\" 404 Not Found",
+        "ts=2026-12-02T13:44:48.300Z level=info svc=invoice-renderer msg=metrics rendered_total=0 render_p95_ms=0 pg_pool_in_use=0 cache_hits=0 cache_misses=0",
+        "INFO:     10.42.0.1:46154 - \"GET /readyz HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:46156 - \"GET /livez HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:46170 - \"GET /readyz HTTP/1.1\" 404 Not Found"
+      ]
+    },
+    {
+      "case": "K4",
+      "listener_port": 8000,
+      "startup_lines": [
+        "ts=2026-12-02T14:58:33.417Z level=info svc=invoice-renderer msg=\"starting invoice-renderer\" version=2.15.0 commit=4d8a7e3",
+        "ts=2026-12-02T14:58:33.419Z level=info svc=invoice-renderer msg=\"config loaded\" env=production http_host=127.0.0.1 http_port=8000 workers=1 log_level=info",
+        "ts=2026-12-02T14:58:33.420Z level=info svc=invoice-renderer msg=\"template dir\" path=/app/templates count=37",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T14:58:33.512Z level=info svc=invoice-renderer msg=\"postgres pool ready\" host=pg-invoices.internal db=invoices min_size=2 max_size=10",
+        "ts=2026-12-02T14:58:33.536Z level=info svc=invoice-renderer msg=\"redis connected\" url=redis://redis-cache:6379/2",
+        "ts=2026-12-02T14:58:33.580Z level=info svc=invoice-renderer msg=\"fonts loaded\" families=4",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "ts=2026-12-02T14:59:03.600Z level=info svc=invoice-renderer msg=metrics rendered_total=0 render_p95_ms=0 pg_pool_in_use=0 cache_hits=0 cache_misses=0",
+        "ts=2026-12-02T14:59:33.601Z level=info svc=invoice-renderer msg=metrics rendered_total=0 render_p95_ms=0 pg_pool_in_use=0 cache_hits=0 cache_misses=0"
+      ]
+    }
+  ]
+}

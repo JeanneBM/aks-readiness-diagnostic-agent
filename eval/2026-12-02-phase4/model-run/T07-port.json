@@ -1,0 +1,21 @@
+{
+  "case_id": "T07-port",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 3007,
+    "total_tokens": 3135
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check port 7000, but application logs show the server is listening on port 8085. The probe fails with connection refused, supporting a port mismatch.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in probe_port_mismatch due to explicit log evidence of the listening port and probe failure on a different port. However, log rotation or staleness is possible; verify with a current authorized check."
+  },
+  "seconds": 14.88916429999881
+}

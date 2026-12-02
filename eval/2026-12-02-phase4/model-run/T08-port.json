@@ -1,0 +1,21 @@
+{
+  "case_id": "T08-port",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 141,
+    "prompt_tokens": 2243,
+    "total_tokens": 2384
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check /_ready on port 4000, but application logs show the server is listening on port 8080. The probe fails with connection refused, supporting a port mismatch.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "events"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in a port mismatch due to explicit log evidence of the application listening on port 8080 and the probe targeting port 4000. However, log rotation or staleness is possible per the snapshot limitation; verify with a current authorized check."
+  },
+  "seconds": 14.79720019999877
+}

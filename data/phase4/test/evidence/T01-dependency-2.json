@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/ready\", \"port\": 8080, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-06T08:00:00.000000000Z 2026-12-02 15:47:33,218 INFO invoice_renderer.config: loading settings from environment (profile=prod)\n2026-12-06T08:00:00.137000000Z 2026-12-02 15:47:33,219 INFO invoice_renderer.config: http.host=0.0.0.0 http.port=8080 workers=1 log_level=info\n2026-12-06T08:00:00.274000000Z 2026-12-02 15:47:33,219 INFO invoice_renderer.config: redis.url=redis://redis-cache:6379/2 socket_timeout=2.0s\n2026-12-06T08:00:00.411000000Z INFO:     Started server process [1]\n2026-12-06T08:00:00.548000000Z INFO:     Waiting for application startup.\n2026-12-06T08:00:00.685000000Z 2026-12-02 15:47:33,502 INFO invoice_renderer.db: connection pool created (min=2, max=10)\n2026-12-06T08:00:00.822000000Z 2026-12-02 15:47:35,507 WARNING invoice_renderer.cache: initial ping to redis-cache:6379 failed: Timeout connecting to server\n2026-12-06T08:00:00.959000000Z 2026-12-02 15:47:35,760 INFO invoice_renderer.templates: compiled 14 templates in 251 ms\n2026-12-06T08:00:01.096000000Z 2026-12-02 15:47:35,762 INFO invoice_renderer.render: render worker pool started (size=4)\n2026-12-06T08:00:01.233000000Z INFO:     Application startup complete.\n2026-12-06T08:00:01.370000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-06T08:00:01.507000000Z INFO:     10.244.1.1:52310 - \"GET /healthz/live HTTP/1.1\" 200 OK\n2026-12-06T08:00:01.644000000Z 2026-12-02 15:47:44,931 WARNING invoice_renderer.health: dependency check redis failed after 2003 ms: Timeout reading from redis-cache:6379\n2026-12-06T08:00:01.781000000Z INFO:     10.244.1.1:52312 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable\n2026-12-06T08:00:01.918000000Z 2026-12-02 15:47:51,204 INFO invoice_renderer.api: render request invoice_id=INV-2026-124410 template=standard_eu locale=fr_FR\n2026-12-06T08:00:02.055000000Z 2026-12-02 15:47:53,209 WARNING invoice_renderer.cache: cache lookup skipped for INV-2026-124410: Timeout reading from redis-cache:6379\n2026-12-06T08:00:02.192000000Z 2026-12-02 15:47:53,744 INFO invoice_renderer.render: rendered INV-2026-124410 pages=3 bytes=61205 took_ms=2538\n2026-12-06T08:00:02.329000000Z INFO:     10.244.3.17:40018 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK\n2026-12-06T08:00:02.466000000Z 2026-12-02 15:47:56,934 WARNING invoice_renderer.health: dependency check redis failed after 2002 ms: Timeout reading from redis-cache:6379\n2026-12-06T08:00:02.603000000Z INFO:     10.244.1.1:52340 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable\n2026-12-06T08:00:02.740000000Z 2026-12-02 15:48:05,763 INFO invoice_renderer.metrics: requests_total=1 errors_total=0 render_p95_ms=2538 queue_depth=0 db_pool_in_use=0/10 cache_errors=2\n2026-12-06T08:00:02.877000000Z 2026-12-02 15:48:08,936 WARNING invoice_renderer.health: dependency check redis failed after 2001 ms: Timeout reading from redis-cache:6379\n2026-12-06T08:00:03.014000000Z INFO:     10.244.1.1:52366 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable\n2026-12-06T08:00:03.151000000Z INFO:     10.244.1.1:52368 - \"GET /healthz/live HTTP/1.1\" 200 OK\n2026-12-06T08:00:03.288000000Z 2026-12-02 15:48:20,938 WARNING invoice_renderer.health: dependency check redis failed after 2003 ms: Timeout reading from redis-cache:6379\n2026-12-06T08:00:03.425000000Z INFO:     10.244.1.1:52392 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-06T08:00:00.000000000Z 2026-12-02 15:47:33,218 INFO invoice_renderer.config: loading settings from environment (profile=prod)\n2026-12-06T08:00:00.137000000Z 2026-12-02 15:47:33,219 INFO invoice_renderer.config: http.host=0.0.0.0 http.port=8080 workers=1 log_level=info\n2026-12-06T08:00:00.274000000Z 2026-12-02 15:47:33,219 INFO invoice_renderer.config: redis.url=redis://redis-cache:6379/2 socket_timeout=2.0s\n2026-12-06T08:00:00.411000000Z INFO:     Started server process [1]\n2026-12-06T08:00:00.548000000Z INFO:     Waiting for application startup.\n2026-12-06T08:00:00.685000000Z 2026-12-02 15:47:33,502 INFO invoice_renderer.db: connection pool created (min=2, max=10)\n2026-12-06T08:00:00.822000000Z 2026-12-02 15:47:35,507 WARNING invoice_renderer.cache: initial ping to redis-cache:6379 failed: Timeout connecting to server\n2026-12-06T08:00:00.959000000Z 2026-12-02 15:47:35,760 INFO invoice_renderer.templates: compiled 14 templates in 251 ms\n2026-12-06T08:00:01.096000000Z 2026-12-02 15:47:35,762 INFO invoice_renderer.render: render worker pool started (size=4)\n2026-12-06T08:00:01.233000000Z INFO:     Application startup complete.\n2026-12-06T08:00:01.370000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-06T08:00:01.507000000Z INFO:     10.244.1.1:52310 - \"GET /healthz/live HTTP/1.1\" 200 OK\n2026-12-06T08:00:01.644000000Z 2026-12-02 15:47:44,931 WARNING invoice_renderer.health: dependency check redis failed after 2003 ms: Timeout reading from redis-cache:6379\n2026-12-06T08:00:01.781000000Z INFO:     10.244.1.1:52312 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable\n2026-12-06T08:00:01.918000000Z 2026-12-02 15:47:51,204 INFO invoice_renderer.api: render request invoice_id=INV-2026-124410 template=standard_eu locale=fr_FR\n2026-12-06T08:00:02.055000000Z 2026-12-02 15:47:53,209 WARNING invoice_renderer.cache: cache lookup skipped for INV-2026-124410: Timeout reading from redis-cache:6379\n2026-12-06T08:00:02.192000000Z 2026-12-02 15:47:53,744 INFO invoice_renderer.render: rendered INV-2026-124410 pages=3 bytes=61205 took_ms=2538\n2026-12-06T08:00:02.329000000Z INFO:     10.244.3.17:40018 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK\n2026-12-06T08:00:02.466000000Z 2026-12-02 15:47:56,934 WARNING invoice_renderer.health: dependency check redis failed after 2002 ms: Timeout reading from redis-cache:6379\n2026-12-06T08:00:02.603000000Z INFO:     10.244.1.1:52340 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable\n2026-12-06T08:00:02.740000000Z 2026-12-02 15:48:05,763 INFO invoice_renderer.metrics: requests_total=1 errors_total=0 render_p95_ms=2538 queue_depth=0 db_pool_in_use=0/10 cache_errors=2\n2026-12-06T08:00:02.877000000Z 2026-12-02 15:48:08,936 WARNING invoice_renderer.health: dependency check redis failed after 2001 ms: Timeout reading from redis-cache:6379\n2026-12-06T08:00:03.014000000Z INFO:     10.244.1.1:52366 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable\n2026-12-06T08:00:03.151000000Z INFO:     10.244.1.1:52368 - \"GET /healthz/live HTTP/1.1\" 200 OK\n2026-12-06T08:00:03.288000000Z 2026-12-02 15:48:20,938 WARNING invoice_renderer.health: dependency check redis failed after 2003 ms: Timeout reading from redis-cache:6379\n2026-12-06T08:00:03.425000000Z INFO:     10.244.1.1:52392 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

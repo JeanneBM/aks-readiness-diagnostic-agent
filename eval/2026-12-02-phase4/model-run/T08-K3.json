@@ -1,0 +1,22 @@
+{
+  "case_id": "T08-K3",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 163,
+    "prompt_tokens": 2719,
+    "total_tokens": 2882
+  },
+  "diagnosis": {
+    "cause": "insufficient_evidence",
+    "summary": "The readiness probe is configured for path '/_ready' on port 4000 and fails with HTTP 404. Application logs show the readiness route '/_ready' is registered, but all probe attempts return 404. There is no independent evidence of the correct readiness route implementation or its expected behavior. A 404 alone does not confirm a path mismatch per taxonomy.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+    "uncertainty": "Uncertainty remains because the logs indicate the route is registered, but all probe attempts return 404. There is no independent documentation or log confirming the correct readiness route implementation or its expected response. Further verification is needed."
+  },
+  "seconds": 15.33713330000137
+}

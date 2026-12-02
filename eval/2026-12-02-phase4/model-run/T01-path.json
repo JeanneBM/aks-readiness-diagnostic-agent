@@ -1,0 +1,21 @@
+{
+  "case_id": "T01-path",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 130,
+    "prompt_tokens": 3052,
+    "total_tokens": 3182
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured for path /ready, but application logs indicate the readiness route is /healthz/ready. Probe failures with 404 Not Found confirm the mismatch.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "events"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is high confidence in the diagnosis due to explicit log evidence of the correct readiness path and repeated 404s on the configured probe path. However, log rotation or staleness is possible per snapshot limitations; verify current configuration before making changes."
+  },
+  "seconds": 14.339461300000039
+}

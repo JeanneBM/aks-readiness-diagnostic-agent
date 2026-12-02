@@ -1,0 +1,21 @@
+{
+  "case_id": "T04-K3",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 134,
+    "prompt_tokens": 2517,
+    "total_tokens": 2651
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check /healthz on port 9000, but application logs show the server is listening on port 8080. All readiness probe attempts to /healthz return 404, indicating the probe is likely targeting the wrong port.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "events"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is strong evidence of a port mismatch, but log rotation limitations mean absolute certainty about all startup conditions is not possible. Verification of the actual listening ports and probe configuration is recommended."
+  },
+  "seconds": 15.367580000000089
+}

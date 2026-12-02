@@ -1,0 +1,21 @@
+{
+  "case_id": "T10-port",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 141,
+    "prompt_tokens": 2406,
+    "total_tokens": 2547
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check /ready on port 9090, but application logs show the server is listening on 0.0.0.0:8000. The probe fails with connection refused on port 9090, indicating no service is listening there.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in probe_port_mismatch due to direct evidence of the probe configuration and application logs. However, log rotation or incomplete logs could obscure additional listeners; verify with a current authorized check."
+  },
+  "seconds": 15.020896100000755
+}

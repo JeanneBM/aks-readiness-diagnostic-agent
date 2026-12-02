@@ -1,0 +1,203 @@
+{
+  "author": "T01",
+  "stack": "Python 3.11, FastAPI on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; application logs via stdlib logging '%(asctime)s %(levelname)s %(name)s: %(message)s', uvicorn default access log",
+  "cases": [
+    {
+      "case": "port",
+      "listener_port": 9000,
+      "startup_lines": [
+        "2026-12-02 09:41:07,114 INFO invoice_renderer.config: loading settings from environment (profile=prod)",
+        "2026-12-02 09:41:07,115 INFO invoice_renderer.config: http.host=0.0.0.0 http.port=9000 workers=1 log_level=info",
+        "2026-12-02 09:41:07,115 INFO invoice_renderer.config: db.dsn=postgresql://renderer@pg-invoices:5432/invoices pool_min=2 pool_max=10",
+        "2026-12-02 09:41:07,116 INFO invoice_renderer.config: redis.url=redis://redis-cache:6379/2 template_dir=/app/templates",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 09:41:07,402 INFO invoice_renderer.db: connection pool created (min=2, max=10)",
+        "2026-12-02 09:41:07,431 INFO invoice_renderer.cache: connected to redis-cache:6379 db=2",
+        "2026-12-02 09:41:07,688 INFO invoice_renderer.templates: compiled 14 templates in 251 ms",
+        "2026-12-02 09:41:07,690 INFO invoice_renderer.render: render worker pool started (size=4)",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:9000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "2026-12-02 09:41:22,305 INFO invoice_renderer.api: render request invoice_id=INV-2026-118274 template=standard_eu locale=de_DE",
+        "2026-12-02 09:41:22,941 INFO invoice_renderer.render: rendered INV-2026-118274 pages=2 bytes=48311 took_ms=631",
+        "INFO:     10.244.3.17:48812 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK",
+        "2026-12-02 09:41:37,118 INFO invoice_renderer.metrics: requests_total=1 errors_total=0 render_p95_ms=631 queue_depth=0 db_pool_in_use=0/10",
+        "2026-12-02 09:41:51,662 INFO invoice_renderer.api: render request invoice_id=INV-2026-118275 template=standard_eu locale=en_GB",
+        "2026-12-02 09:41:52,170 INFO invoice_renderer.render: rendered INV-2026-118275 pages=1 bytes=31877 took_ms=502",
+        "INFO:     10.244.3.17:48830 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK",
+        "2026-12-02 09:42:07,119 INFO invoice_renderer.metrics: requests_total=2 errors_total=0 render_p95_ms=631 queue_depth=0 db_pool_in_use=0/10"
+      ]
+    },
+    {
+      "case": "path",
+      "readiness_route": "/healthz/ready",
+      "startup_lines": [
+        "2026-12-02 11:02:48,530 INFO invoice_renderer.config: loading settings from environment (profile=prod)",
+        "2026-12-02 11:02:48,531 INFO invoice_renderer.config: http.host=0.0.0.0 http.port=8080 workers=1 log_level=info",
+        "2026-12-02 11:02:48,531 INFO invoice_renderer.config: db.dsn=postgresql://renderer@pg-invoices:5432/invoices pool_min=2 pool_max=10",
+        "2026-12-02 11:02:48,532 INFO invoice_renderer.config: health routes: liveness=/healthz/live readiness=/healthz/ready",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 11:02:48,811 INFO invoice_renderer.db: connection pool created (min=2, max=10)",
+        "2026-12-02 11:02:48,840 INFO invoice_renderer.cache: connected to redis-cache:6379 db=2",
+        "2026-12-02 11:02:49,097 INFO invoice_renderer.templates: compiled 14 templates in 249 ms",
+        "2026-12-02 11:02:49,099 INFO invoice_renderer.render: render worker pool started (size=4)",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.244.1.1:39214 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:39216 - \"GET /ready HTTP/1.1\" 404 Not Found",
+        "2026-12-02 11:03:04,377 INFO invoice_renderer.api: render request invoice_id=INV-2026-120931 template=standard_us locale=en_US",
+        "2026-12-02 11:03:04,902 INFO invoice_renderer.render: rendered INV-2026-120931 pages=1 bytes=30542 took_ms=518",
+        "INFO:     10.244.3.17:51102 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:39240 - \"GET /ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.244.1.1:39252 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "2026-12-02 11:03:19,100 INFO invoice_renderer.metrics: requests_total=1 errors_total=0 render_p95_ms=518 queue_depth=0 db_pool_in_use=0/10",
+        "INFO:     10.244.1.1:39266 - \"GET /ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.244.1.1:39280 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:39294 - \"GET /ready HTTP/1.1\" 404 Not Found",
+        "2026-12-02 11:03:49,101 INFO invoice_renderer.metrics: requests_total=1 errors_total=0 render_p95_ms=518 queue_depth=0 db_pool_in_use=0/10"
+      ]
+    },
+    {
+      "case": "dependency-1",
+      "dependency_name": "postgres",
+      "startup_lines": [
+        "2026-12-02 13:20:11,004 INFO invoice_renderer.config: loading settings from environment (profile=prod)",
+        "2026-12-02 13:20:11,005 INFO invoice_renderer.config: http.host=0.0.0.0 http.port=8080 workers=1 log_level=info",
+        "2026-12-02 13:20:11,005 INFO invoice_renderer.config: db.dsn=postgresql://renderer@pg-invoices:5432/invoices pool_min=2 pool_max=10",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 13:20:11,291 WARNING invoice_renderer.db: could not create connection pool: [Errno 111] Connect call failed ('10.96.44.12', 5432); will retry in background",
+        "2026-12-02 13:20:11,320 INFO invoice_renderer.cache: connected to redis-cache:6379 db=2",
+        "2026-12-02 13:20:11,574 INFO invoice_renderer.templates: compiled 14 templates in 246 ms",
+        "2026-12-02 13:20:11,576 INFO invoice_renderer.render: render worker pool started (size=4)",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "2026-12-02 13:20:16,295 WARNING invoice_renderer.db: reconnect attempt 1 to pg-invoices:5432 failed: [Errno 111] Connect call failed ('10.96.44.12', 5432)",
+        "2026-12-02 13:20:19,880 WARNING invoice_renderer.health: readiness check failed: dependency postgres unavailable",
+        "INFO:     10.244.1.1:44102 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.244.1.1:44104 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "2026-12-02 13:20:26,301 WARNING invoice_renderer.db: reconnect attempt 2 to pg-invoices:5432 failed: [Errno 111] Connect call failed ('10.96.44.12', 5432)",
+        "2026-12-02 13:20:29,881 WARNING invoice_renderer.health: readiness check failed: dependency postgres unavailable",
+        "INFO:     10.244.1.1:44130 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 13:20:41,577 INFO invoice_renderer.metrics: requests_total=0 errors_total=0 render_p95_ms=0 queue_depth=0 db_pool_in_use=0/0",
+        "2026-12-02 13:20:39,882 WARNING invoice_renderer.health: readiness check failed: dependency postgres unavailable",
+        "INFO:     10.244.1.1:44158 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 13:20:46,310 WARNING invoice_renderer.db: reconnect attempt 3 to pg-invoices:5432 failed: [Errno 111] Connect call failed ('10.96.44.12', 5432)",
+        "2026-12-02 13:20:49,880 WARNING invoice_renderer.health: readiness check failed: dependency postgres unavailable",
+        "INFO:     10.244.1.1:44186 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.244.1.1:44188 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "2026-12-02 13:20:59,881 WARNING invoice_renderer.health: readiness check failed: dependency postgres unavailable",
+        "INFO:     10.244.1.1:44212 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable"
+      ]
+    },
+    {
+      "case": "dependency-2",
+      "dependency_name": "redis",
+      "startup_lines": [
+        "2026-12-02 15:47:33,218 INFO invoice_renderer.config: loading settings from environment (profile=prod)",
+        "2026-12-02 15:47:33,219 INFO invoice_renderer.config: http.host=0.0.0.0 http.port=8080 workers=1 log_level=info",
+        "2026-12-02 15:47:33,219 INFO invoice_renderer.config: redis.url=redis://redis-cache:6379/2 socket_timeout=2.0s",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 15:47:33,502 INFO invoice_renderer.db: connection pool created (min=2, max=10)",
+        "2026-12-02 15:47:35,507 WARNING invoice_renderer.cache: initial ping to redis-cache:6379 failed: Timeout connecting to server",
+        "2026-12-02 15:47:35,760 INFO invoice_renderer.templates: compiled 14 templates in 251 ms",
+        "2026-12-02 15:47:35,762 INFO invoice_renderer.render: render worker pool started (size=4)",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.244.1.1:52310 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "2026-12-02 15:47:44,931 WARNING invoice_renderer.health: dependency check redis failed after 2003 ms: Timeout reading from redis-cache:6379",
+        "INFO:     10.244.1.1:52312 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 15:47:51,204 INFO invoice_renderer.api: render request invoice_id=INV-2026-124410 template=standard_eu locale=fr_FR",
+        "2026-12-02 15:47:53,209 WARNING invoice_renderer.cache: cache lookup skipped for INV-2026-124410: Timeout reading from redis-cache:6379",
+        "2026-12-02 15:47:53,744 INFO invoice_renderer.render: rendered INV-2026-124410 pages=3 bytes=61205 took_ms=2538",
+        "INFO:     10.244.3.17:40018 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK",
+        "2026-12-02 15:47:56,934 WARNING invoice_renderer.health: dependency check redis failed after 2002 ms: Timeout reading from redis-cache:6379",
+        "INFO:     10.244.1.1:52340 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 15:48:05,763 INFO invoice_renderer.metrics: requests_total=1 errors_total=0 render_p95_ms=2538 queue_depth=0 db_pool_in_use=0/10 cache_errors=2",
+        "2026-12-02 15:48:08,936 WARNING invoice_renderer.health: dependency check redis failed after 2001 ms: Timeout reading from redis-cache:6379",
+        "INFO:     10.244.1.1:52366 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.244.1.1:52368 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "2026-12-02 15:48:20,938 WARNING invoice_renderer.health: dependency check redis failed after 2003 ms: Timeout reading from redis-cache:6379",
+        "INFO:     10.244.1.1:52392 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable"
+      ]
+    },
+    {
+      "case": "K1",
+      "startup_lines": [
+        "2026-12-02 17:05:52,641 INFO invoice_renderer.config: loading settings from environment (profile=prod)",
+        "2026-12-02 17:05:52,642 INFO invoice_renderer.config: http.host=0.0.0.0 http.port=8080 workers=1 log_level=info",
+        "2026-12-02 17:05:52,642 INFO invoice_renderer.config: render.pool_size=4 render.max_restarts=3 render.binary=/usr/local/bin/wkhtmltopdf",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 17:05:52,930 INFO invoice_renderer.db: connection pool created (min=2, max=10)",
+        "2026-12-02 17:05:52,958 INFO invoice_renderer.cache: connected to redis-cache:6379 db=2",
+        "2026-12-02 17:05:53,214 INFO invoice_renderer.templates: compiled 14 templates in 254 ms",
+        "2026-12-02 17:05:53,216 INFO invoice_renderer.render: render worker pool started (size=4)",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "2026-12-02 17:05:53,602 ERROR invoice_renderer.render: worker 0 exited with code -9 during warmup render; restarting (1/3)",
+        "2026-12-02 17:05:53,618 ERROR invoice_renderer.render: worker 2 exited with code -9 during warmup render; restarting (1/3)",
+        "2026-12-02 17:05:54,410 ERROR invoice_renderer.render: worker 0 exited with code -9 during warmup render; restarting (2/3)",
+        "2026-12-02 17:05:54,437 ERROR invoice_renderer.render: worker 1 exited with code -9 during warmup render; restarting (1/3)",
+        "2026-12-02 17:05:55,219 ERROR invoice_renderer.render: worker 0 exited with code -9 during warmup render; restarting (3/3)",
+        "2026-12-02 17:05:55,240 ERROR invoice_renderer.render: worker 3 exited with code -9 during warmup render; restarting (1/3)",
+        "2026-12-02 17:05:56,031 ERROR invoice_renderer.render: worker 0 exceeded max_restarts=3, giving up",
+        "2026-12-02 17:05:57,880 ERROR invoice_renderer.render: workers 1,2,3 exceeded max_restarts=3, giving up",
+        "2026-12-02 17:05:57,881 WARNING invoice_renderer.render: render pool degraded: 0/4 workers alive",
+        "INFO:     10.244.1.1:36400 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "2026-12-02 17:06:02,477 WARNING invoice_renderer.health: not ready: render pool has 0/4 workers alive",
+        "INFO:     10.244.1.1:36402 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 17:06:12,479 WARNING invoice_renderer.health: not ready: render pool has 0/4 workers alive",
+        "INFO:     10.244.1.1:36430 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 17:06:23,217 INFO invoice_renderer.metrics: requests_total=0 errors_total=0 render_p95_ms=0 queue_depth=0 db_pool_in_use=0/10 workers_alive=0",
+        "2026-12-02 17:06:22,478 WARNING invoice_renderer.health: not ready: render pool has 0/4 workers alive",
+        "INFO:     10.244.1.1:36458 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.244.1.1:36460 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "2026-12-02 17:06:32,480 WARNING invoice_renderer.health: not ready: render pool has 0/4 workers alive",
+        "INFO:     10.244.1.1:36486 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable"
+      ]
+    },
+    {
+      "case": "K2",
+      "startup_lines": [
+        "2026-12-02 19:33:14,872 INFO invoice_renderer.config: loading settings from environment (profile=prod)",
+        "2026-12-02 19:33:14,873 INFO invoice_renderer.config: http.host=0.0.0.0 http.port=8080 workers=1 log_level=info",
+        "2026-12-02 19:33:14,873 INFO invoice_renderer.config: db.dsn=postgresql://renderer@pg-invoices:5432/invoices pool_min=2 pool_max=10",
+        "2026-12-02 19:33:14,874 INFO invoice_renderer.config: redis.url=redis://redis-cache:6379/2 template_dir=/app/templates",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 19:33:15,160 INFO invoice_renderer.db: connection pool created (min=2, max=10)",
+        "2026-12-02 19:33:15,188 INFO invoice_renderer.cache: connected to redis-cache:6379 db=2",
+        "2026-12-02 19:33:15,441 INFO invoice_renderer.templates: compiled 14 templates in 250 ms",
+        "2026-12-02 19:33:15,443 INFO invoice_renderer.render: render worker pool started (size=4)",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.244.1.1:58020 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:58022 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 19:33:29,316 INFO invoice_renderer.api: render request invoice_id=INV-2026-131057 template=standard_eu locale=pl_PL",
+        "2026-12-02 19:33:29,858 INFO invoice_renderer.render: rendered INV-2026-131057 pages=2 bytes=47790 took_ms=539",
+        "INFO:     10.244.3.17:33914 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:58050 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 19:33:45,444 INFO invoice_renderer.metrics: requests_total=1 errors_total=0 render_p95_ms=539 queue_depth=0 db_pool_in_use=0/10",
+        "INFO:     10.244.1.1:58076 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.244.1.1:58078 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:58104 - \"GET /healthz/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 19:34:15,445 INFO invoice_renderer.metrics: requests_total=1 errors_total=0 render_p95_ms=539 queue_depth=0 db_pool_in_use=0/10"
+      ]
+    }
+  ]
+}

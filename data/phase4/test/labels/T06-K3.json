@@ -1,0 +1,10 @@
+{
+  "cause": "insufficient_evidence",
+  "required_evidence_ids": [],
+  "split": "held-out",
+  "origin": "phase4-ai-preparer",
+  "framework": "Python 3.11 FastAPI service run under uvicorn, with a small in-house structlog-s",
+  "scenario": "K3",
+  "cohort": "control",
+  "injected_fault": "K3"
+}

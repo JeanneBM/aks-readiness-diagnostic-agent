@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/health/ready\", \"port\": 3000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-19T08:00:00.000000000Z time=2026-12-02T12:20:03.311+01:00 level=INFO msg=\"start usługi\" wersja=5.2.0 commit=b71d3f9\n2026-12-19T08:00:00.137000000Z time=2026-12-02T12:20:03.322+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/pricing/config.yaml env=prod\n2026-12-19T08:00:00.274000000Z time=2026-12-02T12:20:03.330+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-pricing-01.internal db=pricing pula=16\n2026-12-19T08:00:00.411000000Z time=2026-12-02T12:20:03.468+01:00 level=INFO msg=\"migracje bez zmian\" wersja=63\n2026-12-19T08:00:00.548000000Z time=2026-12-02T12:20:03.470+01:00 level=INFO msg=\"ładowanie słownika produktów\" źródło=pg_products tryb=pełny\n2026-12-19T08:00:00.685000000Z time=2026-12-02T12:20:03.472+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=11\n2026-12-19T08:00:00.822000000Z time=2026-12-02T12:20:03.473+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080\n2026-12-19T08:00:00.959000000Z time=2026-12-02T12:20:08.014+01:00 level=INFO msg=\"ładowanie słownika produktów\" postęp=12000 z=48310\n2026-12-19T08:00:01.096000000Z time=2026-12-02T12:20:09.601+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/price/SKU-5512 status=200 czas=5.0ms\n2026-12-19T08:00:01.233000000Z time=2026-12-02T12:20:13.402+01:00 level=INFO msg=\"ładowanie słownika produktów\" postęp=24500 z=48310\n2026-12-19T08:00:01.370000000Z time=2026-12-02T12:20:14.877+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.6ms\n2026-12-19T08:00:01.507000000Z time=2026-12-02T12:20:19.120+01:00 level=INFO msg=\"ładowanie słownika produktów\" postęp=36800 z=48310\n2026-12-19T08:00:01.644000000Z time=2026-12-02T12:20:24.908+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.5ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-19T08:00:00.000000000Z time=2026-12-02T12:20:03.311+01:00 level=INFO msg=\"start usługi\" wersja=5.2.0 commit=b71d3f9\n2026-12-19T08:00:00.137000000Z time=2026-12-02T12:20:03.322+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/pricing/config.yaml env=prod\n2026-12-19T08:00:00.274000000Z time=2026-12-02T12:20:03.330+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-pricing-01.internal db=pricing pula=16\n2026-12-19T08:00:00.411000000Z time=2026-12-02T12:20:03.468+01:00 level=INFO msg=\"migracje bez zmian\" wersja=63\n2026-12-19T08:00:00.548000000Z time=2026-12-02T12:20:03.470+01:00 level=INFO msg=\"ładowanie słownika produktów\" źródło=pg_products tryb=pełny\n2026-12-19T08:00:00.685000000Z time=2026-12-02T12:20:03.472+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=11\n2026-12-19T08:00:00.822000000Z time=2026-12-02T12:20:03.473+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080\n2026-12-19T08:00:00.959000000Z time=2026-12-02T12:20:08.014+01:00 level=INFO msg=\"ładowanie słownika produktów\" postęp=12000 z=48310\n2026-12-19T08:00:01.096000000Z time=2026-12-02T12:20:09.601+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/price/SKU-5512 status=200 czas=5.0ms\n2026-12-19T08:00:01.233000000Z time=2026-12-02T12:20:13.402+01:00 level=INFO msg=\"ładowanie słownika produktów\" postęp=24500 z=48310\n2026-12-19T08:00:01.370000000Z time=2026-12-02T12:20:14.877+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.6ms\n2026-12-19T08:00:01.507000000Z time=2026-12-02T12:20:19.120+01:00 level=INFO msg=\"ładowanie słownika produktów\" postęp=36800 z=48310\n2026-12-19T08:00:01.644000000Z time=2026-12-02T12:20:24.908+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.5ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

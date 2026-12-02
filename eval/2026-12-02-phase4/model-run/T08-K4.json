@@ -1,0 +1,22 @@
+{
+  "case_id": "T08-K4",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 222,
+    "prompt_tokens": 2099,
+    "total_tokens": 2321
+  },
+  "diagnosis": {
+    "cause": "insufficient_evidence",
+    "summary": "The readiness probe is configured for HTTP on port 4000 and path /_ready. Probe failures show connection refused to 10.244.0.57:4000, but application logs indicate the server is listening on 127.0.0.1:4000. There is no direct evidence of the container listening on 0.0.0.0:4000 or on the pod IP, so it is uncertain whether a port binding or network configuration issue is present. Connection refusal alone is not sufficient to confirm a probe_port_mismatch without explicit listener evidence.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+    "uncertainty": "Uncertainty exists because logs only show the application listening on 127.0.0.1:4000, not on the pod IP or 0.0.0.0. This may indicate a port binding issue, but without explicit listener evidence, the cause cannot be confirmed."
+  },
+  "seconds": 15.43448989999888
+}

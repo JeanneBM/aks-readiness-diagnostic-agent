@@ -1,0 +1,10 @@
+{
+  "cause": "insufficient_evidence",
+  "required_evidence_ids": [],
+  "split": "dev",
+  "origin": "phase4-ai-preparer",
+  "framework": "Python 3.12, FastAPI on uvicorn, asyncpg and redis-py; own logs are key=value li",
+  "scenario": "K2",
+  "cohort": "control",
+  "injected_fault": "K2"
+}

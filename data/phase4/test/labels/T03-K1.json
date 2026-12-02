@@ -1,0 +1,10 @@
+{
+  "cause": "insufficient_evidence",
+  "required_evidence_ids": [],
+  "split": "held-out",
+  "origin": "phase4-ai-preparer",
+  "framework": "Go 1.23 service using net/http with chi, logging via log/slog TextHandler (key=v",
+  "scenario": "K1",
+  "cohort": "control",
+  "injected_fault": "K1"
+}

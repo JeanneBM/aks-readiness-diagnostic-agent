@@ -1,0 +1,21 @@
+{
+  "case_id": "T05-path",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 131,
+    "prompt_tokens": 6458,
+    "total_tokens": 6589
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured for path /api/ready, but application logs show repeated 404 responses and indicate the actual readiness endpoint is registered at /intern/bereit. This suggests a mismatch between the configured probe path and the application's readiness route.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "events"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is strong evidence of a path mismatch, but log rotation or incomplete logs could obscure additional relevant details. Verification of the application's readiness endpoint via documentation or direct inspection is recommended."
+  },
+  "seconds": 14.107932800001436
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/status/ready\", \"port\": 5000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-16T08:00:00.000000000Z 2026-12-02T16:55:31.087Z INFO  session-gateway starting version=1.9.0 pid=1\n2026-12-16T08:00:00.137000000Z 2026-12-02T16:55:31.094Z INFO  loading config from /etc/session-gateway/config.yaml\n2026-12-16T08:00:00.274000000Z 2026-12-02T16:55:31.101Z INFO  redis endpoint=redis-sessions:6379 db=2 pool_size=32\n2026-12-16T08:00:00.411000000Z 2026-12-02T16:55:31.143Z INFO  redis PING ok latency=1.8ms\n2026-12-16T08:00:00.548000000Z 2026-12-02T16:55:31.150Z INFO  registering routes: /v1/session /v1/session/refresh /_ready /_live\n2026-12-16T08:00:00.685000000Z 2026-12-02T16:55:31.158Z INFO  session cleanup job scheduled every=60s\n2026-12-16T08:00:00.822000000Z INFO:     Started server process [1]\n2026-12-16T08:00:00.959000000Z INFO:     Waiting for application startup.\n2026-12-16T08:00:01.096000000Z INFO:     Application startup complete.\n2026-12-16T08:00:01.233000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-16T08:00:01.370000000Z 2026-12-02T16:56:02.447Z WARN  readiness check redis failed: Timeout: i/o timeout after 1s (pool=32 active=0 idle=0)\n2026-12-16T08:00:01.507000000Z INFO:     10.42.3.4:36610 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable\n2026-12-16T08:00:01.644000000Z 2026-12-02T16:56:03.901Z ERROR session lookup failed sid=3f9a0c redis: i/o timeout\n2026-12-16T08:00:01.781000000Z INFO:     10.42.3.19:52204 - \"GET /v1/session HTTP/1.1\" 500 Internal Server Error\n2026-12-16T08:00:01.918000000Z INFO:     10.42.3.4:36624 - \"GET /_live HTTP/1.1\" 200 OK\n2026-12-16T08:00:02.055000000Z 2026-12-02T16:56:12.560Z WARN  readiness check redis failed: Timeout: i/o timeout after 1s (pool=32 active=0 idle=0)\n2026-12-16T08:00:02.192000000Z INFO:     10.42.3.4:36630 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable\n2026-12-16T08:00:02.329000000Z 2026-12-02T16:56:14.018Z INFO  session cleanup job skipped: redis unavailable\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-16T08:00:00.000000000Z 2026-12-02T16:55:31.087Z INFO  session-gateway starting version=1.9.0 pid=1\n2026-12-16T08:00:00.137000000Z 2026-12-02T16:55:31.094Z INFO  loading config from /etc/session-gateway/config.yaml\n2026-12-16T08:00:00.274000000Z 2026-12-02T16:55:31.101Z INFO  redis endpoint=redis-sessions:6379 db=2 pool_size=32\n2026-12-16T08:00:00.411000000Z 2026-12-02T16:55:31.143Z INFO  redis PING ok latency=1.8ms\n2026-12-16T08:00:00.548000000Z 2026-12-02T16:55:31.150Z INFO  registering routes: /v1/session /v1/session/refresh /_ready /_live\n2026-12-16T08:00:00.685000000Z 2026-12-02T16:55:31.158Z INFO  session cleanup job scheduled every=60s\n2026-12-16T08:00:00.822000000Z INFO:     Started server process [1]\n2026-12-16T08:00:00.959000000Z INFO:     Waiting for application startup.\n2026-12-16T08:00:01.096000000Z INFO:     Application startup complete.\n2026-12-16T08:00:01.233000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-16T08:00:01.370000000Z 2026-12-02T16:56:02.447Z WARN  readiness check redis failed: Timeout: i/o timeout after 1s (pool=32 active=0 idle=0)\n2026-12-16T08:00:01.507000000Z INFO:     10.42.3.4:36610 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable\n2026-12-16T08:00:01.644000000Z 2026-12-02T16:56:03.901Z ERROR session lookup failed sid=3f9a0c redis: i/o timeout\n2026-12-16T08:00:01.781000000Z INFO:     10.42.3.19:52204 - \"GET /v1/session HTTP/1.1\" 500 Internal Server Error\n2026-12-16T08:00:01.918000000Z INFO:     10.42.3.4:36624 - \"GET /_live HTTP/1.1\" 200 OK\n2026-12-16T08:00:02.055000000Z 2026-12-02T16:56:12.560Z WARN  readiness check redis failed: Timeout: i/o timeout after 1s (pool=32 active=0 idle=0)\n2026-12-16T08:00:02.192000000Z INFO:     10.42.3.4:36630 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable\n2026-12-16T08:00:02.329000000Z 2026-12-02T16:56:14.018Z INFO  session cleanup job skipped: redis unavailable\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

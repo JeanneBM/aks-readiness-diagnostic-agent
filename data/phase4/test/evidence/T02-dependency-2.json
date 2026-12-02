@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/readyz\", \"port\": 8000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-12T08:00:00.000000000Z ts=2026-12-02T12:30:02.611Z level=info svc=invoice-renderer msg=\"starting invoice-renderer\" version=2.14.4 commit=b27e0d1\n2026-12-12T08:00:00.137000000Z ts=2026-12-02T12:30:02.613Z level=info svc=invoice-renderer msg=\"config loaded\" env=production http_port=8000 workers=1 log_level=info\n2026-12-12T08:00:00.274000000Z INFO:     Started server process [1]\n2026-12-12T08:00:00.411000000Z INFO:     Waiting for application startup.\n2026-12-12T08:00:00.548000000Z ts=2026-12-02T12:30:02.720Z level=info svc=invoice-renderer msg=\"postgres pool ready\" host=pg-invoices.internal db=invoices min_size=2 max_size=10\n2026-12-12T08:00:00.685000000Z ts=2026-12-02T12:30:02.744Z level=error svc=invoice-renderer msg=\"redis connect failed\" url=redis://redis-cache:6379/2 err=\"WRONGPASS invalid username-password pair or user is disabled.\"\n2026-12-12T08:00:00.822000000Z ts=2026-12-02T12:30:02.745Z level=warn svc=invoice-renderer msg=\"starting without cache; readiness will report unavailable until redis is reachable\"\n2026-12-12T08:00:00.959000000Z INFO:     Application startup complete.\n2026-12-12T08:00:01.096000000Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n2026-12-12T08:00:01.233000000Z ts=2026-12-02T12:30:10.402Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"\n2026-12-12T08:00:01.370000000Z INFO:     10.42.0.1:41002 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable\n2026-12-12T08:00:01.507000000Z INFO:     10.42.1.17:40990 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK\n2026-12-12T08:00:01.644000000Z ts=2026-12-02T12:30:14.881Z level=info svc=invoice-renderer msg=\"invoice rendered\" invoice_id=INV-2026-119002 pages=1 duration_ms=133 cached=false\n2026-12-12T08:00:01.781000000Z ts=2026-12-02T12:30:20.398Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"\n2026-12-12T08:00:01.918000000Z INFO:     10.42.0.1:41018 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable\n2026-12-12T08:00:02.055000000Z ts=2026-12-02T12:30:30.401Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"\n2026-12-12T08:00:02.192000000Z INFO:     10.42.0.1:41034 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable\n2026-12-12T08:00:02.329000000Z ts=2026-12-02T12:30:32.700Z level=info svc=invoice-renderer msg=metrics rendered_total=1 render_p95_ms=133 pg_pool_in_use=0 cache_hits=0 cache_misses=0 cache_errors=3\n2026-12-12T08:00:02.466000000Z ts=2026-12-02T12:30:40.396Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"\n2026-12-12T08:00:02.603000000Z INFO:     10.42.0.1:41050 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-12T08:00:00.000000000Z ts=2026-12-02T12:30:02.611Z level=info svc=invoice-renderer msg=\"starting invoice-renderer\" version=2.14.4 commit=b27e0d1\n2026-12-12T08:00:00.137000000Z ts=2026-12-02T12:30:02.613Z level=info svc=invoice-renderer msg=\"config loaded\" env=production http_port=8000 workers=1 log_level=info\n2026-12-12T08:00:00.274000000Z INFO:     Started server process [1]\n2026-12-12T08:00:00.411000000Z INFO:     Waiting for application startup.\n2026-12-12T08:00:00.548000000Z ts=2026-12-02T12:30:02.720Z level=info svc=invoice-renderer msg=\"postgres pool ready\" host=pg-invoices.internal db=invoices min_size=2 max_size=10\n2026-12-12T08:00:00.685000000Z ts=2026-12-02T12:30:02.744Z level=error svc=invoice-renderer msg=\"redis connect failed\" url=redis://redis-cache:6379/2 err=\"WRONGPASS invalid username-password pair or user is disabled.\"\n2026-12-12T08:00:00.822000000Z ts=2026-12-02T12:30:02.745Z level=warn svc=invoice-renderer msg=\"starting without cache; readiness will report unavailable until redis is reachable\"\n2026-12-12T08:00:00.959000000Z INFO:     Application startup complete.\n2026-12-12T08:00:01.096000000Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n2026-12-12T08:00:01.233000000Z ts=2026-12-02T12:30:10.402Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"\n2026-12-12T08:00:01.370000000Z INFO:     10.42.0.1:41002 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable\n2026-12-12T08:00:01.507000000Z INFO:     10.42.1.17:40990 - \"POST /v1/invoices/render HTTP/1.1\" 200 OK\n2026-12-12T08:00:01.644000000Z ts=2026-12-02T12:30:14.881Z level=info svc=invoice-renderer msg=\"invoice rendered\" invoice_id=INV-2026-119002 pages=1 duration_ms=133 cached=false\n2026-12-12T08:00:01.781000000Z ts=2026-12-02T12:30:20.398Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"\n2026-12-12T08:00:01.918000000Z INFO:     10.42.0.1:41018 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable\n2026-12-12T08:00:02.055000000Z ts=2026-12-02T12:30:30.401Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"\n2026-12-12T08:00:02.192000000Z INFO:     10.42.0.1:41034 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable\n2026-12-12T08:00:02.329000000Z ts=2026-12-02T12:30:32.700Z level=info svc=invoice-renderer msg=metrics rendered_total=1 render_p95_ms=133 pg_pool_in_use=0 cache_hits=0 cache_misses=0 cache_errors=3\n2026-12-12T08:00:02.466000000Z ts=2026-12-02T12:30:40.396Z level=warn svc=invoice-renderer msg=\"readiness check failed\" dependency=redis err=\"AuthenticationError: WRONGPASS invalid username-password pair or user is disabled.\"\n2026-12-12T08:00:02.603000000Z INFO:     10.42.0.1:41050 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

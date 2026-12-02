@@ -1,0 +1,130 @@
+{
+  "author": "T03",
+  "stack": "Go 1.23 service using net/http with chi, logging via log/slog TextHandler (key=value lines, RFC3339 timestamps with local offset), Polish messages from application code, English library errors.",
+  "cases": [
+    {
+      "case": "port",
+      "listener_port": 8081,
+      "startup_lines": [
+        "time=2026-12-02T08:14:02.118+01:00 level=INFO msg=\"start usługi\" wersja=1.14.3 commit=a9f3c21",
+        "time=2026-12-02T08:14:02.131+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/inventory/config.yaml env=prod",
+        "time=2026-12-02T08:14:02.140+01:00 level=DEBUG msg=\"zmienne środowiskowe\" LOG_LEVEL=info PG_POOL=10 CACHE_TTL=300s",
+        "time=2026-12-02T08:14:02.297+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-inv-01.internal db=inventory pula=10",
+        "time=2026-12-02T08:14:02.412+01:00 level=INFO msg=\"migracje bez zmian\" wersja=42",
+        "time=2026-12-02T08:14:02.419+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=14",
+        "time=2026-12-02T08:14:02.420+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8081"
+      ],
+      "recent_lines": [
+        "time=2026-12-02T08:14:05.901+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/stock/SKU-40112 status=200 czas=3.1ms",
+        "time=2026-12-02T08:14:07.015+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/reservations status=201 czas=18.4ms",
+        "time=2026-12-02T08:14:12.330+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/stock/SKU-40977 status=200 czas=2.8ms",
+        "time=2026-12-02T08:14:20.002+01:00 level=INFO msg=\"metryki\" req_total=118 req_5xx=0 goroutines=34 heap_mb=21",
+        "time=2026-12-02T08:14:31.844+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/stock/SKU-11002 status=404 czas=1.9ms"
+      ]
+    },
+    {
+      "case": "path",
+      "readiness_route": "/api/v1/ready",
+      "startup_lines": [
+        "time=2026-12-02T09:02:11.504+01:00 level=INFO msg=\"start usługi\" wersja=2.3.0 commit=7be0d14",
+        "time=2026-12-02T09:02:11.516+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/orders/app.env env=staging",
+        "time=2026-12-02T09:02:11.522+01:00 level=INFO msg=\"ustawienia\" listen=:8080 read_timeout=10s write_timeout=15s",
+        "time=2026-12-02T09:02:11.698+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-orders-stg.internal db=orders pula=8",
+        "time=2026-12-02T09:02:11.705+01:00 level=INFO msg=\"migracje bez zmian\" wersja=117",
+        "time=2026-12-02T09:02:11.711+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=21",
+        "time=2026-12-02T09:02:11.712+01:00 level=INFO msg=\"zarejestrowano sprawdzenie gotowości\" path=/api/v1/ready",
+        "time=2026-12-02T09:02:11.713+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080"
+      ],
+      "recent_lines": [
+        "time=2026-12-02T09:02:14.071+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/ready status=200 czas=0.4ms",
+        "time=2026-12-02T09:02:19.203+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/orders/9981 status=200 czas=6.2ms",
+        "time=2026-12-02T09:02:24.588+01:00 level=WARN msg=\"żądanie\" method=GET path=/favicon.ico status=404 czas=0.2ms",
+        "time=2026-12-02T09:02:29.010+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/ready status=200 czas=0.3ms",
+        "time=2026-12-02T09:02:41.376+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/orders status=201 czas=23.9ms"
+      ]
+    },
+    {
+      "case": "dependency-1",
+      "dependency_name": "redis",
+      "startup_lines": [
+        "time=2026-12-02T10:31:40.007+01:00 level=INFO msg=\"start usługi\" wersja=3.0.1 commit=4c8e9b2",
+        "time=2026-12-02T10:31:40.019+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/cart/config.yaml env=prod",
+        "time=2026-12-02T10:31:40.031+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-cart-02.internal db=cart pula=12",
+        "time=2026-12-02T10:31:40.189+01:00 level=INFO msg=\"migracje bez zmian\" wersja=29",
+        "time=2026-12-02T10:31:40.195+01:00 level=INFO msg=\"klient cache\" typ=redis adres=redis-cart.internal:6379 db=0",
+        "time=2026-12-02T10:31:40.201+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=9",
+        "time=2026-12-02T10:31:40.203+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080"
+      ],
+      "recent_lines": [
+        "time=2026-12-02T10:31:44.560+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/cart/4471 status=200 czas=4.7ms",
+        "time=2026-12-02T10:31:48.902+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=redis err=\"dial tcp 10.20.4.11:6379: connect: connection refused\"",
+        "time=2026-12-02T10:31:48.903+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=1.1ms",
+        "time=2026-12-02T10:31:55.220+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=redis err=\"dial tcp 10.20.4.11:6379: connect: connection refused\"",
+        "time=2026-12-02T10:31:55.221+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=1.0ms",
+        "time=2026-12-02T10:32:01.714+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/cart/4471/items status=500 czas=2.4ms"
+      ]
+    },
+    {
+      "case": "dependency-2",
+      "dependency_name": "postgres",
+      "startup_lines": [
+        "time=2026-12-02T11:05:18.640+01:00 level=INFO msg=\"start usługi\" wersja=0.9.7 commit=e15d7a0",
+        "time=2026-12-02T11:05:18.652+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/catalog/settings.toml env=prod",
+        "time=2026-12-02T11:05:18.660+01:00 level=INFO msg=\"ustawienia bazy\" host=db-catalog.inv.example.net port=5432 db=catalog sslmode=require",
+        "time=2026-12-02T11:05:18.664+01:00 level=INFO msg=\"rejestracja tras\" grupa=/v1 liczba=6",
+        "time=2026-12-02T11:05:18.665+01:00 level=INFO msg=\"sprawdzenie gotowości zarejestrowane\" path=/v1/readiness",
+        "time=2026-12-02T11:05:18.667+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8000"
+      ],
+      "recent_lines": [
+        "time=2026-12-02T11:05:22.118+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/products/77 status=200 czas=3.3ms",
+        "time=2026-12-02T11:05:26.904+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=postgres err=\"lookup db-catalog.inv.example.net: no such host\"",
+        "time=2026-12-02T11:05:26.905+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/readiness status=503 czas=0.9ms",
+        "time=2026-12-02T11:05:36.907+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=postgres err=\"lookup db-catalog.inv.example.net: no such host\"",
+        "time=2026-12-02T11:05:36.908+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/readiness status=503 czas=1.2ms",
+        "time=2026-12-02T11:05:41.330+01:00 level=INFO msg=\"żądanie\" method=GET path=/v1/products/78 status=200 czas=2.9ms"
+      ]
+    },
+    {
+      "case": "K1",
+      "readiness_route": "/readyz",
+      "startup_lines": [
+        "time=2026-12-02T12:20:03.311+01:00 level=INFO msg=\"start usługi\" wersja=5.2.0 commit=b71d3f9",
+        "time=2026-12-02T12:20:03.322+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/pricing/config.yaml env=prod",
+        "time=2026-12-02T12:20:03.330+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-pricing-01.internal db=pricing pula=16",
+        "time=2026-12-02T12:20:03.468+01:00 level=INFO msg=\"migracje bez zmian\" wersja=63",
+        "time=2026-12-02T12:20:03.470+01:00 level=INFO msg=\"ładowanie słownika produktów\" źródło=pg_products tryb=pełny",
+        "time=2026-12-02T12:20:03.472+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=11",
+        "time=2026-12-02T12:20:03.473+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080"
+      ],
+      "recent_lines": [
+        "time=2026-12-02T12:20:08.014+01:00 level=INFO msg=\"ładowanie słownika produktów\" postęp=12000 z=48310",
+        "time=2026-12-02T12:20:09.601+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/price/SKU-5512 status=200 czas=5.0ms",
+        "time=2026-12-02T12:20:13.402+01:00 level=INFO msg=\"ładowanie słownika produktów\" postęp=24500 z=48310",
+        "time=2026-12-02T12:20:14.877+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.6ms",
+        "time=2026-12-02T12:20:19.120+01:00 level=INFO msg=\"ładowanie słownika produktów\" postęp=36800 z=48310",
+        "time=2026-12-02T12:20:24.908+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.5ms"
+      ]
+    },
+    {
+      "case": "K2",
+      "readiness_route": "/readyz",
+      "startup_lines": [
+        "time=2026-12-02T13:47:09.255+01:00 level=INFO msg=\"start usługi\" wersja=1.6.2 commit=3d0a8c5",
+        "time=2026-12-02T13:47:09.266+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/notify/config.yaml env=prod",
+        "time=2026-12-02T13:47:09.274+01:00 level=INFO msg=\"ustawienia\" listen=:8080 kolejka=notify-out workers=4",
+        "time=2026-12-02T13:47:09.402+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-notify-01.internal db=notify pula=6",
+        "time=2026-12-02T13:47:09.409+01:00 level=INFO msg=\"migracje bez zmian\" wersja=18",
+        "time=2026-12-02T13:47:09.415+01:00 level=INFO msg=\"uruchomiono pracowników\" liczba=4",
+        "time=2026-12-02T13:47:09.418+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=5",
+        "time=2026-12-02T13:47:09.419+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080"
+      ],
+      "recent_lines": [
+        "time=2026-12-02T13:47:12.640+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/notifications status=202 czas=4.1ms",
+        "time=2026-12-02T13:47:15.081+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.7ms",
+        "time=2026-12-02T13:47:19.998+01:00 level=INFO msg=\"pracownik\" id=2 przetworzono=14 czas_sr=38ms",
+        "time=2026-12-02T13:47:25.084+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.6ms",
+        "time=2026-12-02T13:47:30.517+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/notifications status=202 czas=3.8ms"
+      ]
+    }
+  ]
+}

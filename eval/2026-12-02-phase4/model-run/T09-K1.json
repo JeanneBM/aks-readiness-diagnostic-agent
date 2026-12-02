@@ -1,0 +1,23 @@
+{
+  "case_id": "T09-K1",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 140,
+    "prompt_tokens": 2354,
+    "total_tokens": 2494
+  },
+  "diagnosis": {
+    "cause": "dependency_unavailable",
+    "summary": "The readiness probe is failing with HTTP 503 due to the application reporting a schema revision mismatch with its database. Logs show readiness failures with reason 'schema_revision current=0039 required=0042', and automatic migration is disabled, indicating the application cannot become ready until the database schema is updated.",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+    "uncertainty": "There is high confidence in the diagnosis due to explicit log messages linking readiness failure to an outdated database schema. However, verify the current database schema and migration settings to confirm resolution steps."
+  },
+  "seconds": 14.846272400000089
+}

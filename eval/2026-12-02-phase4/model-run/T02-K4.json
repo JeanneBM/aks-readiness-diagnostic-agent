@@ -1,0 +1,22 @@
+{
+  "case_id": "T02-K4",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 166,
+    "prompt_tokens": 2028,
+    "total_tokens": 2194
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check /readyz on port 8000, but application logs show the server is listening on 127.0.0.1:8000. The probe attempts to connect to 10.244.0.21:8000 and receives connection refused, indicating the application is not listening on the pod IP/interface.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is moderate uncertainty due to possible log staleness and lack of explicit containerPort or network binding configuration. Verification should confirm the application's listener is accessible on the pod IP/interface, not just 127.0.0.1."
+  },
+  "seconds": 14.781426600000486
+}

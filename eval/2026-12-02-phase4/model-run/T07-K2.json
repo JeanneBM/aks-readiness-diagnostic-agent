@@ -1,0 +1,21 @@
+{
+  "case_id": "T07-K2",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 131,
+    "prompt_tokens": 2799,
+    "total_tokens": 2930
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check path /readiness on port 7000, but application logs show the server is listening on port 8080. This port mismatch likely causes the readiness probe to fail with HTTP 503 responses.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "events"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in a port mismatch due to explicit probe configuration and application log evidence. However, log rotation or staleness is possible; verify current probe and listener configuration to confirm."
+  },
+  "seconds": 13.780966099999205
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "T05-dependency-1",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 160,
+    "prompt_tokens": 6670,
+    "total_tokens": 6830
+  },
+  "diagnosis": {
+    "cause": "dependency_unavailable",
+    "summary": "The readiness probe to /api/ready on port 8081 fails with HTTP 503. Application logs show the readiness endpoint returns 503 because the PostgreSQL database (lieferschein-db:5432) is not reachable, with repeated connection refused and timeout errors. This indicates the readiness failure is due to an unavailable external dependency (the database).",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+    "uncertainty": "There is strong evidence that the readiness probe fails due to database unavailability. However, log timing may be slightly uncertain due to possible log staleness or rotation (see snapshot-limit), so verify with current status and logs if needed."
+  },
+  "seconds": 15.609942400000364
+}

@@ -1,0 +1,163 @@
+{
+  "author": "T10",
+  "stack": "Python 3.12, FastAPI on Uvicorn, asyncpg (PostgreSQL), redis-py asyncio, stdlib logging with key=value messages",
+  "cases": [
+    {
+      "case": "port",
+      "listener_port": 8000,
+      "startup_lines": [
+        "2026-12-02 09:12:01,104 INFO docrender.config: loaded settings env=production log_level=INFO workers=1",
+        "2026-12-02 09:12:01,105 INFO docrender.config: http bind=0.0.0.0:8000 root_path=\"\"",
+        "2026-12-02 09:12:01,106 INFO docrender.config: postgres dsn=postgresql://docrender:***@pg-main.data.svc:5432/docrender pool_min=2 pool_max=10",
+        "2026-12-02 09:12:01,106 INFO docrender.config: redis url=redis://redis-cache.data.svc:6379/3",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 09:12:01,298 INFO docrender.db: postgres pool created size=2",
+        "2026-12-02 09:12:01,317 INFO docrender.cache: redis ping ok latency_ms=3.1",
+        "2026-12-02 09:12:01,402 INFO docrender.templates: loaded templates count=14 dir=/app/templates",
+        "2026-12-02 09:12:01,403 INFO docrender.app: routes registered count=9 readiness=/readyz liveness=/livez",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "2026-12-02 09:12:31,012 INFO docrender.render: render done invoice_id=INV-2026-118342 template=invoice_v3 pages=2 ms=184",
+        "INFO:     10.42.3.17:48812 - \"POST /v1/invoices/INV-2026-118342/pdf HTTP/1.1\" 200 OK",
+        "INFO:     10.42.3.17:48830 - \"GET /v1/invoices/INV-2026-118299/pdf HTTP/1.1\" 200 OK",
+        "2026-12-02 09:12:46,550 INFO docrender.render: cache hit invoice_id=INV-2026-118299",
+        "2026-12-02 09:13:01,403 INFO docrender.metrics: renders_total=2 cache_hits=1 errors=0 pg_pool_in_use=0/2"
+      ]
+    },
+    {
+      "case": "path",
+      "readiness_route": "/readyz",
+      "startup_lines": [
+        "2026-12-02 10:03:44,871 INFO docrender.config: loaded settings env=production log_level=INFO workers=1",
+        "2026-12-02 10:03:44,872 INFO docrender.config: http bind=0.0.0.0:8000 root_path=\"\"",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 10:03:45,060 INFO docrender.db: postgres pool created size=2",
+        "2026-12-02 10:03:45,079 INFO docrender.cache: redis ping ok latency_ms=2.4",
+        "2026-12-02 10:03:45,151 INFO docrender.templates: loaded templates count=14 dir=/app/templates",
+        "2026-12-02 10:03:45,152 INFO docrender.app: routes registered count=9 readiness=/readyz liveness=/livez",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.1.1:39502 - \"GET /livez HTTP/1.1\" 200 OK",
+        "INFO:     10.42.1.1:39504 - \"GET /ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.2.9:51220 - \"GET /v1/invoices/INV-2026-118410/pdf HTTP/1.1\" 200 OK",
+        "INFO:     10.42.1.1:39530 - \"GET /livez HTTP/1.1\" 200 OK",
+        "INFO:     10.42.1.1:39532 - \"GET /ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.1.1:39560 - \"GET /ready HTTP/1.1\" 404 Not Found",
+        "2026-12-02 10:04:45,152 INFO docrender.metrics: renders_total=0 cache_hits=1 errors=0 pg_pool_in_use=0/2"
+      ]
+    },
+    {
+      "case": "dependency-1",
+      "dependency_name": "postgres",
+      "startup_lines": [
+        "2026-12-02 11:20:07,331 INFO docrender.config: loaded settings env=production log_level=INFO workers=1",
+        "2026-12-02 11:20:07,332 INFO docrender.config: http bind=0.0.0.0:8000 root_path=\"\"",
+        "2026-12-02 11:20:07,332 INFO docrender.config: postgres dsn=postgresql://docrender:***@pg-main.data.svc:5432/docrender pool_min=2 pool_max=10",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 11:20:07,519 WARNING docrender.db: postgres pool init failed, will retry in background error=\"[Errno 111] Connect call failed ('10.43.88.21', 5432)\"",
+        "2026-12-02 11:20:07,540 INFO docrender.cache: redis ping ok latency_ms=2.9",
+        "2026-12-02 11:20:07,611 INFO docrender.templates: loaded templates count=14 dir=/app/templates",
+        "2026-12-02 11:20:07,612 INFO docrender.app: routes registered count=9 readiness=/readyz liveness=/livez",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "2026-12-02 11:20:12,618 WARNING docrender.db: postgres reconnect attempt=1 failed error=\"[Errno 111] Connect call failed ('10.43.88.21', 5432)\"",
+        "INFO:     10.42.0.1:60114 - \"GET /livez HTTP/1.1\" 200 OK",
+        "2026-12-02 11:20:15,004 WARNING docrender.health: readiness check failed dep=postgres reason=\"pool not initialized\"",
+        "INFO:     10.42.0.1:60116 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 11:20:22,630 WARNING docrender.db: postgres reconnect attempt=2 failed error=\"[Errno 111] Connect call failed ('10.43.88.21', 5432)\"",
+        "2026-12-02 11:20:25,003 WARNING docrender.health: readiness check failed dep=postgres reason=\"pool not initialized\"",
+        "INFO:     10.42.0.1:60140 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.42.0.1:60142 - \"GET /livez HTTP/1.1\" 200 OK",
+        "2026-12-02 11:20:42,651 WARNING docrender.db: postgres reconnect attempt=3 failed error=\"[Errno 111] Connect call failed ('10.43.88.21', 5432)\"",
+        "2026-12-02 11:20:45,002 WARNING docrender.health: readiness check failed dep=postgres reason=\"pool not initialized\"",
+        "INFO:     10.42.0.1:60188 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 11:21:07,612 INFO docrender.metrics: renders_total=0 cache_hits=0 errors=0 pg_pool_in_use=0/0"
+      ]
+    },
+    {
+      "case": "dependency-2",
+      "dependency_name": "redis",
+      "startup_lines": [
+        "2026-12-02 13:45:50,210 INFO docrender.config: loaded settings env=production log_level=INFO workers=1",
+        "2026-12-02 13:45:50,211 INFO docrender.config: http bind=0.0.0.0:8000 root_path=\"\"",
+        "2026-12-02 13:45:50,211 INFO docrender.config: redis url=redis://redis-cache.data.svc:6379/3 connect_timeout=2.0",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 13:45:50,402 INFO docrender.db: postgres pool created size=2",
+        "2026-12-02 13:45:52,409 ERROR docrender.cache: redis ping failed error=\"Timeout connecting to server\"",
+        "2026-12-02 13:45:52,480 INFO docrender.templates: loaded templates count=14 dir=/app/templates",
+        "2026-12-02 13:45:52,481 INFO docrender.app: routes registered count=9 readiness=/readyz liveness=/livez",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.0.1:44310 - \"GET /livez HTTP/1.1\" 200 OK",
+        "2026-12-02 13:45:57,003 WARNING docrender.health: readiness check failed dep=redis error=\"redis.exceptions.TimeoutError: Timeout connecting to server\" elapsed_ms=2001",
+        "INFO:     10.42.0.1:44312 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 13:46:07,004 WARNING docrender.health: readiness check failed dep=redis error=\"redis.exceptions.TimeoutError: Timeout connecting to server\" elapsed_ms=2002",
+        "INFO:     10.42.0.1:44336 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.42.0.1:44338 - \"GET /livez HTTP/1.1\" 200 OK",
+        "2026-12-02 13:46:17,005 WARNING docrender.health: readiness check failed dep=redis error=\"redis.exceptions.TimeoutError: Timeout connecting to server\" elapsed_ms=2001",
+        "INFO:     10.42.0.1:44360 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 13:46:52,481 INFO docrender.metrics: renders_total=0 cache_hits=0 errors=0 pg_pool_in_use=0/2"
+      ]
+    },
+    {
+      "case": "K3",
+      "readiness_route": "/ready",
+      "startup_lines": [
+        "2026-12-02 15:02:18,640 INFO docrender.config: loaded settings env=production log_level=INFO workers=1",
+        "2026-12-02 15:02:18,641 INFO docrender.config: http bind=0.0.0.0:8000 root_path=\"\"",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 15:02:18,833 INFO docrender.db: postgres pool created size=2",
+        "2026-12-02 15:02:18,851 INFO docrender.cache: redis ping ok latency_ms=2.7",
+        "2026-12-02 15:02:18,922 INFO docrender.templates: loaded templates count=14 dir=/app/templates",
+        "2026-12-02 15:02:18,923 INFO docrender.app: route registered method=GET path=/ready name=readiness",
+        "2026-12-02 15:02:18,923 INFO docrender.app: route registered method=GET path=/livez name=liveness",
+        "2026-12-02 15:02:18,924 INFO docrender.app: routes registered count=9 readiness=/ready liveness=/livez",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.0.1:52018 - \"GET /livez HTTP/1.1\" 200 OK",
+        "INFO:     10.42.0.1:52020 - \"GET /ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:52044 - \"GET /ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.4.3:37790 - \"POST /v1/invoices/INV-2026-118501/pdf HTTP/1.1\" 200 OK",
+        "2026-12-02 15:02:41,277 INFO docrender.render: render done invoice_id=INV-2026-118501 template=invoice_v3 pages=1 ms=142",
+        "INFO:     10.42.0.1:52070 - \"GET /livez HTTP/1.1\" 200 OK",
+        "INFO:     10.42.0.1:52072 - \"GET /ready HTTP/1.1\" 404 Not Found",
+        "2026-12-02 15:03:18,924 INFO docrender.metrics: renders_total=1 cache_hits=0 errors=0 pg_pool_in_use=0/2"
+      ]
+    },
+    {
+      "case": "K4",
+      "listener_port": 9090,
+      "startup_lines": [
+        "2026-12-02 16:30:02,015 INFO docrender.config: loaded settings env=production log_level=INFO workers=1",
+        "2026-12-02 16:30:02,016 INFO docrender.config: http bind=127.0.0.1:9090 root_path=\"\"",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 16:30:02,204 INFO docrender.db: postgres pool created size=2",
+        "2026-12-02 16:30:02,221 INFO docrender.cache: redis ping ok latency_ms=3.4",
+        "2026-12-02 16:30:02,290 INFO docrender.templates: loaded templates count=14 dir=/app/templates",
+        "2026-12-02 16:30:02,291 INFO docrender.app: routes registered count=9 readiness=/readyz liveness=/livez",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://127.0.0.1:9090 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "2026-12-02 16:30:32,291 INFO docrender.cache: template cache warm entries=14",
+        "2026-12-02 16:31:02,291 INFO docrender.metrics: renders_total=0 cache_hits=0 errors=0 pg_pool_in_use=0/2"
+      ]
+    }
+  ]
+}

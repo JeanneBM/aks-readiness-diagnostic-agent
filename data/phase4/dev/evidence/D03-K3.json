@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/readyz\", \"port\": 3000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 404"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-20T08:00:00.000000000Z ts=2026-12-02T13:02:44.077Z level=info logger=quotes.main msg=\"starting quote-svc\" version=2.15.1 commit=03ad9f2 python=3.12.7 pid=1\n2026-12-20T08:00:00.137000000Z ts=2026-12-02T13:02:44.080Z level=info logger=quotes.config msg=\"configuration loaded\" env=production region=westeurope http_host=0.0.0.0 http_port=8080 log_level=info\n2026-12-20T08:00:00.274000000Z ts=2026-12-02T13:02:44.080Z level=info logger=quotes.config msg=\"postgres settings\" host=pg-quotes.internal port=5432 db=quotes user=quote_svc pool_min=2 pool_max=10 sslmode=require\n2026-12-20T08:00:00.411000000Z ts=2026-12-02T13:02:44.081Z level=info logger=quotes.config msg=\"redis settings\" url=redis://quote_svc:***@redis-quotes.internal:6379/0 purpose=idempotency key_ttl_s=86400\n2026-12-20T08:00:00.548000000Z ts=2026-12-02T13:02:44.081Z level=info logger=quotes.config msg=\"carrier gateway settings\" base_url=https://carrierhub.internal/api/v2 timeout_s=4.0 retries=2\n2026-12-20T08:00:00.685000000Z ts=2026-12-02T13:02:44.093Z level=info logger=quotes.main msg=\"routers mounted\" count=4 routers=quotes,carriers,admin,health\n2026-12-20T08:00:00.822000000Z INFO:     Started server process [1]\n2026-12-20T08:00:00.959000000Z INFO:     Waiting for application startup.\n2026-12-20T08:00:01.096000000Z ts=2026-12-02T13:02:44.262Z level=info logger=quotes.db msg=\"postgres pool ready\" host=pg-quotes.internal db=quotes size=2 server_version=16.4\n2026-12-20T08:00:01.233000000Z ts=2026-12-02T13:02:44.277Z level=info logger=quotes.redis msg=\"redis connected\" host=redis-quotes.internal:6379 db=0 server_version=7.2.5\n2026-12-20T08:00:01.370000000Z ts=2026-12-02T13:02:45.081Z level=info logger=quotes.ratecards msg=\"ratecards loaded\" source=/app/data/ratecards carriers=14 rows=48377 elapsed_ms=803\n2026-12-20T08:00:01.507000000Z ts=2026-12-02T13:02:45.249Z level=info logger=httpx msg=\"HTTP Request: POST https://carrierhub.internal/oauth/token \\\"HTTP/1.1 200 OK\\\"\"\n2026-12-20T08:00:01.644000000Z ts=2026-12-02T13:02:45.250Z level=info logger=quotes.carriers msg=\"carrier gateway token acquired\" expires_in_s=3600\n2026-12-20T08:00:01.781000000Z ts=2026-12-02T13:02:45.251Z level=info logger=quotes.health msg=\"health endpoints registered\" liveness=/livez readiness=/readyz\n2026-12-20T08:00:01.918000000Z INFO:     Application startup complete.\n2026-12-20T08:00:02.055000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-20T08:00:02.192000000Z INFO:     10.224.0.5:39218 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:02.329000000Z INFO:     10.224.0.5:57402 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:02.466000000Z INFO:     10.224.0.5:44176 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:02.603000000Z ts=2026-12-02T13:03:15.256Z level=info logger=quotes.outbox msg=\"outbox flush\" pending=0 published=0 elapsed_ms=4\n2026-12-20T08:00:02.740000000Z INFO:     10.224.0.5:60934 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:02.877000000Z INFO:     10.224.0.5:35588 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:03.014000000Z INFO:     10.224.0.5:48020 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:03.151000000Z ts=2026-12-02T13:03:45.252Z level=info logger=quotes.metrics msg=\"runtime stats\" uptime_s=60 rss_mb=147 open_fds=22 inflight=0 requests_total=6 requests_4xx=6 requests_5xx=0\n2026-12-20T08:00:03.288000000Z ts=2026-12-02T13:03:45.258Z level=info logger=quotes.outbox msg=\"outbox flush\" pending=0 published=0 elapsed_ms=3\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-20T08:00:00.000000000Z ts=2026-12-02T13:02:44.077Z level=info logger=quotes.main msg=\"starting quote-svc\" version=2.15.1 commit=03ad9f2 python=3.12.7 pid=1\n2026-12-20T08:00:00.137000000Z ts=2026-12-02T13:02:44.080Z level=info logger=quotes.config msg=\"configuration loaded\" env=production region=westeurope http_host=0.0.0.0 http_port=8080 log_level=info\n2026-12-20T08:00:00.274000000Z ts=2026-12-02T13:02:44.080Z level=info logger=quotes.config msg=\"postgres settings\" host=pg-quotes.internal port=5432 db=quotes user=quote_svc pool_min=2 pool_max=10 sslmode=require\n2026-12-20T08:00:00.411000000Z ts=2026-12-02T13:02:44.081Z level=info logger=quotes.config msg=\"redis settings\" url=redis://quote_svc:***@redis-quotes.internal:6379/0 purpose=idempotency key_ttl_s=86400\n2026-12-20T08:00:00.548000000Z ts=2026-12-02T13:02:44.081Z level=info logger=quotes.config msg=\"carrier gateway settings\" base_url=https://carrierhub.internal/api/v2 timeout_s=4.0 retries=2\n2026-12-20T08:00:00.685000000Z ts=2026-12-02T13:02:44.093Z level=info logger=quotes.main msg=\"routers mounted\" count=4 routers=quotes,carriers,admin,health\n2026-12-20T08:00:00.822000000Z INFO:     Started server process [1]\n2026-12-20T08:00:00.959000000Z INFO:     Waiting for application startup.\n2026-12-20T08:00:01.096000000Z ts=2026-12-02T13:02:44.262Z level=info logger=quotes.db msg=\"postgres pool ready\" host=pg-quotes.internal db=quotes size=2 server_version=16.4\n2026-12-20T08:00:01.233000000Z ts=2026-12-02T13:02:44.277Z level=info logger=quotes.redis msg=\"redis connected\" host=redis-quotes.internal:6379 db=0 server_version=7.2.5\n2026-12-20T08:00:01.370000000Z ts=2026-12-02T13:02:45.081Z level=info logger=quotes.ratecards msg=\"ratecards loaded\" source=/app/data/ratecards carriers=14 rows=48377 elapsed_ms=803\n2026-12-20T08:00:01.507000000Z ts=2026-12-02T13:02:45.249Z level=info logger=httpx msg=\"HTTP Request: POST https://carrierhub.internal/oauth/token \\\"HTTP/1.1 200 OK\\\"\"\n2026-12-20T08:00:01.644000000Z ts=2026-12-02T13:02:45.250Z level=info logger=quotes.carriers msg=\"carrier gateway token acquired\" expires_in_s=3600\n2026-12-20T08:00:01.781000000Z ts=2026-12-02T13:02:45.251Z level=info logger=quotes.health msg=\"health endpoints registered\" liveness=/livez readiness=/readyz\n2026-12-20T08:00:01.918000000Z INFO:     Application startup complete.\n2026-12-20T08:00:02.055000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-20T08:00:02.192000000Z INFO:     10.224.0.5:39218 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:02.329000000Z INFO:     10.224.0.5:57402 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:02.466000000Z INFO:     10.224.0.5:44176 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:02.603000000Z ts=2026-12-02T13:03:15.256Z level=info logger=quotes.outbox msg=\"outbox flush\" pending=0 published=0 elapsed_ms=4\n2026-12-20T08:00:02.740000000Z INFO:     10.224.0.5:60934 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:02.877000000Z INFO:     10.224.0.5:35588 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:03.014000000Z INFO:     10.224.0.5:48020 - \"GET /readyz HTTP/1.1\" 404 Not Found\n2026-12-20T08:00:03.151000000Z ts=2026-12-02T13:03:45.252Z level=info logger=quotes.metrics msg=\"runtime stats\" uptime_s=60 rss_mb=147 open_fds=22 inflight=0 requests_total=6 requests_4xx=6 requests_5xx=0\n2026-12-20T08:00:03.288000000Z ts=2026-12-02T13:03:45.258Z level=info logger=quotes.outbox msg=\"outbox flush\" pending=0 published=0 elapsed_ms=3\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

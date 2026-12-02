@@ -1,0 +1,186 @@
+{
+  "author": "T07",
+  "stack": "Python 3.12, FastAPI on uvicorn, asyncpg (PostgreSQL), redis-py asyncio, own logging.Formatter in plain text; service renders invoice PDFs (faktury-render)",
+  "cases": [
+    {
+      "case": "port",
+      "listener_port": 8085,
+      "startup_lines": [
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 08:41:17,204 INFO  faktury.app: Uruchamianie faktury-render v2.14.3 (commit 9f3c1ab)",
+        "2026-12-02 08:41:17,205 INFO  faktury.config: Wczytano konfigurację z /etc/faktury/config.yaml (profil=prod)",
+        "2026-12-02 08:41:17,206 INFO  faktury.config: Port HTTP: 8085, liczba workerów renderujących: 4",
+        "2026-12-02 08:41:17,311 INFO  faktury.db: Połączono z bazą PostgreSQL faktury@pg-faktury:5432 (pula min=2 max=10)",
+        "2026-12-02 08:41:17,358 INFO  faktury.cache: Połączono z Redis redis-faktury:6379/2",
+        "2026-12-02 08:41:17,902 INFO  faktury.render: Załadowano 37 szablonów faktur i 6 czcionek",
+        "2026-12-02 08:41:17,903 INFO  faktury.render: Pula renderująca gotowa (4 workery, kolejka max=200)",
+        "2026-12-02 08:41:17,904 INFO  faktury.app: Endpointy kontrolne: /health/live, /health/ready, /metrics",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8085 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.244.3.1:40122 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.3.1:40124 - \"GET /health/ready HTTP/1.1\" 200 OK",
+        "2026-12-02 08:41:29,517 INFO  faktury.api: Żądanie renderowania faktury FV/2026/12/00417 (klient=3381, szablon=standard_pl)",
+        "2026-12-02 08:41:30,088 INFO  faktury.render: Wyrenderowano FV/2026/12/00417 w 571 ms (2 strony, 84 KB)",
+        "INFO:     10.244.1.17:55302 - \"POST /api/v1/faktury/render HTTP/1.1\" 200 OK",
+        "INFO:     10.244.3.1:40188 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.3.1:40190 - \"GET /health/ready HTTP/1.1\" 200 OK",
+        "INFO:     10.244.2.9:38810 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-12-02 08:42:17,905 INFO  faktury.metrics: Statystyki: wyrenderowano=1 błędy=0 kolejka=0/200 śr_czas_ms=571"
+      ]
+    },
+    {
+      "case": "path",
+      "readiness_route": "/health/ready",
+      "startup_lines": [
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 10:03:52,118 INFO  faktury.app: Uruchamianie faktury-render v2.14.3 (commit 9f3c1ab)",
+        "2026-12-02 10:03:52,119 INFO  faktury.config: Wczytano konfigurację z /etc/faktury/config.yaml (profil=prod)",
+        "2026-12-02 10:03:52,120 INFO  faktury.config: Port HTTP: 8080, liczba workerów renderujących: 4",
+        "2026-12-02 10:03:52,233 INFO  faktury.db: Połączono z bazą PostgreSQL faktury@pg-faktury:5432 (pula min=2 max=10)",
+        "2026-12-02 10:03:52,270 INFO  faktury.cache: Połączono z Redis redis-faktury:6379/2",
+        "2026-12-02 10:03:52,811 INFO  faktury.render: Załadowano 37 szablonów faktur i 6 czcionek",
+        "2026-12-02 10:03:52,812 INFO  faktury.render: Pula renderująca gotowa (4 workery, kolejka max=200)",
+        "2026-12-02 10:03:52,813 INFO  faktury.app: Endpointy kontrolne: /health/live, /health/ready, /metrics",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.244.1.1:51420 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:51422 - \"GET /readiness HTTP/1.1\" 404 Not Found",
+        "INFO:     10.244.2.9:47716 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:51466 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:51468 - \"GET /readiness HTTP/1.1\" 404 Not Found",
+        "INFO:     10.244.1.1:51502 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:51504 - \"GET /readiness HTTP/1.1\" 404 Not Found",
+        "2026-12-02 10:04:52,814 INFO  faktury.metrics: Statystyki: wyrenderowano=0 błędy=0 kolejka=0/200 śr_czas_ms=0"
+      ]
+    },
+    {
+      "case": "dependency-1",
+      "dependency_name": "PostgreSQL",
+      "startup_lines": [
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 11:27:05,640 INFO  faktury.app: Uruchamianie faktury-render v2.14.3 (commit 9f3c1ab)",
+        "2026-12-02 11:27:05,641 INFO  faktury.config: Wczytano konfigurację z /etc/faktury/config.yaml (profil=prod)",
+        "2026-12-02 11:27:05,642 INFO  faktury.config: Port HTTP: 8080, liczba workerów renderujących: 4",
+        "2026-12-02 11:27:05,655 WARNING faktury.db: Nie udało się połączyć z bazą PostgreSQL pg-faktury:5432: [Errno 111] Connect call failed ('10.96.41.12', 5432) - ponowię w tle",
+        "2026-12-02 11:27:05,701 INFO  faktury.cache: Połączono z Redis redis-faktury:6379/2",
+        "2026-12-02 11:27:06,233 INFO  faktury.render: Załadowano 37 szablonów faktur i 6 czcionek",
+        "2026-12-02 11:27:06,234 INFO  faktury.render: Pula renderująca gotowa (4 workery, kolejka max=200)",
+        "2026-12-02 11:27:06,235 INFO  faktury.app: Endpointy kontrolne: /health/live, /health/ready, /metrics",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.244.2.1:33010 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "2026-12-02 11:27:14,108 WARNING faktury.health: Gotowość: NIE - baza PostgreSQL niedostępna (ConnectionRefusedError: [Errno 111] Connect call failed ('10.96.41.12', 5432))",
+        "INFO:     10.244.2.1:33012 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 11:27:15,660 WARNING faktury.db: Ponowna próba połączenia z PostgreSQL (3/∞) nieudana: [Errno 111] Connect call failed ('10.96.41.12', 5432)",
+        "INFO:     10.244.2.9:51874 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "INFO:     10.244.2.1:33058 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "2026-12-02 11:27:24,107 WARNING faktury.health: Gotowość: NIE - baza PostgreSQL niedostępna (ConnectionRefusedError: [Errno 111] Connect call failed ('10.96.41.12', 5432))",
+        "INFO:     10.244.2.1:33060 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 11:27:35,664 WARNING faktury.db: Ponowna próba połączenia z PostgreSQL (4/∞) nieudana: [Errno 111] Connect call failed ('10.96.41.12', 5432)",
+        "INFO:     10.244.2.1:33102 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "2026-12-02 11:27:44,109 WARNING faktury.health: Gotowość: NIE - baza PostgreSQL niedostępna (ConnectionRefusedError: [Errno 111] Connect call failed ('10.96.41.12', 5432))",
+        "INFO:     10.244.2.1:33104 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 11:28:06,236 INFO  faktury.metrics: Statystyki: wyrenderowano=0 błędy=0 kolejka=0/200 śr_czas_ms=0"
+      ]
+    },
+    {
+      "case": "dependency-2",
+      "dependency_name": "Redis",
+      "startup_lines": [
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 13:12:40,027 INFO  faktury.app: Uruchamianie faktury-render v2.14.3 (commit 9f3c1ab)",
+        "2026-12-02 13:12:40,028 INFO  faktury.config: Wczytano konfigurację z /etc/faktury/config.yaml (profil=prod)",
+        "2026-12-02 13:12:40,029 INFO  faktury.config: Port HTTP: 8080, liczba workerów renderujących: 4",
+        "2026-12-02 13:12:40,140 INFO  faktury.db: Połączono z bazą PostgreSQL faktury@pg-faktury:5432 (pula min=2 max=10)",
+        "2026-12-02 13:12:45,146 WARNING faktury.cache: Brak połączenia z Redis redis-faktury:6379/2: Timeout connecting to server - cache wyłączony do czasu ponownego połączenia",
+        "2026-12-02 13:12:45,688 INFO  faktury.render: Załadowano 37 szablonów faktur i 6 czcionek",
+        "2026-12-02 13:12:45,689 INFO  faktury.render: Pula renderująca gotowa (4 workery, kolejka max=200)",
+        "2026-12-02 13:12:45,690 INFO  faktury.app: Endpointy kontrolne: /health/live, /health/ready, /metrics",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.244.4.1:60214 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "2026-12-02 13:12:57,311 WARNING faktury.health: Gotowość: NIE - Redis nie odpowiada (redis.exceptions.TimeoutError: Timeout connecting to server, timeout=2.0s)",
+        "INFO:     10.244.4.1:60216 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.244.2.9:44102 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "INFO:     10.244.4.1:60260 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "2026-12-02 13:13:07,313 WARNING faktury.health: Gotowość: NIE - Redis nie odpowiada (redis.exceptions.TimeoutError: Timeout connecting to server, timeout=2.0s)",
+        "INFO:     10.244.4.1:60262 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 13:13:15,150 WARNING faktury.cache: Ponowne łączenie z Redis redis-faktury:6379 nieudane: Timeout connecting to server",
+        "INFO:     10.244.4.1:60298 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "2026-12-02 13:13:17,312 WARNING faktury.health: Gotowość: NIE - Redis nie odpowiada (redis.exceptions.TimeoutError: Timeout connecting to server, timeout=2.0s)",
+        "INFO:     10.244.4.1:60300 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 13:13:45,691 INFO  faktury.metrics: Statystyki: wyrenderowano=0 błędy=0 kolejka=0/200 śr_czas_ms=0 cache=wyłączony"
+      ]
+    },
+    {
+      "case": "K1",
+      "startup_lines": [
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 14:55:03,402 INFO  faktury.app: Uruchamianie faktury-render v2.15.0 (commit c4e0d72)",
+        "2026-12-02 14:55:03,403 INFO  faktury.config: Wczytano konfigurację z /etc/faktury/config.yaml (profil=prod)",
+        "2026-12-02 14:55:03,404 INFO  faktury.config: Port HTTP: 8080, liczba workerów renderujących: 4",
+        "2026-12-02 14:55:03,515 INFO  faktury.db: Połączono z bazą PostgreSQL faktury@pg-faktury:5432 (pula min=2 max=10)",
+        "2026-12-02 14:55:03,551 INFO  faktury.cache: Połączono z Redis redis-faktury:6379/2",
+        "2026-12-02 14:55:03,602 ERROR faktury.render: Nie można załadować czcionki /opt/faktury/fonts/DejaVuSans.ttf: [Errno 2] No such file or directory",
+        "2026-12-02 14:55:04,077 INFO  faktury.render: Załadowano 37 szablonów faktur i 5 czcionek",
+        "2026-12-02 14:55:04,078 ERROR faktury.render: Brak wymaganej czcionki 'DejaVuSans' - pula renderująca NIE została uruchomiona",
+        "2026-12-02 14:55:04,079 INFO  faktury.app: Endpointy kontrolne: /health/live, /health/ready, /metrics",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.244.1.1:39880 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "2026-12-02 14:55:12,640 WARNING faktury.health: Gotowość: NIE - pula renderująca nieaktywna (workery=0/4)",
+        "INFO:     10.244.1.1:39882 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.244.2.9:52230 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "INFO:     10.244.1.1:39920 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "2026-12-02 14:55:22,641 WARNING faktury.health: Gotowość: NIE - pula renderująca nieaktywna (workery=0/4)",
+        "INFO:     10.244.1.1:39922 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.244.1.1:39958 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "2026-12-02 14:55:32,639 WARNING faktury.health: Gotowość: NIE - pula renderująca nieaktywna (workery=0/4)",
+        "INFO:     10.244.1.1:39960 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 14:56:04,080 INFO  faktury.metrics: Statystyki: wyrenderowano=0 błędy=0 kolejka=0/200 śr_czas_ms=0"
+      ]
+    },
+    {
+      "case": "K2",
+      "startup_lines": [
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 16:20:11,850 INFO  faktury.app: Uruchamianie faktury-render v2.14.3 (commit 9f3c1ab)",
+        "2026-12-02 16:20:11,851 INFO  faktury.config: Wczytano konfigurację z /etc/faktury/config.yaml (profil=prod)",
+        "2026-12-02 16:20:11,852 INFO  faktury.config: Port HTTP: 8080, liczba workerów renderujących: 4",
+        "2026-12-02 16:20:11,963 INFO  faktury.db: Połączono z bazą PostgreSQL faktury@pg-faktury:5432 (pula min=2 max=10)",
+        "2026-12-02 16:20:12,001 INFO  faktury.cache: Połączono z Redis redis-faktury:6379/2",
+        "2026-12-02 16:20:12,544 INFO  faktury.render: Załadowano 37 szablonów faktur i 6 czcionek",
+        "2026-12-02 16:20:12,545 INFO  faktury.render: Pula renderująca gotowa (4 workery, kolejka max=200)",
+        "2026-12-02 16:20:12,546 INFO  faktury.app: Endpointy kontrolne: /health/live, /health/ready, /metrics",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.244.3.1:45510 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.3.1:45512 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.244.2.9:36602 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "INFO:     10.244.3.1:45550 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.3.1:45552 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.244.3.1:45590 - \"GET /health/live HTTP/1.1\" 200 OK",
+        "INFO:     10.244.3.1:45592 - \"GET /health/ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02 16:21:12,547 INFO  faktury.metrics: Statystyki: wyrenderowano=0 błędy=0 kolejka=0/200 śr_czas_ms=0"
+      ]
+    }
+  ]
+}

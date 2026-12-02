@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/health/ready\", \"port\": 3000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-20T08:00:00.000000000Z time=2026-12-02T13:47:09.255+01:00 level=INFO msg=\"start usługi\" wersja=1.6.2 commit=3d0a8c5\n2026-12-20T08:00:00.137000000Z time=2026-12-02T13:47:09.266+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/notify/config.yaml env=prod\n2026-12-20T08:00:00.274000000Z time=2026-12-02T13:47:09.274+01:00 level=INFO msg=\"ustawienia\" listen=:8080 kolejka=notify-out workers=4\n2026-12-20T08:00:00.411000000Z time=2026-12-02T13:47:09.402+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-notify-01.internal db=notify pula=6\n2026-12-20T08:00:00.548000000Z time=2026-12-02T13:47:09.409+01:00 level=INFO msg=\"migracje bez zmian\" wersja=18\n2026-12-20T08:00:00.685000000Z time=2026-12-02T13:47:09.415+01:00 level=INFO msg=\"uruchomiono pracowników\" liczba=4\n2026-12-20T08:00:00.822000000Z time=2026-12-02T13:47:09.418+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=5\n2026-12-20T08:00:00.959000000Z time=2026-12-02T13:47:09.419+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080\n2026-12-20T08:00:01.096000000Z time=2026-12-02T13:47:12.640+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/notifications status=202 czas=4.1ms\n2026-12-20T08:00:01.233000000Z time=2026-12-02T13:47:15.081+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.7ms\n2026-12-20T08:00:01.370000000Z time=2026-12-02T13:47:19.998+01:00 level=INFO msg=\"pracownik\" id=2 przetworzono=14 czas_sr=38ms\n2026-12-20T08:00:01.507000000Z time=2026-12-02T13:47:25.084+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.6ms\n2026-12-20T08:00:01.644000000Z time=2026-12-02T13:47:30.517+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/notifications status=202 czas=3.8ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-20T08:00:00.000000000Z time=2026-12-02T13:47:09.255+01:00 level=INFO msg=\"start usługi\" wersja=1.6.2 commit=3d0a8c5\n2026-12-20T08:00:00.137000000Z time=2026-12-02T13:47:09.266+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/notify/config.yaml env=prod\n2026-12-20T08:00:00.274000000Z time=2026-12-02T13:47:09.274+01:00 level=INFO msg=\"ustawienia\" listen=:8080 kolejka=notify-out workers=4\n2026-12-20T08:00:00.411000000Z time=2026-12-02T13:47:09.402+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-notify-01.internal db=notify pula=6\n2026-12-20T08:00:00.548000000Z time=2026-12-02T13:47:09.409+01:00 level=INFO msg=\"migracje bez zmian\" wersja=18\n2026-12-20T08:00:00.685000000Z time=2026-12-02T13:47:09.415+01:00 level=INFO msg=\"uruchomiono pracowników\" liczba=4\n2026-12-20T08:00:00.822000000Z time=2026-12-02T13:47:09.418+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=5\n2026-12-20T08:00:00.959000000Z time=2026-12-02T13:47:09.419+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080\n2026-12-20T08:00:01.096000000Z time=2026-12-02T13:47:12.640+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/notifications status=202 czas=4.1ms\n2026-12-20T08:00:01.233000000Z time=2026-12-02T13:47:15.081+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.7ms\n2026-12-20T08:00:01.370000000Z time=2026-12-02T13:47:19.998+01:00 level=INFO msg=\"pracownik\" id=2 przetworzono=14 czas_sr=38ms\n2026-12-20T08:00:01.507000000Z time=2026-12-02T13:47:25.084+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=0.6ms\n2026-12-20T08:00:01.644000000Z time=2026-12-02T13:47:30.517+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/notifications status=202 czas=3.8ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

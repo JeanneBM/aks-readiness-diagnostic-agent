@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/healthz\", \"port\": 8000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-12T08:00:00.000000000Z 2026-12-02 12:03:55 INFO  cfg: załadowano konfigurację z /app/config/settings.yaml\n2026-12-12T08:00:00.137000000Z 2026-12-02 12:03:55 INFO  cfg: środowisko=produkcja log_level=INFO\n2026-12-12T08:00:00.274000000Z 2026-12-02 12:03:56 INFO  db: łączenie z postgres://orders-pg.internal:5432/orders jako orders_app\n2026-12-12T08:00:00.411000000Z 2026-12-02 12:03:56 INFO  db: połączono, wersja serwera PostgreSQL 16.4\n2026-12-12T08:00:00.548000000Z 2026-12-02 12:03:56 INFO  router: zarejestrowano 17 tras API, endpoint gotowości /readyz\n2026-12-12T08:00:00.685000000Z INFO:     Started server process [1]\n2026-12-12T08:00:00.822000000Z INFO:     Application startup complete.\n2026-12-12T08:00:00.959000000Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n2026-12-12T08:00:01.096000000Z 2026-12-02 12:04:40 ERROR db: zapytanie do postgres przekroczyło limit 2000 ms (SELECT 1)\n2026-12-12T08:00:01.233000000Z INFO:     10.42.0.9:40522 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable\n2026-12-12T08:00:01.370000000Z 2026-12-02 12:04:40 WARNING readiness: stan 503, niedostępne zależności: postgres\n2026-12-12T08:00:01.507000000Z 2026-12-02 12:04:52 ERROR db: pula połączeń: 0 wolnych z 10, oczekiwanie na połączenie zakończone po 5000 ms\n2026-12-12T08:00:01.644000000Z INFO:     10.42.1.31:50018 - \"POST /api/v1/orders HTTP/1.1\" 500 Internal Server Error\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-12T08:00:00.000000000Z 2026-12-02 12:03:55 INFO  cfg: załadowano konfigurację z /app/config/settings.yaml\n2026-12-12T08:00:00.137000000Z 2026-12-02 12:03:55 INFO  cfg: środowisko=produkcja log_level=INFO\n2026-12-12T08:00:00.274000000Z 2026-12-02 12:03:56 INFO  db: łączenie z postgres://orders-pg.internal:5432/orders jako orders_app\n2026-12-12T08:00:00.411000000Z 2026-12-02 12:03:56 INFO  db: połączono, wersja serwera PostgreSQL 16.4\n2026-12-12T08:00:00.548000000Z 2026-12-02 12:03:56 INFO  router: zarejestrowano 17 tras API, endpoint gotowości /readyz\n2026-12-12T08:00:00.685000000Z INFO:     Started server process [1]\n2026-12-12T08:00:00.822000000Z INFO:     Application startup complete.\n2026-12-12T08:00:00.959000000Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n2026-12-12T08:00:01.096000000Z 2026-12-02 12:04:40 ERROR db: zapytanie do postgres przekroczyło limit 2000 ms (SELECT 1)\n2026-12-12T08:00:01.233000000Z INFO:     10.42.0.9:40522 - \"GET /readyz HTTP/1.1\" 503 Service Unavailable\n2026-12-12T08:00:01.370000000Z 2026-12-02 12:04:40 WARNING readiness: stan 503, niedostępne zależności: postgres\n2026-12-12T08:00:01.507000000Z 2026-12-02 12:04:52 ERROR db: pula połączeń: 0 wolnych z 10, oczekiwanie na połączenie zakończone po 5000 ms\n2026-12-12T08:00:01.644000000Z INFO:     10.42.1.31:50018 - \"POST /api/v1/orders HTTP/1.1\" 500 Internal Server Error\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

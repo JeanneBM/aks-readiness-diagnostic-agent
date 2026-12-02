@@ -1,0 +1,23 @@
+{
+  "case_id": "T10-dependency-2",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 131,
+    "prompt_tokens": 2648,
+    "total_tokens": 2779
+  },
+  "diagnosis": {
+    "cause": "dependency_unavailable",
+    "summary": "The pod's readiness probe is failing with HTTP 503, and application logs show repeated readiness check failures due to timeouts connecting to the Redis dependency. This indicates the application is not ready because an external dependency (Redis) is unavailable.",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+    "uncertainty": "There is high confidence in this diagnosis, as both probe failures and application logs explicitly reference Redis timeouts as the cause of readiness failure. However, log timing and completeness are subject to snapshot limitations."
+  },
+  "seconds": 15.036971899999116
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/status/ready\", \"port\": 5000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-15T08:00:00.000000000Z 2026-12-02T11:22:08.511Z level=info msg=\"starting billing-api\" version=5.1.2 go=1.22.4\n2026-12-15T08:00:00.137000000Z 2026-12-02T11:22:08.520Z level=info msg=\"config loaded\" env=prod db_host=pg-primary.db.svc port=8080\n2026-12-15T08:00:00.274000000Z 2026-12-02T11:22:08.533Z level=info msg=\"opening connection pool\" driver=postgres max_open=20 max_idle=5\n2026-12-15T08:00:00.411000000Z 2026-12-02T11:22:08.612Z level=info msg=\"postgres connected\" server_version=15.6 ssl=true\n2026-12-15T08:00:00.548000000Z 2026-12-02T11:22:08.614Z level=info msg=\"readiness checks registered\" checks=postgres,payments-gateway\n2026-12-15T08:00:00.685000000Z 2026-12-02T11:22:08.620Z level=info msg=\"http server listening\" addr=:8080 routes=34\n2026-12-15T08:00:00.822000000Z INFO:     Started server process [1]\n2026-12-15T08:00:00.959000000Z INFO:     Application startup complete.\n2026-12-15T08:00:01.096000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-15T08:00:01.233000000Z 2026-12-02T11:23:40.104Z level=warn msg=\"readiness check failed\" check=postgres error=\"dial tcp 10.96.14.22:5432: connect: connection refused\" duration_ms=2001\n2026-12-15T08:00:01.370000000Z 2026-12-02T11:23:40.106Z level=error msg=\"postgres pool: acquire failed\" error=\"connection refused\" attempts=1\n2026-12-15T08:00:01.507000000Z INFO:     10.42.2.11:58120 - \"GET /_readyz HTTP/1.1\" 503 Service Unavailable\n2026-12-15T08:00:01.644000000Z 2026-12-02T11:23:44.812Z level=error msg=\"request failed\" method=POST path=/v1/invoices status=500 error=\"postgres: connection refused\" request_id=req_9a1c03\n2026-12-15T08:00:01.781000000Z INFO:     10.42.2.8:40992 - \"POST /v1/invoices HTTP/1.1\" 500 Internal Server Error\n2026-12-15T08:00:01.918000000Z 2026-12-02T11:23:50.118Z level=warn msg=\"readiness check failed\" check=postgres error=\"dial tcp 10.96.14.22:5432: connect: connection refused\" duration_ms=2000\n2026-12-15T08:00:02.055000000Z INFO:     10.42.2.11:58134 - \"GET /_readyz HTTP/1.1\" 503 Service Unavailable\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-15T08:00:00.000000000Z 2026-12-02T11:22:08.511Z level=info msg=\"starting billing-api\" version=5.1.2 go=1.22.4\n2026-12-15T08:00:00.137000000Z 2026-12-02T11:22:08.520Z level=info msg=\"config loaded\" env=prod db_host=pg-primary.db.svc port=8080\n2026-12-15T08:00:00.274000000Z 2026-12-02T11:22:08.533Z level=info msg=\"opening connection pool\" driver=postgres max_open=20 max_idle=5\n2026-12-15T08:00:00.411000000Z 2026-12-02T11:22:08.612Z level=info msg=\"postgres connected\" server_version=15.6 ssl=true\n2026-12-15T08:00:00.548000000Z 2026-12-02T11:22:08.614Z level=info msg=\"readiness checks registered\" checks=postgres,payments-gateway\n2026-12-15T08:00:00.685000000Z 2026-12-02T11:22:08.620Z level=info msg=\"http server listening\" addr=:8080 routes=34\n2026-12-15T08:00:00.822000000Z INFO:     Started server process [1]\n2026-12-15T08:00:00.959000000Z INFO:     Application startup complete.\n2026-12-15T08:00:01.096000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-15T08:00:01.233000000Z 2026-12-02T11:23:40.104Z level=warn msg=\"readiness check failed\" check=postgres error=\"dial tcp 10.96.14.22:5432: connect: connection refused\" duration_ms=2001\n2026-12-15T08:00:01.370000000Z 2026-12-02T11:23:40.106Z level=error msg=\"postgres pool: acquire failed\" error=\"connection refused\" attempts=1\n2026-12-15T08:00:01.507000000Z INFO:     10.42.2.11:58120 - \"GET /_readyz HTTP/1.1\" 503 Service Unavailable\n2026-12-15T08:00:01.644000000Z 2026-12-02T11:23:44.812Z level=error msg=\"request failed\" method=POST path=/v1/invoices status=500 error=\"postgres: connection refused\" request_id=req_9a1c03\n2026-12-15T08:00:01.781000000Z INFO:     10.42.2.8:40992 - \"POST /v1/invoices HTTP/1.1\" 500 Internal Server Error\n2026-12-15T08:00:01.918000000Z 2026-12-02T11:23:50.118Z level=warn msg=\"readiness check failed\" check=postgres error=\"dial tcp 10.96.14.22:5432: connect: connection refused\" duration_ms=2000\n2026-12-15T08:00:02.055000000Z INFO:     10.42.2.11:58134 - \"GET /_readyz HTTP/1.1\" 503 Service Unavailable\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

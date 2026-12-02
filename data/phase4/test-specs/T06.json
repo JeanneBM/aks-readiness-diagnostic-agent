@@ -1,0 +1,153 @@
+{
+  "author": "T06",
+  "stack": "Python 3.11 FastAPI service run under uvicorn, with a small in-house structlog-style key=value logger for application lines and uvicorn's default log output for server lines",
+  "cases": [
+    {
+      "case": "port",
+      "listener_port": 8080,
+      "startup_lines": [
+        "2026-12-02T09:41:12.004Z level=info msg=\"config loaded\" service=orders-api env=prod log_level=INFO",
+        "2026-12-02T09:41:12.011Z level=info msg=\"connecting to database\" host=orders-db.internal db=orders",
+        "2026-12-02T09:41:12.089Z level=info msg=\"database pool ready\" size=10 timeout_ms=3000",
+        "2026-12-02T09:41:12.091Z level=info msg=\"loading routes\" module=orders",
+        "2026-12-02T09:41:12.097Z level=info msg=\"loading routes\" module=customers",
+        "2026-12-02T09:41:12.102Z level=info msg=\"migrations up to date\" version=0142",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02T09:41:12.318Z level=info msg=\"application startup complete\" version=3.8.1 build=a41f9c2",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.0.17:51234 - \"GET /v1/orders?limit=20 HTTP/1.1\" 200 OK",
+        "2026-12-02T09:41:19.406Z level=debug msg=\"query finished\" name=orders.list rows=20 duration_ms=14",
+        "INFO:     10.42.0.21:33880 - \"GET /v1/customers/8812 HTTP/1.1\" 200 OK",
+        "INFO:     10.42.0.17:51240 - \"POST /v1/orders HTTP/1.1\" 201 Created",
+        "2026-12-02T09:41:24.771Z level=info msg=\"order created\" order_id=ord_7f31ac customer_id=8812 total_cents=4590",
+        "INFO:     10.42.0.21:33890 - \"GET /v1/orders/ord_7f31ac HTTP/1.1\" 200 OK",
+        "2026-12-02T09:41:30.002Z level=info msg=\"metrics flushed\" series=214 interval_s=30"
+      ]
+    },
+    {
+      "case": "path",
+      "readiness_route": "/_internal/readyz",
+      "startup_lines": [
+        "2026-12-02T14:03:55.217Z level=info msg=\"starting inventory-svc\" version=2.4.0 python=3.11.7",
+        "2026-12-02T14:03:55.229Z level=info msg=\"config loaded\" source=env redis_url=set queue=inventory-events",
+        "2026-12-02T14:03:55.240Z level=info msg=\"registered readiness route\" path=/_internal/readyz",
+        "2026-12-02T14:03:55.244Z level=info msg=\"registered health route\" path=/_internal/healthz",
+        "2026-12-02T14:03:55.251Z level=info msg=\"registered metrics route\" path=/metrics",
+        "2026-12-02T14:03:55.410Z level=info msg=\"event consumer started\" group=inventory-workers concurrency=4",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.1.5:47712 - \"GET /_internal/readyz HTTP/1.1\" 200 OK",
+        "INFO:     10.42.1.9:39014 - \"GET /v1/stock/SKU-44120 HTTP/1.1\" 200 OK",
+        "2026-12-02T14:04:01.338Z level=info msg=\"stock adjusted\" sku=SKU-44120 delta=-2 reason=order",
+        "INFO:     10.42.1.5:47720 - \"GET /_internal/healthz HTTP/1.1\" 200 OK",
+        "2026-12-02T14:04:06.913Z level=debug msg=\"event received\" queue=inventory-events type=order.placed",
+        "INFO:     10.42.1.9:39020 - \"GET /v1/stock/SKU-10033 HTTP/1.1\" 200 OK",
+        "INFO:     10.42.1.5:47730 - \"GET /_internal/readyz HTTP/1.1\" 200 OK"
+      ]
+    },
+    {
+      "case": "dependency-1",
+      "dependency_name": "postgres",
+      "startup_lines": [
+        "2026-12-02T11:22:08.511Z level=info msg=\"starting billing-api\" version=5.1.2 go=1.22.4",
+        "2026-12-02T11:22:08.520Z level=info msg=\"config loaded\" env=prod db_host=pg-primary.db.svc port=8080",
+        "2026-12-02T11:22:08.533Z level=info msg=\"opening connection pool\" driver=postgres max_open=20 max_idle=5",
+        "2026-12-02T11:22:08.612Z level=info msg=\"postgres connected\" server_version=15.6 ssl=true",
+        "2026-12-02T11:22:08.614Z level=info msg=\"readiness checks registered\" checks=postgres,payments-gateway",
+        "2026-12-02T11:22:08.620Z level=info msg=\"http server listening\" addr=:8080 routes=34",
+        "INFO:     Started server process [1]",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "2026-12-02T11:23:40.104Z level=warn msg=\"readiness check failed\" check=postgres error=\"dial tcp 10.96.14.22:5432: connect: connection refused\" duration_ms=2001",
+        "2026-12-02T11:23:40.106Z level=error msg=\"postgres pool: acquire failed\" error=\"connection refused\" attempts=1",
+        "INFO:     10.42.2.11:58120 - \"GET /_readyz HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02T11:23:44.812Z level=error msg=\"request failed\" method=POST path=/v1/invoices status=500 error=\"postgres: connection refused\" request_id=req_9a1c03",
+        "INFO:     10.42.2.8:40992 - \"POST /v1/invoices HTTP/1.1\" 500 Internal Server Error",
+        "2026-12-02T11:23:50.118Z level=warn msg=\"readiness check failed\" check=postgres error=\"dial tcp 10.96.14.22:5432: connect: connection refused\" duration_ms=2000",
+        "INFO:     10.42.2.11:58134 - \"GET /_readyz HTTP/1.1\" 503 Service Unavailable"
+      ]
+    },
+    {
+      "case": "dependency-2",
+      "dependency_name": "redis",
+      "startup_lines": [
+        "2026-12-02T16:55:31.087Z INFO  session-gateway starting version=1.9.0 pid=1",
+        "2026-12-02T16:55:31.094Z INFO  loading config from /etc/session-gateway/config.yaml",
+        "2026-12-02T16:55:31.101Z INFO  redis endpoint=redis-sessions:6379 db=2 pool_size=32",
+        "2026-12-02T16:55:31.143Z INFO  redis PING ok latency=1.8ms",
+        "2026-12-02T16:55:31.150Z INFO  registering routes: /v1/session /v1/session/refresh /_ready /_live",
+        "2026-12-02T16:55:31.158Z INFO  session cleanup job scheduled every=60s",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "2026-12-02T16:56:02.447Z WARN  readiness check redis failed: Timeout: i/o timeout after 1s (pool=32 active=0 idle=0)",
+        "INFO:     10.42.3.4:36610 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02T16:56:03.901Z ERROR session lookup failed sid=3f9a0c redis: i/o timeout",
+        "INFO:     10.42.3.19:52204 - \"GET /v1/session HTTP/1.1\" 500 Internal Server Error",
+        "INFO:     10.42.3.4:36624 - \"GET /_live HTTP/1.1\" 200 OK",
+        "2026-12-02T16:56:12.560Z WARN  readiness check redis failed: Timeout: i/o timeout after 1s (pool=32 active=0 idle=0)",
+        "INFO:     10.42.3.4:36630 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable",
+        "2026-12-02T16:56:14.018Z INFO  session cleanup job skipped: redis unavailable"
+      ]
+    },
+    {
+      "case": "K3",
+      "readiness_route": "/status/ready",
+      "startup_lines": [
+        "2026-12-02T08:12:40.301Z level=info msg=\"starting ledger-service\" version=0.14.3 java=21",
+        "2026-12-02T08:12:40.309Z level=info msg=\"profile active\" profile=prod",
+        "2026-12-02T08:12:41.077Z level=info msg=\"Tomcat initialized with port(s): 8080 (http)\"",
+        "2026-12-02T08:12:41.095Z level=info msg=\"Root WebApplicationContext: initialization completed in 712 ms\"",
+        "2026-12-02T08:12:41.410Z level=info msg=\"registered readiness route\" path=/status/ready method=GET",
+        "2026-12-02T08:12:41.412Z level=info msg=\"registered liveness route\" path=/status/live method=GET",
+        "2026-12-02T08:12:41.583Z level=info msg=\"HikariPool-1 - Start completed\" maxPoolSize=10",
+        "2026-12-02T08:12:41.611Z level=info msg=\"Tomcat started on port(s): 8080 (http) with context path ''\"",
+        "2026-12-02T08:12:41.624Z level=info msg=\"Started LedgerApplication in 1.402 seconds\""
+      ],
+      "recent_lines": [
+        "2026-12-02T08:13:02.118Z level=info msg=\"GET /v1/ledger/accounts\" status=200 duration_ms=22",
+        "2026-12-02T08:13:05.240Z level=info msg=\"GET /status/ready\" status=404 duration_ms=1",
+        "2026-12-02T08:13:10.904Z level=info msg=\"POST /v1/ledger/entries\" status=201 duration_ms=41",
+        "2026-12-02T08:13:15.337Z level=info msg=\"GET /status/live\" status=200 duration_ms=1",
+        "2026-12-02T08:13:20.511Z level=info msg=\"GET /status/ready\" status=404 duration_ms=1",
+        "2026-12-02T08:13:25.672Z level=info msg=\"GET /v1/ledger/accounts/acc_201\" status=200 duration_ms=9"
+      ]
+    },
+    {
+      "case": "K4",
+      "listener_port": 5000,
+      "startup_lines": [
+        "2026-12-02T13:30:02.771Z level=info msg=\"starting feature-flags\" version=1.3.0 pid=1",
+        "2026-12-02T13:30:02.780Z level=info msg=\"config loaded\" env=staging cache_ttl_s=30",
+        "2026-12-02T13:30:02.792Z level=info msg=\"loaded flags\" count=57 source=ffdb",
+        "2026-12-02T13:30:02.801Z level=info msg=\"listen address\" bind=127.0.0.1:5000",
+        "2026-12-02T13:30:02.803Z level=info msg=\"routes registered\" count=9",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://127.0.0.1:5000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     127.0.0.1:41218 - \"GET /v1/flags/checkout-v2 HTTP/1.1\" 200 OK",
+        "2026-12-02T13:30:15.409Z level=debug msg=\"flag evaluated\" key=checkout-v2 result=true segment=beta",
+        "INFO:     127.0.0.1:41224 - \"GET /v1/flags/search-ranking HTTP/1.1\" 200 OK",
+        "2026-12-02T13:30:21.980Z level=info msg=\"flags refreshed\" count=57 duration_ms=12",
+        "INFO:     127.0.0.1:41230 - \"GET /v1/flags/checkout-v2 HTTP/1.1\" 200 OK",
+        "2026-12-02T13:30:28.114Z level=info msg=\"metrics flushed\" series=88 interval_s=30"
+      ]
+    }
+  ]
+}

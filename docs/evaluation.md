@@ -61,6 +61,14 @@ Model configuration includes request parameter names and temperature omission. A
 
 ## Proposed decision gate
 
+This is the historical general proposal. Completed phases use their own committed
+protocols and gates. In particular, phase 4 uses a 12-case supported-correct gain,
+no extra wrong/invalid conclusions, at least 19/20 correct controls and a one-sided
+author sign test, with a pre-v2 audit of all-request provider availability. Its
+published result is `NO_PRACTICAL_ADVANTAGE`; see the
+[report](../eval/2026-12-02-phase4/REPORT.md) and
+[frozen protocol](../experiments/phase4_irreplaceability/PROTOCOL.md).
+
 Before held-out creation, freeze a target of at least +15 percentage points in case-level majority-correct accuracy, no more than +2 percentage points in diagnostic-risk cases, and exact paired McNemar p below 0.05. These are project criteria, not a sample-size or statistical-power guarantee.
 
 Never apply this gate to eight development recordings or the synthetic regression suite. Use a pilot to plan a sufficiently sized independent study. Assess explanation quality separately under blinded human review. A diagnostic win never authorizes live mutation.

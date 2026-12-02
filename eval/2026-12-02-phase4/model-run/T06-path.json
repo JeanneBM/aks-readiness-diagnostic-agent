@@ -1,0 +1,21 @@
+{
+  "case_id": "T06-path",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 2316,
+    "total_tokens": 2430
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured for path /status/ready, but application logs show the registered readiness route is /_internal/readyz, which responds with 200 OK. The probe fails with 404, indicating the path does not exist.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is high confidence in the diagnosis, but log timing and completeness are subject to collector limitations."
+  },
+  "seconds": 14.53986900000018
+}

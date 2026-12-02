@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/health/ready\", \"port\": 3000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-17T08:00:00.000000000Z time=2026-12-02T10:31:40.007+01:00 level=INFO msg=\"start usługi\" wersja=3.0.1 commit=4c8e9b2\n2026-12-17T08:00:00.137000000Z time=2026-12-02T10:31:40.019+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/cart/config.yaml env=prod\n2026-12-17T08:00:00.274000000Z time=2026-12-02T10:31:40.031+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-cart-02.internal db=cart pula=12\n2026-12-17T08:00:00.411000000Z time=2026-12-02T10:31:40.189+01:00 level=INFO msg=\"migracje bez zmian\" wersja=29\n2026-12-17T08:00:00.548000000Z time=2026-12-02T10:31:40.195+01:00 level=INFO msg=\"klient cache\" typ=redis adres=redis-cart.internal:6379 db=0\n2026-12-17T08:00:00.685000000Z time=2026-12-02T10:31:40.201+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=9\n2026-12-17T08:00:00.822000000Z time=2026-12-02T10:31:40.203+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080\n2026-12-17T08:00:00.959000000Z time=2026-12-02T10:31:44.560+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/cart/4471 status=200 czas=4.7ms\n2026-12-17T08:00:01.096000000Z time=2026-12-02T10:31:48.902+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=redis err=\"dial tcp 10.20.4.11:6379: connect: connection refused\"\n2026-12-17T08:00:01.233000000Z time=2026-12-02T10:31:48.903+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=1.1ms\n2026-12-17T08:00:01.370000000Z time=2026-12-02T10:31:55.220+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=redis err=\"dial tcp 10.20.4.11:6379: connect: connection refused\"\n2026-12-17T08:00:01.507000000Z time=2026-12-02T10:31:55.221+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=1.0ms\n2026-12-17T08:00:01.644000000Z time=2026-12-02T10:32:01.714+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/cart/4471/items status=500 czas=2.4ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-17T08:00:00.000000000Z time=2026-12-02T10:31:40.007+01:00 level=INFO msg=\"start usługi\" wersja=3.0.1 commit=4c8e9b2\n2026-12-17T08:00:00.137000000Z time=2026-12-02T10:31:40.019+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/cart/config.yaml env=prod\n2026-12-17T08:00:00.274000000Z time=2026-12-02T10:31:40.031+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-cart-02.internal db=cart pula=12\n2026-12-17T08:00:00.411000000Z time=2026-12-02T10:31:40.189+01:00 level=INFO msg=\"migracje bez zmian\" wersja=29\n2026-12-17T08:00:00.548000000Z time=2026-12-02T10:31:40.195+01:00 level=INFO msg=\"klient cache\" typ=redis adres=redis-cart.internal:6379 db=0\n2026-12-17T08:00:00.685000000Z time=2026-12-02T10:31:40.201+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=9\n2026-12-17T08:00:00.822000000Z time=2026-12-02T10:31:40.203+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080\n2026-12-17T08:00:00.959000000Z time=2026-12-02T10:31:44.560+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/cart/4471 status=200 czas=4.7ms\n2026-12-17T08:00:01.096000000Z time=2026-12-02T10:31:48.902+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=redis err=\"dial tcp 10.20.4.11:6379: connect: connection refused\"\n2026-12-17T08:00:01.233000000Z time=2026-12-02T10:31:48.903+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=1.1ms\n2026-12-17T08:00:01.370000000Z time=2026-12-02T10:31:55.220+01:00 level=ERROR msg=\"sprawdzenie gotowości nieudane\" komponent=redis err=\"dial tcp 10.20.4.11:6379: connect: connection refused\"\n2026-12-17T08:00:01.507000000Z time=2026-12-02T10:31:55.221+01:00 level=INFO msg=\"żądanie\" method=GET path=/readyz status=503 czas=1.0ms\n2026-12-17T08:00:01.644000000Z time=2026-12-02T10:32:01.714+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/cart/4471/items status=500 czas=2.4ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

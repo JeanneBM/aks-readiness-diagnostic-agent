@@ -1,0 +1,20 @@
+{
+  "cause": "dependency_unavailable",
+  "required_evidence_ids": [
+    "events"
+  ],
+  "split": "held-out",
+  "origin": "phase4-ai-preparer",
+  "framework": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for Postgres, redis-py asyncio, a",
+  "scenario": "dependency-1",
+  "cohort": "out-of-pattern",
+  "injected_fault": "dependency-1",
+  "evidence_options": [
+    [
+      "logs"
+    ],
+    [
+      "startup"
+    ]
+  ]
+}

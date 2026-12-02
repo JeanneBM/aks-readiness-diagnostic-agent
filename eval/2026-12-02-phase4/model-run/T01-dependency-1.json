@@ -1,0 +1,23 @@
+{
+  "case_id": "T01-dependency-1",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 139,
+    "prompt_tokens": 3456,
+    "total_tokens": 3595
+  },
+  "diagnosis": {
+    "cause": "dependency_unavailable",
+    "summary": "The pod's readiness probe is failing with HTTP 503, and application logs repeatedly state 'readiness check failed: dependency postgres unavailable', indicating the readiness check fails due to an unavailable Postgres dependency.",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+    "uncertainty": "There is strong evidence that the readiness probe fails due to the unavailability of the Postgres dependency. However, log timing may be affected by log rotation or staleness as noted in the snapshot limitation. Verification of the current state of the Postgres service is recommended."
+  },
+  "seconds": 3.2809618999999657
+}

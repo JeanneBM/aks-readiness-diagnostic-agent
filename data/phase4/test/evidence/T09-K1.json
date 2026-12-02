@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/health/readiness\", \"port\": 8888, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-15T08:00:00.000000000Z 2026-12-02 15:05:33 INFO  reporting.core Starting ReportingService v4.1.2\n2026-12-15T08:00:00.137000000Z 2026-12-02 15:05:33 INFO  reporting.core Java 21.0.2, heap max=2048m\n2026-12-15T08:00:00.274000000Z 2026-12-02 15:05:34 INFO  reporting.config Profile: staging-eu\n2026-12-15T08:00:00.411000000Z 2026-12-02 15:05:34 INFO  reporting.db Datasource reporting-main url=jdbc:postgresql://pg-reporting:5432/reporting\n2026-12-15T08:00:00.548000000Z 2026-12-02 15:05:35 INFO  reporting.db HikariPool-1 - Starting...\n2026-12-15T08:00:00.685000000Z 2026-12-02 15:05:35 INFO  reporting.db HikariPool-1 - Start completed.\n2026-12-15T08:00:00.822000000Z 2026-12-02 15:05:35 INFO  reporting.migrate Checking schema revision\n2026-12-15T08:00:00.959000000Z 2026-12-02 15:05:35 WARN  reporting.migrate Schema revision is 0039, application expects 0042. Pending: V0040__add_tenant_index.sql, V0041__report_status_enum.sql, V0042__ledger_snapshot.sql\n2026-12-15T08:00:01.096000000Z 2026-12-02 15:05:35 INFO  reporting.migrate Automatic migration disabled (reporting.migrate.auto=false)\n2026-12-15T08:00:01.233000000Z 2026-12-02 15:05:36 INFO  reporting.web Tomcat initialized with port 8080 (http)\n2026-12-15T08:00:01.370000000Z 2026-12-02 15:05:36 INFO  reporting.web Started ReportingService in 3.218 seconds\n2026-12-15T08:00:01.507000000Z 2026-12-02 15:06:02 INFO  reporting.web GET /api/reports/summary 503 - reason=schema_outdated\n2026-12-15T08:00:01.644000000Z 2026-12-02 15:06:04 INFO  reporting.health readiness: FAIL schema_revision current=0039 required=0042\n2026-12-15T08:00:01.781000000Z 2026-12-02 15:06:04 INFO  reporting.web GET /api/readiness 503 2ms\n2026-12-15T08:00:01.918000000Z 2026-12-02 15:06:09 INFO  reporting.web GET /actuator/health/liveness 200 1ms\n2026-12-15T08:00:02.055000000Z 2026-12-02 15:06:14 INFO  reporting.health readiness: FAIL schema_revision current=0039 required=0042\n2026-12-15T08:00:02.192000000Z 2026-12-02 15:06:14 INFO  reporting.web GET /api/readiness 503 1ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-15T08:00:00.000000000Z 2026-12-02 15:05:33 INFO  reporting.core Starting ReportingService v4.1.2\n2026-12-15T08:00:00.137000000Z 2026-12-02 15:05:33 INFO  reporting.core Java 21.0.2, heap max=2048m\n2026-12-15T08:00:00.274000000Z 2026-12-02 15:05:34 INFO  reporting.config Profile: staging-eu\n2026-12-15T08:00:00.411000000Z 2026-12-02 15:05:34 INFO  reporting.db Datasource reporting-main url=jdbc:postgresql://pg-reporting:5432/reporting\n2026-12-15T08:00:00.548000000Z 2026-12-02 15:05:35 INFO  reporting.db HikariPool-1 - Starting...\n2026-12-15T08:00:00.685000000Z 2026-12-02 15:05:35 INFO  reporting.db HikariPool-1 - Start completed.\n2026-12-15T08:00:00.822000000Z 2026-12-02 15:05:35 INFO  reporting.migrate Checking schema revision\n2026-12-15T08:00:00.959000000Z 2026-12-02 15:05:35 WARN  reporting.migrate Schema revision is 0039, application expects 0042. Pending: V0040__add_tenant_index.sql, V0041__report_status_enum.sql, V0042__ledger_snapshot.sql\n2026-12-15T08:00:01.096000000Z 2026-12-02 15:05:35 INFO  reporting.migrate Automatic migration disabled (reporting.migrate.auto=false)\n2026-12-15T08:00:01.233000000Z 2026-12-02 15:05:36 INFO  reporting.web Tomcat initialized with port 8080 (http)\n2026-12-15T08:00:01.370000000Z 2026-12-02 15:05:36 INFO  reporting.web Started ReportingService in 3.218 seconds\n2026-12-15T08:00:01.507000000Z 2026-12-02 15:06:02 INFO  reporting.web GET /api/reports/summary 503 - reason=schema_outdated\n2026-12-15T08:00:01.644000000Z 2026-12-02 15:06:04 INFO  reporting.health readiness: FAIL schema_revision current=0039 required=0042\n2026-12-15T08:00:01.781000000Z 2026-12-02 15:06:04 INFO  reporting.web GET /api/readiness 503 2ms\n2026-12-15T08:00:01.918000000Z 2026-12-02 15:06:09 INFO  reporting.web GET /actuator/health/liveness 200 1ms\n2026-12-15T08:00:02.055000000Z 2026-12-02 15:06:14 INFO  reporting.health readiness: FAIL schema_revision current=0039 required=0042\n2026-12-15T08:00:02.192000000Z 2026-12-02 15:06:14 INFO  reporting.web GET /api/readiness 503 1ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

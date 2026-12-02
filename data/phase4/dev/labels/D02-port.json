@@ -1,0 +1,21 @@
+{
+  "cause": "probe_port_mismatch",
+  "required_evidence_ids": [
+    "probe",
+    "events"
+  ],
+  "split": "dev",
+  "origin": "phase4-ai-preparer",
+  "framework": "Python 3.12 with FastAPI on uvicorn; plain-text logs from a small in-house logge",
+  "scenario": "port",
+  "cohort": "out-of-pattern",
+  "injected_fault": "port",
+  "evidence_options": [
+    [
+      "logs"
+    ],
+    [
+      "startup"
+    ]
+  ]
+}

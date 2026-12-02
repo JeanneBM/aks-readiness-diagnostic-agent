@@ -1,0 +1,22 @@
+{
+  "case_id": "T04-path",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 119,
+    "prompt_tokens": 2509,
+    "total_tokens": 2628
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured to check /healthz, but application logs show the registered readiness route is /internal/ready. All /healthz probe attempts return 404, indicating the path does not exist.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "startup",
+      "events"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is strong evidence of a path mismatch, but log rotation or incomplete logs could obscure additional routes. Verification of the application's readiness endpoint is recommended."
+  },
+  "seconds": 13.653726900000038
+}

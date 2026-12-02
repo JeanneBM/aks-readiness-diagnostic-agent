@@ -1,0 +1,169 @@
+{
+  "author": "T08",
+  "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio, own logfmt-style logging via stdlib logging",
+  "cases": [
+    {
+      "case": "port",
+      "listener_port": 8080,
+      "startup_lines": [
+        "ts=2026-12-02T09:14:01.882Z level=info logger=invoicer.config msg=\"loaded configuration\" env=production version=2.14.3 commit=9f3c1ab",
+        "ts=2026-12-02T09:14:01.883Z level=info logger=invoicer.config msg=\"http settings\" host=0.0.0.0 port=8080 workers=1 root_path=\"\"",
+        "ts=2026-12-02T09:14:01.884Z level=info logger=invoicer.config msg=\"database settings\" db_host=invoicer-pg.billing.svc db_name=invoices pool_min=2 pool_max=10",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T09:14:02.107Z level=info logger=invoicer.db msg=\"connection pool ready\" size=2",
+        "ts=2026-12-02T09:14:02.131Z level=info logger=invoicer.cache msg=\"redis connected\" url=redis://invoicer-redis:6379/0",
+        "ts=2026-12-02T09:14:02.139Z level=info logger=invoicer.app msg=\"routes registered\" count=14 health=/healthz readiness=/_ready",
+        "ts=2026-12-02T09:14:02.140Z level=info logger=invoicer.renderer msg=\"template cache warmed\" templates=23 took_ms=31",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "ts=2026-12-02T09:14:32.140Z level=info logger=invoicer.metrics msg=\"stats\" requests=0 errors=0 render_queue=0 db_pool_in_use=0",
+        "ts=2026-12-02T09:14:45.512Z level=info logger=invoicer.jobs msg=\"overdue reminder sweep finished\" scanned=0 queued=0 took_ms=12",
+        "ts=2026-12-02T09:15:02.141Z level=info logger=invoicer.metrics msg=\"stats\" requests=0 errors=0 render_queue=0 db_pool_in_use=0"
+      ]
+    },
+    {
+      "case": "path",
+      "readiness_route": "/healthz/ready",
+      "startup_lines": [
+        "ts=2026-12-02T10:02:17.004Z level=info logger=invoicer.config msg=\"loaded configuration\" env=production version=2.15.0 commit=e41d07c",
+        "ts=2026-12-02T10:02:17.005Z level=info logger=invoicer.config msg=\"http settings\" host=0.0.0.0 port=4000 workers=1 root_path=\"\"",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T10:02:17.233Z level=info logger=invoicer.db msg=\"connection pool ready\" size=2",
+        "ts=2026-12-02T10:02:17.250Z level=info logger=invoicer.cache msg=\"redis connected\" url=redis://invoicer-redis:6379/0",
+        "ts=2026-12-02T10:02:17.258Z level=info logger=invoicer.app msg=\"routes registered\" count=15 health=/healthz/live readiness=/healthz/ready",
+        "ts=2026-12-02T10:02:17.259Z level=info logger=invoicer.renderer msg=\"template cache warmed\" templates=23 took_ms=29",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:4000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.3.1:41822 - \"GET /_ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.3.1:41830 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "INFO:     10.42.3.1:41844 - \"GET /_ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.3.17:52210 - \"POST /v1/invoices/render HTTP/1.1\" 202 Accepted",
+        "ts=2026-12-02T10:02:39.611Z level=info logger=invoicer.renderer msg=\"invoice rendered\" invoice_id=INV-2026-118204 pages=2 took_ms=184",
+        "INFO:     10.42.3.1:41858 - \"GET /_ready HTTP/1.1\" 404 Not Found",
+        "ts=2026-12-02T10:02:47.259Z level=info logger=invoicer.metrics msg=\"stats\" requests=5 errors=0 render_queue=0 db_pool_in_use=0",
+        "INFO:     10.42.3.1:41866 - \"GET /healthz/live HTTP/1.1\" 200 OK",
+        "INFO:     10.42.3.1:41872 - \"GET /_ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.3.1:41890 - \"GET /_ready HTTP/1.1\" 404 Not Found",
+        "ts=2026-12-02T10:03:17.260Z level=info logger=invoicer.metrics msg=\"stats\" requests=9 errors=0 render_queue=0 db_pool_in_use=0"
+      ]
+    },
+    {
+      "case": "dependency-1",
+      "dependency_name": "postgres",
+      "startup_lines": [
+        "ts=2026-12-02T11:20:44.310Z level=info logger=invoicer.config msg=\"loaded configuration\" env=production version=2.15.0 commit=e41d07c",
+        "ts=2026-12-02T11:20:44.311Z level=info logger=invoicer.config msg=\"http settings\" host=0.0.0.0 port=4000 workers=1 root_path=\"\"",
+        "ts=2026-12-02T11:20:44.311Z level=info logger=invoicer.config msg=\"database settings\" db_host=invoicer-pg.billing.svc db_name=invoices pool_min=2 pool_max=10",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T11:20:49.322Z level=warning logger=invoicer.db msg=\"connection pool init failed, will retry in background\" dependency=postgres error=\"ConnectionRefusedError: [Errno 111] Connect call failed ('10.96.41.12', 5432)\"",
+        "ts=2026-12-02T11:20:49.340Z level=info logger=invoicer.cache msg=\"redis connected\" url=redis://invoicer-redis:6379/0",
+        "ts=2026-12-02T11:20:49.347Z level=info logger=invoicer.app msg=\"routes registered\" count=14 health=/healthz readiness=/_ready",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:4000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.1.1:33010 - \"GET /healthz HTTP/1.1\" 200 OK",
+        "ts=2026-12-02T11:20:55.118Z level=warning logger=invoicer.health msg=\"readiness check failed\" dependency=postgres status=down error=\"pool not initialized\"",
+        "INFO:     10.42.1.1:33018 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T11:20:59.351Z level=warning logger=invoicer.db msg=\"reconnect attempt failed\" dependency=postgres attempt=2 error=\"ConnectionRefusedError: [Errno 111] Connect call failed ('10.96.41.12', 5432)\" next_retry_s=10",
+        "ts=2026-12-02T11:21:05.120Z level=warning logger=invoicer.health msg=\"readiness check failed\" dependency=postgres status=down error=\"pool not initialized\"",
+        "INFO:     10.42.1.1:33034 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.42.1.1:33040 - \"GET /healthz HTTP/1.1\" 200 OK",
+        "ts=2026-12-02T11:21:09.362Z level=warning logger=invoicer.db msg=\"reconnect attempt failed\" dependency=postgres attempt=3 error=\"ConnectionRefusedError: [Errno 111] Connect call failed ('10.96.41.12', 5432)\" next_retry_s=20",
+        "ts=2026-12-02T11:21:15.121Z level=warning logger=invoicer.health msg=\"readiness check failed\" dependency=postgres status=down error=\"pool not initialized\"",
+        "INFO:     10.42.1.1:33052 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T11:21:19.348Z level=info logger=invoicer.metrics msg=\"stats\" requests=6 errors=3 render_queue=0 db_pool_in_use=0",
+        "ts=2026-12-02T11:21:25.119Z level=warning logger=invoicer.health msg=\"readiness check failed\" dependency=postgres status=down error=\"pool not initialized\"",
+        "INFO:     10.42.1.1:33066 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T11:21:29.373Z level=warning logger=invoicer.db msg=\"reconnect attempt failed\" dependency=postgres attempt=4 error=\"ConnectionRefusedError: [Errno 111] Connect call failed ('10.96.41.12', 5432)\" next_retry_s=30"
+      ]
+    },
+    {
+      "case": "dependency-2",
+      "dependency_name": "redis",
+      "startup_lines": [
+        "ts=2026-12-02T12:05:10.701Z level=info logger=invoicer.config msg=\"loaded configuration\" env=production version=2.15.0 commit=e41d07c",
+        "ts=2026-12-02T12:05:10.702Z level=info logger=invoicer.config msg=\"http settings\" host=0.0.0.0 port=4000 workers=1 root_path=\"\"",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T12:05:10.931Z level=info logger=invoicer.db msg=\"connection pool ready\" size=2",
+        "ts=2026-12-02T12:05:12.934Z level=warning logger=invoicer.cache msg=\"initial ping failed, continuing without cache\" dependency=redis url=redis://invoicer-redis:6379/0 error=\"TimeoutError: Timeout connecting to server\"",
+        "ts=2026-12-02T12:05:12.941Z level=info logger=invoicer.app msg=\"routes registered\" count=14 health=/healthz readiness=/_ready",
+        "ts=2026-12-02T12:05:12.942Z level=info logger=invoicer.renderer msg=\"template cache warmed\" templates=23 took_ms=30",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:4000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "ts=2026-12-02T12:05:20.511Z level=warning logger=invoicer.health msg=\"readiness check failed\" dependency=redis status=down error=\"TimeoutError: Timeout reading from invoicer-redis:6379\" took_ms=2001",
+        "INFO:     10.42.2.1:50214 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable",
+        "INFO:     10.42.2.1:50220 - \"GET /healthz HTTP/1.1\" 200 OK",
+        "ts=2026-12-02T12:05:30.513Z level=warning logger=invoicer.health msg=\"readiness check failed\" dependency=redis status=down error=\"TimeoutError: Timeout reading from invoicer-redis:6379\" took_ms=2002",
+        "INFO:     10.42.2.1:50236 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T12:05:40.512Z level=warning logger=invoicer.health msg=\"readiness check failed\" dependency=redis status=down error=\"TimeoutError: Timeout reading from invoicer-redis:6379\" took_ms=2001",
+        "INFO:     10.42.2.1:50248 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T12:05:42.943Z level=info logger=invoicer.metrics msg=\"stats\" requests=4 errors=3 render_queue=0 db_pool_in_use=0",
+        "INFO:     10.42.2.1:50252 - \"GET /healthz HTTP/1.1\" 200 OK",
+        "ts=2026-12-02T12:05:50.514Z level=warning logger=invoicer.health msg=\"readiness check failed\" dependency=redis status=down error=\"TimeoutError: Timeout reading from invoicer-redis:6379\" took_ms=2002",
+        "INFO:     10.42.2.1:50266 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable",
+        "ts=2026-12-02T12:06:00.512Z level=warning logger=invoicer.health msg=\"readiness check failed\" dependency=redis status=down error=\"TimeoutError: Timeout reading from invoicer-redis:6379\" took_ms=2001",
+        "INFO:     10.42.2.1:50280 - \"GET /_ready HTTP/1.1\" 503 Service Unavailable"
+      ]
+    },
+    {
+      "case": "K3",
+      "readiness_route": "/_ready",
+      "startup_lines": [
+        "ts=2026-12-02T13:41:02.415Z level=info logger=invoicer.config msg=\"loaded configuration\" env=production version=2.16.0-rc1 commit=b7720fe",
+        "ts=2026-12-02T13:41:02.416Z level=info logger=invoicer.config msg=\"http settings\" host=0.0.0.0 port=4000 workers=1 root_path=\"\"",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T13:41:02.640Z level=info logger=invoicer.db msg=\"connection pool ready\" size=2",
+        "ts=2026-12-02T13:41:02.655Z level=info logger=invoicer.cache msg=\"redis connected\" url=redis://invoicer-redis:6379/0",
+        "ts=2026-12-02T13:41:02.661Z level=info logger=invoicer.app msg=\"registered health route\" method=GET path=/healthz",
+        "ts=2026-12-02T13:41:02.661Z level=info logger=invoicer.app msg=\"registered readiness route\" method=GET path=/_ready",
+        "ts=2026-12-02T13:41:02.662Z level=info logger=invoicer.app msg=\"routes registered\" count=14",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:4000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.42.0.1:46102 - \"GET /_ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:46110 - \"GET /healthz HTTP/1.1\" 200 OK",
+        "INFO:     10.42.0.1:46118 - \"GET /_ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:46130 - \"GET /_ready HTTP/1.1\" 404 Not Found",
+        "ts=2026-12-02T13:41:32.663Z level=info logger=invoicer.metrics msg=\"stats\" requests=4 errors=0 render_queue=0 db_pool_in_use=0",
+        "INFO:     10.42.0.1:46142 - \"GET /healthz HTTP/1.1\" 200 OK",
+        "INFO:     10.42.0.1:46150 - \"GET /_ready HTTP/1.1\" 404 Not Found",
+        "INFO:     10.42.0.1:46164 - \"GET /_ready HTTP/1.1\" 404 Not Found",
+        "ts=2026-12-02T13:42:02.664Z level=info logger=invoicer.metrics msg=\"stats\" requests=7 errors=0 render_queue=0 db_pool_in_use=0"
+      ]
+    },
+    {
+      "case": "K4",
+      "listener_port": 4000,
+      "startup_lines": [
+        "ts=2026-12-02T14:27:55.090Z level=info logger=invoicer.config msg=\"loaded configuration\" env=production version=2.16.0 commit=c03a95d",
+        "ts=2026-12-02T14:27:55.091Z level=info logger=invoicer.config msg=\"http settings\" host=127.0.0.1 port=4000 workers=1 root_path=\"\"",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "ts=2026-12-02T14:27:55.318Z level=info logger=invoicer.db msg=\"connection pool ready\" size=2",
+        "ts=2026-12-02T14:27:55.334Z level=info logger=invoicer.cache msg=\"redis connected\" url=redis://invoicer-redis:6379/0",
+        "ts=2026-12-02T14:27:55.341Z level=info logger=invoicer.app msg=\"routes registered\" count=14 health=/healthz readiness=/_ready",
+        "ts=2026-12-02T14:27:55.342Z level=info logger=invoicer.renderer msg=\"template cache warmed\" templates=24 took_ms=33",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "ts=2026-12-02T14:28:25.343Z level=info logger=invoicer.metrics msg=\"stats\" requests=0 errors=0 render_queue=0 db_pool_in_use=0",
+        "ts=2026-12-02T14:28:40.876Z level=info logger=invoicer.jobs msg=\"overdue reminder sweep finished\" scanned=0 queued=0 took_ms=11",
+        "ts=2026-12-02T14:28:55.344Z level=info logger=invoicer.metrics msg=\"stats\" requests=0 errors=0 render_queue=0 db_pool_in_use=0"
+      ]
+    }
+  ]
+}

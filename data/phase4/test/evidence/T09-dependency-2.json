@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/health/readiness\", \"port\": 8888, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-14T08:00:00.000000000Z [2026-12-02 06:40:11.203] INFO  quote-api 2.3.0 starting (node v20.11.1)\n2026-12-14T08:00:00.137000000Z [2026-12-02 06:40:11.210] INFO  quote-api NODE_ENV=production PORT=4100\n2026-12-14T08:00:00.274000000Z [2026-12-02 06:40:11.214] INFO  quote-api loaded 3 currency tables (EUR, USD, GBP)\n2026-12-14T08:00:00.411000000Z [2026-12-02 06:40:11.259] INFO  quote-api dependency pricing-service -> http://pricing-service.catalog.svc:8080 (timeout 2000ms)\n2026-12-14T08:00:00.548000000Z [2026-12-02 06:40:11.260] INFO  quote-api dependency ledger-db -> postgres://quote-ro@ledger-pg:5432/quotes\n2026-12-14T08:00:00.685000000Z [2026-12-02 06:40:11.301] INFO  quote-api ledger-db pool ready (size=8)\n2026-12-14T08:00:00.822000000Z [2026-12-02 06:40:11.304] INFO  quote-api http routes: GET /quotes/:id, POST /quotes, GET /status/ready, GET /status/live\n2026-12-14T08:00:00.959000000Z [2026-12-02 06:40:11.308] INFO  quote-api listening on 4100\n2026-12-14T08:00:01.096000000Z [2026-12-02 06:41:19.770] INFO  quote-api GET /status/live 200 2ms\n2026-12-14T08:00:01.233000000Z [2026-12-02 06:41:20.112] WARN  quote-api pricing-service request timed out after 2000ms path=/v2/rates/EUR\n2026-12-14T08:00:01.370000000Z [2026-12-02 06:41:20.114] ERROR quote-api pricing-service call failed: ReadTimeout (socket hang up after 2001ms)\n2026-12-14T08:00:01.507000000Z [2026-12-02 06:41:20.901] INFO  quote-api POST /quotes 201 2241ms (fallback=cached_rate)\n2026-12-14T08:00:01.644000000Z [2026-12-02 06:41:21.337] ERROR quote-api readiness: dependency pricing-service unreachable (last error: ReadTimeout)\n2026-12-14T08:00:01.781000000Z [2026-12-02 06:41:21.338] INFO  quote-api GET /status/ready 503 1ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-14T08:00:00.000000000Z [2026-12-02 06:40:11.203] INFO  quote-api 2.3.0 starting (node v20.11.1)\n2026-12-14T08:00:00.137000000Z [2026-12-02 06:40:11.210] INFO  quote-api NODE_ENV=production PORT=4100\n2026-12-14T08:00:00.274000000Z [2026-12-02 06:40:11.214] INFO  quote-api loaded 3 currency tables (EUR, USD, GBP)\n2026-12-14T08:00:00.411000000Z [2026-12-02 06:40:11.259] INFO  quote-api dependency pricing-service -> http://pricing-service.catalog.svc:8080 (timeout 2000ms)\n2026-12-14T08:00:00.548000000Z [2026-12-02 06:40:11.260] INFO  quote-api dependency ledger-db -> postgres://quote-ro@ledger-pg:5432/quotes\n2026-12-14T08:00:00.685000000Z [2026-12-02 06:40:11.301] INFO  quote-api ledger-db pool ready (size=8)\n2026-12-14T08:00:00.822000000Z [2026-12-02 06:40:11.304] INFO  quote-api http routes: GET /quotes/:id, POST /quotes, GET /status/ready, GET /status/live\n2026-12-14T08:00:00.959000000Z [2026-12-02 06:40:11.308] INFO  quote-api listening on 4100\n2026-12-14T08:00:01.096000000Z [2026-12-02 06:41:19.770] INFO  quote-api GET /status/live 200 2ms\n2026-12-14T08:00:01.233000000Z [2026-12-02 06:41:20.112] WARN  quote-api pricing-service request timed out after 2000ms path=/v2/rates/EUR\n2026-12-14T08:00:01.370000000Z [2026-12-02 06:41:20.114] ERROR quote-api pricing-service call failed: ReadTimeout (socket hang up after 2001ms)\n2026-12-14T08:00:01.507000000Z [2026-12-02 06:41:20.901] INFO  quote-api POST /quotes 201 2241ms (fallback=cached_rate)\n2026-12-14T08:00:01.644000000Z [2026-12-02 06:41:21.337] ERROR quote-api readiness: dependency pricing-service unreachable (last error: ReadTimeout)\n2026-12-14T08:00:01.781000000Z [2026-12-02 06:41:21.338] INFO  quote-api GET /status/ready 503 1ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

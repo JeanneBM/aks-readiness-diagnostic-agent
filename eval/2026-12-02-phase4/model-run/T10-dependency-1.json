@@ -1,0 +1,23 @@
+{
+  "case_id": "T10-dependency-1",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 138,
+    "prompt_tokens": 3072,
+    "total_tokens": 3210
+  },
+  "diagnosis": {
+    "cause": "dependency_unavailable",
+    "summary": "The pod's readiness probe is failing with HTTP 503. Application logs show repeated failures to initialize the PostgreSQL connection pool, with readiness checks explicitly failing due to the dependency 'postgres' not being available. This indicates the readiness failure is caused by an unavailable external dependency (PostgreSQL).",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+    "uncertainty": "There is high confidence in this diagnosis based on explicit log messages linking readiness failure to the unavailable PostgreSQL dependency. However, log timing and completeness are subject to snapshot limitations."
+  },
+  "seconds": 14.796800600001006
+}
