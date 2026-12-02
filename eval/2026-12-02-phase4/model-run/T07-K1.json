@@ -1,0 +1,23 @@
+{
+  "case_id": "T07-K1",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 217,
+    "prompt_tokens": 3383,
+    "total_tokens": 3600
+  },
+  "diagnosis": {
+    "cause": "insufficient_evidence",
+    "summary": "The readiness probe is configured for path /readiness on port 7000, but logs show the application listening on port 8080 and readiness checks failing with 503. However, there is no direct evidence that the probe is actually targeting the wrong port (no explicit listener/probe connection error), nor is there independent confirmation of the correct readiness path. The 503 errors and log warnings indicate the application is not ready due to an inactive rendering pool, but it is unclear if this is due to an unavailable dependency or internal misconfiguration. Thus, the exact cause cannot be determined from the available evidence.",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+    "uncertainty": "Uncertainty remains whether the readiness probe is failing due to a port mismatch, path mismatch, or an unavailable dependency. Additional evidence such as explicit probe connection errors, listener configuration, or dependency health checks is needed to confirm the root cause."
+  },
+  "seconds": 15.5355043999989
+}

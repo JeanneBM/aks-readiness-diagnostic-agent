@@ -1,0 +1,21 @@
+{
+  "case_id": "T09-port",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 145,
+    "prompt_tokens": 2308,
+    "total_tokens": 2453
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check /health/readiness on port 8888, but application logs show the server is running on port 8080. The probe fails with connection refused, indicating nothing is listening on 8888.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in probe_port_mismatch due to explicit log evidence of the application listening on 8080 and probe configuration on 8888. However, log rotation or staleness is possible per snapshot limitations; verify current listener ports before making changes."
+  },
+  "seconds": 15.034827499999665
+}

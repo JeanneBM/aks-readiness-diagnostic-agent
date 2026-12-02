@@ -1,0 +1,22 @@
+{
+  "case_id": "T06-K4",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 154,
+    "prompt_tokens": 2127,
+    "total_tokens": 2281
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check port 5000 on the pod IP, but application logs show the service is listening on 127.0.0.1:5000 (localhost only), not on all interfaces. This causes the probe to fail with connection refused.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in probe_port_mismatch due to explicit log evidence of the bind address and probe failure. However, log rotation or incomplete logs (per snapshot-limit) could obscure additional context. Verification by checking the container's actual listening interfaces is recommended."
+  },
+  "seconds": 14.794433700000809
+}

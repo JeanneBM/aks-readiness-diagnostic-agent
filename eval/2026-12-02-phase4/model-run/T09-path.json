@@ -1,0 +1,22 @@
+{
+  "case_id": "T09-path",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 139,
+    "prompt_tokens": 2134,
+    "total_tokens": 2273
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured for path /health/readiness, but application logs show only /v1/status/ready and other routes are registered and returning 200. The probe fails with 404, indicating the path does not exist.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is high confidence in a path mismatch due to explicit log evidence of available routes and probe failure on a different path. However, log rotation or incomplete logs could obscure additional routes; verify with current configuration and application documentation."
+  },
+  "seconds": 15.022075799999584
+}

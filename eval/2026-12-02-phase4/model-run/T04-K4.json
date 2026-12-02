@@ -1,0 +1,23 @@
+{
+  "case_id": "T04-K4",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 197,
+    "prompt_tokens": 2236,
+    "total_tokens": 2433
+  },
+  "diagnosis": {
+    "cause": "insufficient_evidence",
+    "summary": "The readiness probe is configured for HTTP on port 9000 and fails with connection refused. Application logs show the server listening on 127.0.0.1:9000, but there is no independent evidence that the pod is listening on 0.0.0.0:9000 or that the probe is targeting the correct interface. Connection refusal alone does not confirm a probe_port_mismatch per taxonomy. There is uncertainty due to possible interface binding issues, but insufficient evidence to confirm the cause.",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+    "uncertainty": "Uncertainty remains because connection refusal may be due to interface binding (127.0.0.1 vs 0.0.0.0), but there is no direct evidence of the actual listening interfaces or container network configuration."
+  },
+  "seconds": 15.735090299998774
+}

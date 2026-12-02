@@ -1,0 +1,21 @@
+{
+  "case_id": "T02-path",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 144,
+    "prompt_tokens": 2645,
+    "total_tokens": 2789
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured to check /readyz, but application logs show repeated 404 responses for /readyz and document the actual readiness route as /health/ready. This indicates a mismatch between the configured probe path and the application's readiness endpoint.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is high confidence in the diagnosis due to explicit log evidence of registered routes and repeated 404s for the configured probe path. However, as logs may be incomplete due to collection limitations, verification with current configuration and application documentation is recommended."
+  },
+  "seconds": 14.966019899999083
+}

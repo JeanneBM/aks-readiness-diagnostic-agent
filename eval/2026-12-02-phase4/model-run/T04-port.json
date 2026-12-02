@@ -1,0 +1,21 @@
+{
+  "case_id": "T04-port",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 134,
+    "prompt_tokens": 2676,
+    "total_tokens": 2810
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check /healthz on port 9000, but application logs show the server is listening on port 8081. The probe fails with connection refused, indicating no service is listening on the configured probe port.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in probe_port_mismatch due to explicit log evidence of the listening port and probe configuration. However, log rotation or staleness is possible; verify with a current authorized check."
+  },
+  "seconds": 15.216722999999547
+}

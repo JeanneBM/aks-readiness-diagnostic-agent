@@ -1,0 +1,23 @@
+{
+  "case_id": "T01-K1",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 189,
+    "prompt_tokens": 3816,
+    "total_tokens": 4005
+  },
+  "diagnosis": {
+    "cause": "insufficient_evidence",
+    "summary": "The readiness probe is configured for path /ready on port 8080 and is failing with HTTP 503. Application logs show the /healthz/ready endpoint returns 503 due to all render workers being dead, but there is no independent documentation or log confirming the readiness probe is configured to use /healthz/ready. The probe path and the application's readiness endpoint may not match, but this cannot be confirmed from the available evidence.",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+    "uncertainty": "Uncertainty exists because the configured readiness probe path (/ready) does not match the observed application readiness endpoint (/healthz/ready), but there is no direct evidence that the probe is targeting /healthz/ready. More information is needed to confirm a path mismatch."
+  },
+  "seconds": 15.510894999999437
+}

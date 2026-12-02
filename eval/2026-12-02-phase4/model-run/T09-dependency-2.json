@@ -1,0 +1,23 @@
+{
+  "case_id": "T09-dependency-2",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 130,
+    "prompt_tokens": 2178,
+    "total_tokens": 2308
+  },
+  "diagnosis": {
+    "cause": "dependency_unavailable",
+    "summary": "The pod readiness probe failed with HTTP 503. Application logs show readiness failures due to the 'pricing-service' dependency being unreachable (ReadTimeout), and the readiness endpoint returns 503 when this occurs.",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+    "uncertainty": "There is strong evidence that readiness is failing due to an unavailable dependency ('pricing-service'), as indicated by both probe results and application logs. However, log timing may be slightly uncertain due to possible log staleness or rotation."
+  },
+  "seconds": 15.293579999999565
+}

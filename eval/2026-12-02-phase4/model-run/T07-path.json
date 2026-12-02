@@ -1,0 +1,21 @@
+{
+  "case_id": "T07-path",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 140,
+    "prompt_tokens": 2787,
+    "total_tokens": 2927
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured for path /readiness, but application logs show available endpoints as /health/live, /health/ready, and /metrics. Probe requests to /readiness return 404, indicating the path does not exist.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "events"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is high confidence in a path mismatch due to explicit log evidence of available endpoints and repeated 404s on the configured probe path. However, log rotation or incomplete logs could obscure additional endpoints; verify with current configuration and documentation."
+  },
+  "seconds": 15.248862400001599
+}

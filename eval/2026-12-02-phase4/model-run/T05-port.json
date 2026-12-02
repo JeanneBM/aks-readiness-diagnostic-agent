@@ -1,0 +1,21 @@
+{
+  "case_id": "T05-port",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 142,
+    "prompt_tokens": 5399,
+    "total_tokens": 5541
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check /api/ready on port 8081, but application logs show Tomcat is initialized and started on port 8090. The probe fails with connection refused on 8081, indicating no service is listening on that port.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "events"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in the diagnosis due to direct evidence of the probe configuration, probe failure, and application logs showing a different listening port. However, log rotation or staleness is possible per the snapshot limitation."
+  },
+  "seconds": 15.046070299998973
+}

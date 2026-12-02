@@ -1,0 +1,22 @@
+{
+  "case_id": "T03-path",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 137,
+    "prompt_tokens": 2442,
+    "total_tokens": 2579
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured for path /health/ready, but application logs show the readiness endpoint is registered at /api/v1/ready and responds with HTTP 200. The probe fails with HTTP 404, indicating a path mismatch.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is high confidence in a path mismatch due to explicit log evidence of the readiness route and probe failure details. However, log rotation or staleness is possible; verify current configuration and logs to confirm."
+  },
+  "seconds": 14.650765399999727
+}

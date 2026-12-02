@@ -1,0 +1,22 @@
+{
+  "case_id": "T09-K2",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 139,
+    "prompt_tokens": 1986,
+    "total_tokens": 2125
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured for path /health/readiness, but application logs show readiness checks are handled at /readyz, which consistently returns 503. There is no evidence that /health/readiness is a valid readiness route for this application.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "startup",
+      "events"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is moderate uncertainty due to possible log staleness and lack of direct evidence for the /health/readiness endpoint, but the mismatch between configured probe path and observed readiness route is strongly suggested by the evidence."
+  },
+  "seconds": 15.092025699999795
+}

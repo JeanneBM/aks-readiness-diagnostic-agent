@@ -1,0 +1,23 @@
+{
+  "case_id": "T10-K3",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 180,
+    "prompt_tokens": 2586,
+    "total_tokens": 2766
+  },
+  "diagnosis": {
+    "cause": "insufficient_evidence",
+    "summary": "The readiness probe is configured for path /ready on port 9090 and fails with 404, while application logs show /ready is registered and requests to /ready return 404 on port 8000. However, there is no direct evidence of the actual listener on port 9090 or a probe port mismatch, nor is there independent confirmation of the readiness route's expected behavior. The evidence does not conclusively support a probe_port_mismatch or probe_path_mismatch diagnosis.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs",
+      "startup",
+      "status"
+    ],
+    "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+    "uncertainty": "There is uncertainty due to lack of direct listener evidence for port 9090 and no independent documentation of readiness route behavior. The snapshot limitation note also warns logs may be incomplete."
+  },
+  "seconds": 15.75080330000128
+}

@@ -1,0 +1,24 @@
+{
+  "case_id": "T01-K2",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 201,
+    "prompt_tokens": 2996,
+    "total_tokens": 3197
+  },
+  "diagnosis": {
+    "cause": "insufficient_evidence",
+    "summary": "The readiness probe is configured for path /ready on port 8080, but logs show repeated 503 responses for /healthz/ready, not /ready. There is no independent evidence that /ready is the correct readiness route, nor that /healthz/ready is the intended probe path. The application appears healthy otherwise, and there is no direct evidence of a probe path or port mismatch. The cause of readiness failure cannot be determined with certainty from the available evidence.",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup",
+      "snapshot-limit"
+    ],
+    "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+    "uncertainty": "Uncertainty exists because the configured probe path (/ready) does not match the observed failing path (/healthz/ready) in logs, but there is no independent documentation or log confirming the correct readiness endpoint. The evidence is insufficient to attribute the failure to a specific cause."
+  },
+  "seconds": 14.951917700000195
+}

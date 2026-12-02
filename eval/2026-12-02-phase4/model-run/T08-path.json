@@ -1,0 +1,21 @@
+{
+  "case_id": "T08-path",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 153,
+    "prompt_tokens": 2859,
+    "total_tokens": 3012
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured for path '/_ready', but application logs show the registered readiness route as '/healthz/ready'. All probe attempts to '/_ready' return 404, while '/healthz/live' returns 200, indicating the application is healthy but the probe path is incorrect.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "events"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is high confidence in the diagnosis based on the application's log statement registering '/healthz/ready' as the readiness route and repeated 404s for '/_ready'. However, log rotation or incomplete logs could obscure additional relevant information."
+  },
+  "seconds": 14.326590399999986
+}

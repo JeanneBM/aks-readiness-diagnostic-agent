@@ -1,0 +1,21 @@
+{
+  "case_id": "T10-path",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 130,
+    "prompt_tokens": 2266,
+    "total_tokens": 2396
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured for path /ready, but application logs show the registered readiness route is /readyz. Probe attempts to /ready return 404, confirming the mismatch.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "events"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is high confidence in the diagnosis due to explicit log evidence of the readiness route and repeated 404s on the configured probe path. However, log rotation or staleness is possible per snapshot limitations; verify current configuration before making changes."
+  },
+  "seconds": 15.100130200000422
+}

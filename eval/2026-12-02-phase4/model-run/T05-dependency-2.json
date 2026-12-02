@@ -1,0 +1,22 @@
+{
+  "case_id": "T05-dependency-2",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 143,
+    "prompt_tokens": 6418,
+    "total_tokens": 6561
+  },
+  "diagnosis": {
+    "cause": "dependency_unavailable",
+    "summary": "The readiness probe on /api/ready (port 8081) fails with HTTP 503. Application logs show the readiness check fails because the RabbitMQ connection cannot be established due to authentication failure, and the readiness controller explicitly returns 503 for this reason.",
+    "evidence_ids": [
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+    "uncertainty": "There is high confidence in the diagnosis: logs and probe results consistently indicate readiness fails due to RabbitMQ authentication issues. However, log rotation or staleness is possible (see snapshot-limit), so re-verification with current logs is recommended."
+  },
+  "seconds": 14.594806200000676
+}

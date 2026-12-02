@@ -1,0 +1,23 @@
+{
+  "case_id": "T02-dependency-1",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 165,
+    "prompt_tokens": 3131,
+    "total_tokens": 3296
+  },
+  "diagnosis": {
+    "cause": "dependency_unavailable",
+    "summary": "The pod's readiness probe to /readyz on port 8000 is consistently failing with HTTP 503. Application logs show repeated readiness check failures due to an uninitialized Postgres connection pool, with connection attempts to the Postgres service failing. This indicates the readiness check is failing because an external dependency (Postgres) is unavailable.",
+    "evidence_ids": [
+      "status",
+      "probe",
+      "events",
+      "logs",
+      "startup"
+    ],
+    "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+    "uncertainty": "There is high confidence in this diagnosis based on correlated probe failures, application logs explicitly referencing readiness check failures due to Postgres unavailability, and repeated connection errors to the Postgres service. However, log and event timing may not be perfectly atomic due to snapshot limitations."
+  },
+  "seconds": 15.052860600000713
+}

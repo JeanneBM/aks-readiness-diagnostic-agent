@@ -1,0 +1,22 @@
+{
+  "case_id": "T03-K2",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 157,
+    "prompt_tokens": 2402,
+    "total_tokens": 2559
+  },
+  "diagnosis": {
+    "cause": "probe_port_mismatch",
+    "summary": "The readiness probe is configured to check HTTP on port 3000 at path /health/ready, but application logs show the HTTP server is listening on :8080. The readiness probe fails with HTTP 503, indicating it is not reaching a healthy endpoint, likely due to the port mismatch.",
+    "evidence_ids": [
+      "probe",
+      "logs",
+      "startup",
+      "events"
+    ],
+    "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+    "uncertainty": "There is high confidence in a port mismatch due to explicit log evidence of the application listening on port 8080 while the probe is configured for port 3000. However, the logs may be incomplete due to possible log rotation or staleness."
+  },
+  "seconds": 15.289256000000023
+}

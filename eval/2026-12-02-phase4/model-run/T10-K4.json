@@ -1,0 +1,20 @@
+{
+  "case_id": "T10-K4",
+  "status": "OK",
+  "usage": {
+    "completion_tokens": 127,
+    "prompt_tokens": 1794,
+    "total_tokens": 1921
+  },
+  "diagnosis": {
+    "cause": "probe_path_mismatch",
+    "summary": "The readiness probe is configured for path /ready, but application logs indicate the readiness route is /readyz. Probe failures show connection refused, possibly due to the probe targeting the wrong path or endpoint. This suggests a mismatch between the configured probe path and the application's readiness route.",
+    "evidence_ids": [
+      "probe",
+      "logs"
+    ],
+    "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+    "uncertainty": "There is some uncertainty due to possible log staleness and lack of direct probe response logs, but the evidence strongly suggests a path mismatch."
+  },
+  "seconds": 14.209856899999068
+}
