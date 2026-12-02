@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "driver": "scripted",
+  "native_recovery": true,
+  "repair": "REPAIRED",
+  "business_value_after_repair": 42,
+  "escalation": "ESCALATED",
+  "escalation_writes": 0,
+  "model_requests": 0,
+  "model_validated": false
+}

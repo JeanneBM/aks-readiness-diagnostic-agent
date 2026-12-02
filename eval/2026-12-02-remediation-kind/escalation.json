@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "status": "ESCALATED",
+  "driver": "scripted",
+  "reason": "Scripted integration decision; inspect evidence and use only the approved selector restoration.",
+  "escalation_source": "scripted",
+  "writes": 0,
+  "write_attempts": 0,
+  "write_outcome_unknown": false,
+  "trace": [
+    {
+      "event": "initial_verification",
+      "result": {
+        "healthy": false,
+        "pods_ready": false,
+        "business": {
+          "status": 503,
+          "value": null
+        }
+      }
+    },
+    {
+      "step": 1,
+      "decision": {
+        "action": "read_service",
+        "evidence_ids": [
+          "client"
+        ],
+        "reason": "Scripted integration decision; inspect evidence and use only the approved selector restoration."
+      }
+    },
+    {
+      "step": 2,
+      "decision": {
+        "action": "read_workload",
+        "evidence_ids": [
+          "client",
+          "dependency_service"
+        ],
+        "reason": "Scripted integration decision; inspect evidence and use only the approved selector restoration."
+      }
+    },
+    {
+      "step": 3,
+      "decision": {
+        "action": "escalate",
+        "evidence_ids": [
+          "client",
+          "dependency_service",
+          "dependency_workload"
+        ],
+        "reason": "Scripted integration decision; inspect evidence and use only the approved selector restoration."
+      }
+    }
+  ],
+  "observations": {
+    "client": {
+      "pods": [
+        {
+          "name": "client-6758fcfdfd-9q7rp",
+          "uid": "e634f1a5-6e38-4450-a463-ed93c7819688",
+          "labels": {
+            "app": "client",
+            "lab-run": "99c59a467b204ae5a85c72dcf623ff53",
+            "pod-template-hash": "6758fcfdfd"
+          },
+          "ready": false,
+          "logs": "2026-12-02T17:10:46.564012276Z 10.244.0.1 - - [02/Dec/2026 17:10:46] \"GET /live HTTP/1.1\" 200 -\n2026-12-02T17:10:46.654472319Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-02T17:10:46.654533501Z 127.0.0.1 - - [02/Dec/2026 17:10:46] \"GET /work HTTP/1.1\" 503 -\n2026-12-02T17:10:46.791148054Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-02T17:10:46.791179857Z 10.244.0.1 - - [02/Dec/2026 17:10:46] \"GET /ready HTTP/1.1\" 503 -\n2026-12-02T17:10:48.790931457Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-02T17:10:48.790969660Z 10.244.0.1 - - [02/Dec/2026 17:10:48] \"GET /ready HTTP/1.1\" 503 -\n2026-12-02T17:10:50.791269000Z 10.244.0.1 - - [02/Dec/2026 17:10:50] \"GET /ready HTTP/1.1\" 503 -\n2026-12-02T17:10:50.791312766Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-02T17:10:51.563195137Z 10.244.0.1 - - [02/Dec/2026 17:10:51] \"GET /live HTTP/1.1\" 200 -\n2026-12-02T17:10:51.862463880Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-02T17:10:51.862484852Z 127.0.0.1 - - [02/Dec/2026 17:10:51] \"GET /work HTTP/1.1\" 503 -\n2026-12-02T17:10:52.423025067Z 127.0.0.1 - - [02/Dec/2026 17:10:52] \"GET /work HTTP/1.1\" 200 -\n2026-12-02T17:10:52.791823857Z 10.244.0.1 - - [02/Dec/2026 17:10:52] \"GET /ready HTTP/1.1\" 200 -\n2026-12-02T17:10:54.480570470Z 127.0.0.1 - - [02/Dec/2026 17:10:54] \"GET /work HTTP/1.1\" 200 -\n2026-12-02T17:10:54.792570145Z 10.244.0.1 - - [02/Dec/2026 17:10:54] \"GET /ready HTTP/1.1\" 200 -\n2026-12-02T17:10:56.563456153Z 10.244.0.1 - - [02/Dec/2026 17:10:56] \"GET /live HTTP/1.1\" 200 -\n2026-12-02T17:10:56.791803630Z 10.244.0.1 - - [02/Dec/2026 17:10:56] \"GET /ready HTTP/1.1\" 200 -\n2026-12-02T17:10:57.161556564Z 127.0.0.1 - - [02/Dec/2026 17:10:57] \"GET /work HTTP/1.1\" 200 -\n2026-12-02T17:10:58.791964878Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-02T17:10:58.792081394Z 10.244.0.1 - - [02/Dec/2026 17:10:58] \"GET /ready HTTP/1.1\" 503 -\n2026-12-02T17:10:58.795314596Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-02T17:10:58.795437973Z 10.244.0.1 - - [02/Dec/2026 17:10:58] \"GET /ready HTTP/1.1\" 503 -\n2026-12-02T17:10:59.219866171Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-02T17:10:59.219945010Z 127.0.0.1 - - [02/Dec/2026 17:10:59] \"GET /work HTTP/1.1\" 503 -\n"
+        }
+      ]
+    },
+    "dependency_service": {
+      "uid": "3bd13160-733b-4ab3-8462-cb22dd9e9a4d",
+      "resource_version": "696",
+      "run_id": "99c59a467b204ae5a85c72dcf623ff53",
+      "selector": {
+        "app": "inventory",
+        "lab-run": "99c59a467b204ae5a85c72dcf623ff53"
+      },
+      "ready_endpoints": 1
+    },
+    "dependency_workload": {
+      "pods": [
+        {
+          "name": "inventory-57cdd769d9-xvcnj",
+          "uid": "a5c541fc-284c-4bc7-8041-a42117878370",
+          "labels": {
+            "app": "inventory",
+            "lab-run": "99c59a467b204ae5a85c72dcf623ff53",
+            "pod-template-hash": "57cdd769d9"
+          },
+          "ready": true,
+          "logs": "2026-12-02T17:10:55.192444555Z inventory listening on 0.0.0.0:8081\n2026-12-02T17:10:57.042878172Z 10.244.0.1 - - [02/Dec/2026 17:10:57] \"GET /health HTTP/1.1\" 200 -\n2026-12-02T17:10:58.791659535Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-02T17:10:58.791707288Z 10.244.0.6 - - [02/Dec/2026 17:10:58] \"GET /value HTTP/1.1\" 503 -\n2026-12-02T17:10:58.795003545Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-02T17:10:58.795103266Z 10.244.0.6 - - [02/Dec/2026 17:10:58] \"GET /value HTTP/1.1\" 503 -\n2026-12-02T17:10:59.043054809Z 10.244.0.1 - - [02/Dec/2026 17:10:59] \"GET /health HTTP/1.1\" 200 -\n2026-12-02T17:10:59.219481689Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-02T17:10:59.219590724Z 10.244.0.6 - - [02/Dec/2026 17:10:59] \"GET /value HTTP/1.1\" 503 -\n2026-12-02T17:10:59.550699550Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-02T17:10:59.550717472Z 10.244.0.6 - - [02/Dec/2026 17:10:59] \"GET /value HTTP/1.1\" 503 -\n2026-12-02T17:10:59.565664275Z 10.244.0.1 - - [02/Dec/2026 17:10:59] \"GET /live HTTP/1.1\" 200 -\n"
+        }
+      ]
+    }
+  },
+  "verification": null,
+  "human_handoff": {
+    "reason": "Scripted integration decision; inspect evidence and use only the approved selector restoration.",
+    "evidence_ids": [
+      "client",
+      "dependency_service",
+      "dependency_workload"
+    ],
+    "attempted_actions": [
+      "read_service",
+      "read_workload",
+      "escalate"
+    ],
+    "write_outcome_unknown": false,
+    "next_step": "Review the captured service, endpoint and workload evidence before authorizing a broader repair."
+  },
+  "api_calls": 7,
+  "model_requests": 0,
+  "model_usage": [],
+  "policy": {
+    "service_uid": "3bd13160-733b-4ab3-8462-cb22dd9e9a4d",
+    "run_id": "99c59a467b204ae5a85c72dcf623ff53",
+    "selector": {
+      "app": "inventory",
+      "lab-run": "99c59a467b204ae5a85c72dcf623ff53"
+    },
+    "context": "kind-readiness-ops",
+    "namespace": "readiness-ops-lab"
+  }
+}

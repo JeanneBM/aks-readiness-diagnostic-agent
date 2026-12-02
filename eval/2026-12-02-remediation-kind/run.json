@@ -1,0 +1,8 @@
+{
+  "driver": "scripted",
+  "run_id": "99c59a467b204ae5a85c72dcf623ff53",
+  "max_model_requests": 8,
+  "cluster": "readiness-ops",
+  "namespace": "readiness-ops-lab",
+  "kind_only": true
+}

@@ -1,0 +1,6 @@
+{
+  "patch service/inventory": "yes",
+  "patch service/client": "no",
+  "get secrets": "no",
+  "patch deployments": "no"
+}

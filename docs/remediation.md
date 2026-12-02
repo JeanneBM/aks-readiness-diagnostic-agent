@@ -72,9 +72,9 @@ Bounded remediation kind PoC → Run workflow**, select `azure` and enable
 `allow_model_calls`. Kubernetes runs in kind on the GitHub runner; Azure is used
 only for model requests. Scripted CI receives no provider secrets.
 
-Current validation: local contract tests pass. Live kind execution and Azure
-decisions remain pending until their Actions runs complete. A generated workflow
-or a mocked provider response does not constitute a successful live run.
+Current validation: [all three scripted cases passed on real kind in Actions](../eval/2026-12-02-remediation-kind/REPORT.md).
+The exact outputs and their hashes are committed with the report. Azure decisions
+remain unvalidated; mocked provider responses do not constitute a live model run.
 
 The expected successful result has native recovery, one verified repair and one
 chosen escalation with zero writes. Failed functional verification never counts

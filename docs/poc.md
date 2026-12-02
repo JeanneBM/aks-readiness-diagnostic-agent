@@ -26,7 +26,7 @@ The executor enforces permitted targets, actions and prerequisites; the model's 
 | --- | --- |
 | Bounded collection, recording, replay and diagnostic checks | Implemented; tested on kind |
 | Classifier studies | Complete: A3+ 56/60 versus guarded cascade 55/60; no practical advantage |
-| Investigation loop, bounded repair executor and business verification | [Implemented for a disposable kind lab](remediation.md); Azure driver requires its own live validation |
+| Investigation loop, bounded repair executor and business verification | [Three scripted cases passed on real kind](../eval/2026-12-02-remediation-kind/REPORT.md); Azure decisions remain unvalidated |
 | End-to-end AKS repair and human-escalation demonstration | Not validated |
 
 [Detailed status](status.md) · [Phase-4 evidence](../eval/2026-12-02-phase4/REPORT.md)
