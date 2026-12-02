@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/healthz\", \"port\": 8000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 404"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-10T08:00:00.000000000Z 2026-12-02 10:14:02 INFO  cfg: załadowano konfigurację z /etc/ledger/app.env\n2026-12-10T08:00:00.137000000Z 2026-12-02 10:14:02 INFO  cfg: flagi funkcji: cache_warmup=on, audit_stream=off\n2026-12-10T08:00:00.274000000Z 2026-12-02 10:14:03 INFO  db: połączono z ledger-db (wersja schematu 42)\n2026-12-10T08:00:00.411000000Z 2026-12-02 10:14:03 INFO  router: endpoint gotowości zarejestrowany pod /ready\n2026-12-10T08:00:00.548000000Z 2026-12-02 10:14:03 INFO  router: zarejestrowano 11 tras API\n2026-12-10T08:00:00.685000000Z INFO:     Started server process [1]\n2026-12-10T08:00:00.822000000Z INFO:     Waiting for application startup.\n2026-12-10T08:00:00.959000000Z 2026-12-02 10:14:03 INFO  app: start usługi ledger-gateway v1.9.0\n2026-12-10T08:00:01.096000000Z INFO:     Application startup complete.\n2026-12-10T08:00:01.233000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-10T08:00:01.370000000Z INFO:     10.42.0.9:40150 - \"GET /ready HTTP/1.1\" 200 OK\n2026-12-10T08:00:01.507000000Z INFO:     10.42.0.9:40152 - \"GET /healthz HTTP/1.1\" 404 Not Found\n2026-12-10T08:00:01.644000000Z 2026-12-02 10:14:31 DEBUG cache: rozgrzewanie pamięci podręcznej zakończone, 512 wpisów\n2026-12-10T08:00:01.781000000Z INFO:     10.42.1.22:33018 - \"GET /api/v1/ledger/balance?account=12 HTTP/1.1\" 200 OK\n2026-12-10T08:00:01.918000000Z 2026-12-02 10:14:48 WARNING http: wolna odpowiedź GET /api/v1/ledger/history 830 ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-10T08:00:00.000000000Z 2026-12-02 10:14:02 INFO  cfg: załadowano konfigurację z /etc/ledger/app.env\n2026-12-10T08:00:00.137000000Z 2026-12-02 10:14:02 INFO  cfg: flagi funkcji: cache_warmup=on, audit_stream=off\n2026-12-10T08:00:00.274000000Z 2026-12-02 10:14:03 INFO  db: połączono z ledger-db (wersja schematu 42)\n2026-12-10T08:00:00.411000000Z 2026-12-02 10:14:03 INFO  router: endpoint gotowości zarejestrowany pod /ready\n2026-12-10T08:00:00.548000000Z 2026-12-02 10:14:03 INFO  router: zarejestrowano 11 tras API\n2026-12-10T08:00:00.685000000Z INFO:     Started server process [1]\n2026-12-10T08:00:00.822000000Z INFO:     Waiting for application startup.\n2026-12-10T08:00:00.959000000Z 2026-12-02 10:14:03 INFO  app: start usługi ledger-gateway v1.9.0\n2026-12-10T08:00:01.096000000Z INFO:     Application startup complete.\n2026-12-10T08:00:01.233000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-10T08:00:01.370000000Z INFO:     10.42.0.9:40150 - \"GET /ready HTTP/1.1\" 200 OK\n2026-12-10T08:00:01.507000000Z INFO:     10.42.0.9:40152 - \"GET /healthz HTTP/1.1\" 404 Not Found\n2026-12-10T08:00:01.644000000Z 2026-12-02 10:14:31 DEBUG cache: rozgrzewanie pamięci podręcznej zakończone, 512 wpisów\n2026-12-10T08:00:01.781000000Z INFO:     10.42.1.22:33018 - \"GET /api/v1/ledger/balance?account=12 HTTP/1.1\" 200 OK\n2026-12-10T08:00:01.918000000Z 2026-12-02 10:14:48 WARNING http: wolna odpowiedź GET /api/v1/ledger/history 830 ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

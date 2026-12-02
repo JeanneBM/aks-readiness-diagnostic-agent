@@ -1,0 +1,110 @@
+{
+  "D01-port": {
+    "author": "D01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg and redis-py; own logs are key=value lines with ISO timestamps, uvicorn prints its own access lines"
+  },
+  "D01-path": {
+    "author": "D01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg and redis-py; own logs are key=value lines with ISO timestamps, uvicorn prints its own access lines"
+  },
+  "D01-dependency-1": {
+    "author": "D01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg and redis-py; own logs are key=value lines with ISO timestamps, uvicorn prints its own access lines"
+  },
+  "D01-dependency-2": {
+    "author": "D01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg and redis-py; own logs are key=value lines with ISO timestamps, uvicorn prints its own access lines"
+  },
+  "D01-K1": {
+    "author": "D01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg and redis-py; own logs are key=value lines with ISO timestamps, uvicorn prints its own access lines"
+  },
+  "D01-K2": {
+    "author": "D01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg and redis-py; own logs are key=value lines with ISO timestamps, uvicorn prints its own access lines"
+  },
+  "D02-port": {
+    "author": "D02",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 with FastAPI on uvicorn; plain-text logs from a small in-house logger with its own level and module prefixes, plus uvicorn's default access log lines"
+  },
+  "D02-path": {
+    "author": "D02",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 with FastAPI on uvicorn; plain-text logs from a small in-house logger with its own level and module prefixes, plus uvicorn's default access log lines"
+  },
+  "D02-dependency-1": {
+    "author": "D02",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 with FastAPI on uvicorn; plain-text logs from a small in-house logger with its own level and module prefixes, plus uvicorn's default access log lines"
+  },
+  "D02-dependency-2": {
+    "author": "D02",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 with FastAPI on uvicorn; plain-text logs from a small in-house logger with its own level and module prefixes, plus uvicorn's default access log lines"
+  },
+  "D02-K3": {
+    "author": "D02",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 with FastAPI on uvicorn; plain-text logs from a small in-house logger with its own level and module prefixes, plus uvicorn's default access log lines"
+  },
+  "D02-K4": {
+    "author": "D02",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 with FastAPI on uvicorn; plain-text logs from a small in-house logger with its own level and module prefixes, plus uvicorn's default access log lines"
+  },
+  "D03-port": {
+    "author": "D03",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python FastAPI/Uvicorn, logfmt app logs"
+  },
+  "D03-path": {
+    "author": "D03",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python FastAPI/Uvicorn, logfmt app logs"
+  },
+  "D03-dependency-1": {
+    "author": "D03",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python FastAPI/Uvicorn, logfmt app logs"
+  },
+  "D03-dependency-2": {
+    "author": "D03",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python FastAPI/Uvicorn, logfmt app logs"
+  },
+  "D03-K1": {
+    "author": "D03",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python FastAPI/Uvicorn, logfmt app logs"
+  },
+  "D03-K3": {
+    "author": "D03",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python FastAPI/Uvicorn, logfmt app logs"
+  }
+}

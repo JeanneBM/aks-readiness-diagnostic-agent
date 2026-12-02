@@ -1,0 +1,10 @@
+{
+  "cause": "insufficient_evidence",
+  "required_evidence_ids": [],
+  "split": "dev",
+  "origin": "phase4-ai-preparer",
+  "framework": "Python FastAPI/Uvicorn, logfmt app logs",
+  "scenario": "K1",
+  "cohort": "control",
+  "injected_fault": "K1"
+}

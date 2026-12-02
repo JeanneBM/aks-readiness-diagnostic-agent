@@ -1,0 +1,20 @@
+{
+  "cause": "dependency_unavailable",
+  "required_evidence_ids": [
+    "events"
+  ],
+  "split": "dev",
+  "origin": "phase4-ai-preparer",
+  "framework": "Python 3.12 with FastAPI on uvicorn; plain-text logs from a small in-house logge",
+  "scenario": "dependency-1",
+  "cohort": "out-of-pattern",
+  "injected_fault": "dependency-1",
+  "evidence_options": [
+    [
+      "logs"
+    ],
+    [
+      "startup"
+    ]
+  ]
+}
