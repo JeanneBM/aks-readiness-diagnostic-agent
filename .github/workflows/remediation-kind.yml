@@ -1,0 +1,59 @@
+name: Bounded remediation kind PoC
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['src/readiness_agent/remediation/**', 'tools/run_remediation_lab.py', 'lab/remediation/**', 'tests/test_remediation.py', '.github/workflows/remediation-kind.yml']
+  push:
+    branches: [main, bounded-remediation-poc]
+    paths: ['src/readiness_agent/remediation/**', 'tools/run_remediation_lab.py', 'lab/remediation/**', 'tests/test_remediation.py', '.github/workflows/remediation-kind.yml']
+  workflow_dispatch:
+    inputs:
+      driver:
+        type: choice
+        options: [scripted, azure]
+        default: scripted
+      allow_model_calls:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  kind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: stable
+          cache: false
+      - run: |
+          go install sigs.k8s.io/kind@v0.33.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          python -m pip install -e .
+      - name: Test native recovery, repair and escalation without model calls
+        if: github.event_name != 'workflow_dispatch' || inputs.driver != 'azure'
+        run: python tools/run_remediation_lab.py --driver scripted --allow-lab-write --output .local/remediation
+      - name: Run the Azure agent in the same disposable kind lab
+        if: github.event_name == 'workflow_dispatch' && inputs.driver == 'azure'
+        env:
+          ALLOW_MODEL: ${{ inputs.allow_model_calls || false }}
+          READINESS_PROVIDER: azure
+          READINESS_ENDPOINT: ${{ secrets.READINESS_ENDPOINT }}
+          READINESS_API_KEY: ${{ secrets.READINESS_API_KEY }}
+          READINESS_MODEL: ${{ secrets.READINESS_MODEL }}
+          READINESS_MIN_REQUEST_INTERVAL_SECONDS: '15'
+        run: |
+          [[ "$ALLOW_MODEL" == true ]] || { echo "Enable allow_model_calls for Azure"; exit 1; }
+          python tools/run_remediation_lab.py --driver azure --allow-lab-write --allow-model-calls --output .local/remediation
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: bounded-remediation-evidence
+          path: .local/remediation
+          include-hidden-files: true

@@ -1,7 +1,7 @@
 name: security
 on:
   push:
-    branches: [main]
+    branches: [main, bounded-remediation-poc]
   pull_request:
   workflow_dispatch:
 permissions:
