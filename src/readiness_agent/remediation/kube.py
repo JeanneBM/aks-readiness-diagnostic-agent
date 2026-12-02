@@ -48,7 +48,8 @@ class KubeBackend:
         if name == "dependency_service":
             service = self.get("service", "inventory")
             slices = self.get("endpointslices.discovery.k8s.io", "-l", "kubernetes.io/service-name=inventory")
-            endpoints = [e for s in slices["items"] for e in s.get("endpoints", []) if e.get("conditions", {}).get("ready") is True]
+            endpoints = [e for s in slices["items"] for e in (s.get("endpoints") or [])
+                         if (e.get("conditions") or {}).get("ready") is True]
             meta = service["metadata"]
             return {"uid": meta["uid"], "resource_version": meta["resourceVersion"],
                     "run_id": meta.get("labels", {}).get("lab-run"), "selector": service["spec"].get("selector", {}),

@@ -161,6 +161,16 @@ class BoundedAgentTests(unittest.TestCase):
 
 
 class AdapterBoundaryTests(unittest.TestCase):
+    def test_empty_endpoint_slices_are_read_as_zero_ready_endpoints(self):
+        backend = KubeBackend("http://127.0.0.1:8080/work")
+        service = {"metadata": {"uid": "service-uid", "resourceVersion": "10", "labels": {"lab-run": "run-1"}},
+                   "spec": {"selector": {"app": "inventory-old", "lab-run": "run-1"}}}
+        for value in (None, [], [{"conditions": None}], [{"conditions": {"ready": False}}]):
+            with self.subTest(endpoints=value), patch.object(backend, "get", side_effect=[service, {"items": [{"endpoints": value}]}]):
+                self.assertEqual(backend.observe("dependency_service")["ready_endpoints"], 0)
+        with patch.object(backend, "get", side_effect=[service, {"items": [{"endpoints": [{"conditions": {"ready": True}}]}]}]):
+            self.assertEqual(backend.observe("dependency_service")["ready_endpoints"], 1)
+
     def test_azure_contract_drives_reads_and_one_repair_with_mocked_responses(self):
         env = {"READINESS_ENDPOINT": "https://example.openai.azure.com", "READINESS_API_KEY": "unit-test-only",
                "READINESS_MODEL": "test", "READINESS_PROVIDER": "azure", "READINESS_MIN_REQUEST_INTERVAL_SECONDS": "0"}
