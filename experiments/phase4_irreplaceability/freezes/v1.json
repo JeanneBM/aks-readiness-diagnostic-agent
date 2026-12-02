@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "stage": "v1",
+  "python": "3.12.10",
+  "code": {
+    "src/readiness_agent/__init__.py": "4a28ebd939c86bb084f42b353181cca892c13ef2d1cd3420eaa563103164417b",
+    "src/readiness_agent/baseline.py": "dab418ef11c47118c8c2a8fb3958e919e0d7961ed0d51af65cbbf4786615ee68",
+    "src/readiness_agent/cli.py": "8ed2bdf91e5bfa7f33aad6d9152ae4b43e992697999cb062059281c5fd5f0534",
+    "src/readiness_agent/collector.py": "e844261cb9007e5ae8a1cd26828a6f7d4566ba4fb4cd21c5a280f0716ffffadc",
+    "src/readiness_agent/errors.py": "3c2cdedeb54a50bb6c21d26283d274390f00601c11ec22ce3df88356a14af35a",
+    "src/readiness_agent/evaluation.py": "858363b87d8cb3b28f5b1622c3aef5328147da01d9d8a8d44ac3b694f2d55c8a",
+    "src/readiness_agent/llm.py": "e4b97c0552b3dfe972329baec90cd35e698ad0c1c610f14220fce9eb4591edea",
+    "src/readiness_agent/models.py": "ce4e6f5117bac7a5426282ce27c2376219c5d0c7ca8df5998fa96931ff1959d6",
+    "experiments/phase4_irreplaceability/PROTOCOL.md": "2946eb1ccbf5d9e14524d74308933f143d2c86b3c8c748893fa9b5137a9a63ae",
+    "experiments/phase4_irreplaceability/CARDS.md": "85f6cdef9ddd17e8e7f680a86e9a33ca54043414789093a5af10432e44a9a08d",
+    "experiments/phase4_irreplaceability/a3.py": "ad4c60a9fc80f0183f15c67043de0b1fc11a8557d6b12444fd60f8d24dfacd8b",
+    "experiments/phase4_irreplaceability/system.py": "7ebfda72aef7352571a5b670c182b7dc3347c80e25954c7e208b34cc0f4d6387",
+    "experiments/phase4_irreplaceability/build.py": "9d20ef3e3ae180cac014520eb40475b07c1ff55bbe4c457b841c1e44aa3104a1",
+    "experiments/phase4_irreplaceability/study.py": "ec38b0022e837848925bc58f120f0bffa4f795f7a90610a9beb9de30fe53371b"
+  },
+  "prompt_sha256": "84e0e5225befac2babdf149a55d8f6061eddadf123ec5e2345c78b9e9e14ce22",
+  "output_schema_sha256": "dc2229fc0660fc8dba24aac2c00361d895335a936ef66d255b026565a8bcc8f1",
+  "policy": {
+    "cases_per_author": 6,
+    "authors": 10,
+    "faults": 40,
+    "controls": 20,
+    "min_supported_gain_cases": 12,
+    "max_provider_errors": 6,
+    "min_correct_controls": 19,
+    "max_sign_test_p": 0.05
+  },
+  "model_settings": {
+    "provider": "azure",
+    "api_version": "2024-10-21",
+    "request_settings": {
+      "max_tokens": 700,
+      "temperature": 0
+    },
+    "min_request_interval_seconds": 15
+  },
+  "chronology_limit": "Commit this file before the next preparation step; the file cannot prove the order."
+}
