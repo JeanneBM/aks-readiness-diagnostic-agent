@@ -1,4 +1,4 @@
-{"author": "D03", "stack": "quote-svc (freight quote HTTP API): Python 3.12, FastAPI on Uvicorn (single process), asyncpg/PostgreSQL, redis-py (idempotency store), httpx (carrier gateway); app logs in logfmt key=value via stdlib logging, Uvicorn keeps its default text format", "cases": [
+{"author": "D03", "stack": "Python FastAPI/Uvicorn, logfmt app logs", "cases": [
   {"case": "port", "listener_port": 8081,
    "startup_lines": [
     "ts=2026-12-01T14:22:05.118Z level=info logger=quotes.main msg=\"starting quote-svc\" version=2.14.3 commit=9f1c2ab python=3.12.7 pid=1",
