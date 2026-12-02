@@ -2,7 +2,7 @@
 
 ## Current scope
 
-I have implemented a read-only diagnostic experiment: explicit rules, one-call model diagnosis, a rules-first cascade, evidence recording and replay. The runtime has no third-party dependencies. The project has no mutation executor and no independent held-out or live AKS validation. Phase 2 and a phase-3 laboratory study are complete; neither supports a production-readiness or LLM-irreplaceability claim.
+I have implemented a read-only diagnostic experiment: explicit rules, one-call model diagnosis, a rules-first cascade, evidence recording and replay. The runtime has no third-party dependencies. The project has no mutation executor, human-authored held-out benchmark or live AKS validation. Phase 4 completed a held-out cohort from fresh AI preparers after a code freeze. Its final verdict is **`NO_PRACTICAL_ADVANTAGE`**: A3/A3+ 56/60 supported-correct, guarded cascade H 55/60, guarded model C1g 56/60, raw model C1 48/60. The study series supports neither production readiness nor practical LLM irreplaceability.
 
 ## Verified milestones
 
@@ -17,8 +17,11 @@ I have implemented a read-only diagnostic experiment: explicit rules, one-call m
 | 16 November 2026 | `docs/phase-2-protocol.md`, `tools/phase2_gate.py`, `data/dev-phase2-synthetic` | Preregistered 13-case LLM-suitability design; offline: A1 3/3 in-pattern, 0/6 out-of-pattern, 4/4 control; H fallback wiring and gate verified with scripted models. Preparation milestone; subsequently executed on 30 November |
 | 30 November 2026 | [Kind phase-2 recording](https://github.com/JeanneBM/aks-readiness-diagnostic-agent/actions/runs/46390901884) and privately retained local replay | A1 7/13, C1 9/13, H 10/13 majority-correct cases; final run had no provider errors but failed the control-risk gate: `NOT_SUITABLE`. An earlier run was `INCONCLUSIVE` due to HTTP 429 errors |
 | 30 November 2026 | [Phase-3 result and audit](../eval/2026-11-30-phase3-lab/REPORT.md) | GPT-4.1 58/60 versus frozen A2 22/60 correct causes; original gate `NO_STRONG_ADVANTAGE`. Two model control errors, in-pattern representation drift and shared synthetic templates prevent a confirmatory superiority claim |
+| 2 December 2026 | [Phase-4 report and saved replay](../eval/2026-12-02-phase4/REPORT.md) | 60 held-out AI-authored cases, 60/60 compatibility canaries, zero provider errors. A3/A3+ solve all 40 faults but falsely diagnose 4 controls; H adds one control error. Verdict `NO_PRACTICAL_ADVANTAGE`; all saved scores reproduced offline |
 
 ## Latest offline changes
+
+Phase 4 adds frozen A3/A3+, a guard, a reason-based cascade, author preparation and a provider-accounting audit. These are research modules under `experiments/phase4_irreplaceability`, not a replacement of the original CLI routing. The audit was declared and hashed before v2; it enforces the existing six-error limit over all requests without editing any v1-frozen file. Final documentation and failure analysis leave the frozen implementation, inputs, labels and saved results unchanged.
 
 Provider errors preserve safe HTTP/transport metadata. Request pacing is configurable, with no automatic retries. Python code fingerprints normalize LF/CRLF; exact dataset hashes and Python patch-version checks remain strict. Old freezes must be regenerated after these implementation changes.
 
@@ -28,8 +31,10 @@ Model citation schemas use only current bundle IDs. Displayed model recommendati
 
 ## Research outcome and optional future work
 
-The current study series is complete with mixed/negative gate outcomes. Raw provider responses and provider manifests for the latest studies are retained privately; the public phase-3 report contains aggregate results and methodological limits. The original study source, prompt, protocols, labels and scores have not been retroactively changed to obtain a positive verdict.
+The planned study series is complete with negative gate outcomes. Phase 4 publishes its synthetic inputs, labels, author metadata, parsed model responses, run manifest, full metrics and offline replay command. Earlier private provider artifacts and the phase-3 input corpus remain private. The study source, diagnostic prompt, labels and scores have not been retroactively changed to obtain a positive verdict.
 
-Further independent validation would need a genuinely independent corpus, exact known-format compatibility checks, source-cluster-aware analysis, and a citation rubric reviewed before responses. No further paid run is scheduled by this repository.
+The phase-4 model run used 181,321 input and 9,004 output tokens, estimated at PLN 2.1119 including VAT using the frozen study rates. This is a usage-based estimate, not an invoice amount. Maintenance cost remains approximate because the interrupted Claude Code attempt did not capture total active time or the underlying model identity.
+
+Phase 4 addressed compatibility but did not elicit a fault the stronger script could not read: all six model fallbacks were controls. Human-authored incidents, greater stack diversity and independent assessment of explanation usefulness would be needed for broader claims. No further paid run is scheduled by this repository.
 
 Temporal evidence handling, Entra authentication and live AKS validation remain separate optional engineering work. The historical ten pilot provider errors have no HTTP status and cannot be retrospectively diagnosed. The later phase-2 HTTP 429 failures are separately recorded and must not be used to explain those historical errors.
