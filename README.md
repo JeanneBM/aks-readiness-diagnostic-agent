@@ -11,7 +11,7 @@
 - **What decided it:** rules recognized all 40 faults. Their four mistakes, and the cascade's five, were specific diagnoses on controls requiring abstention. All six H fallbacks were controls; this cohort provided no unresolved fault where the model could add coverage.
 - **Practical takeaway:** establish a strong rules baseline before adding a model. Deterministic checks improved the model's results, but neither rules nor the guarded cascade met the study's control-safety requirement. Not production-ready.
 
-The current implementation is read-only: the collector reads cluster state and displays fixed recommendations. Repair execution is a planned PoC capability.
+The diagnostic CLI remains read-only. A separate [bounded remediation module](docs/remediation.md) implements one permitted repair and human escalation in a disposable kind lab; it does not enable writes on live AKS.
 
 ## Final finding: strong rules covered the faults; controls remained unsafe
 

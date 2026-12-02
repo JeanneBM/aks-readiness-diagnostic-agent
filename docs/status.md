@@ -2,7 +2,7 @@
 
 ## Current scope
 
-The [target PoC](poc.md) has three layers: native Kubernetes recovery, autonomous initial repairs by an LLM agent, and human escalation for larger or uncertain work. The implemented diagnostic system below is still read-only; the repair executor and outcome verification are missing.
+The [target PoC](poc.md) has three layers: native Kubernetes recovery, autonomous initial repairs by an LLM agent, and human escalation for larger or uncertain work. The diagnostic system remains read-only. A separate [kind-only remediation module](remediation.md) now implements a bounded investigation loop, one approved Service-selector repair, business verification and human handoff; scripted integration and live Azure decisions are explicitly distinguished.
 
 I have implemented a read-only diagnostic experiment: explicit rules, one-call model diagnosis, a rules-first cascade, evidence recording and replay. The runtime has no third-party dependencies. The project has no mutation executor, human-authored held-out benchmark or live AKS validation. Phase 4 completed a held-out cohort from fresh AI preparers after a code freeze. Its final verdict is **`NO_PRACTICAL_ADVANTAGE`**: A3/A3+ 56/60 supported-correct, guarded cascade H 55/60, guarded model C1g 56/60, raw model C1 48/60. The study series supports neither production readiness nor practical LLM irreplaceability.
 
