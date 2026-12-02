@@ -2,6 +2,8 @@
 
 **Does an LLM actually help diagnose why a Kubernetes Pod is not Ready, or is a script enough?** This repository tests that question instead of assuming the answer. Validated on kind; live AKS validation is pending.
 
+**PoC goal, scope and progress:** [Project brief](docs/poc.md).
+
 ## TL;DR
 
 - **Question:** given the same read-only evidence (Pod status, Events, probe results, application logs), does a model diagnose readiness failures better than explicit rules, enough to justify its cost, latency and failure modes?
