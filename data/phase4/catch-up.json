@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "assistant": "Claude Code",
+  "claude_code_version_observed": "2.1.334",
+  "model": null,
+  "model_recording": "Exact underlying model was not captured; CLI version is not a model identity.",
+  "started_at": null,
+  "finished_at": null,
+  "wall_minutes": null,
+  "wall_time_recording": "No reliable combined measurement. Permission failures and an unrecoverable session interrupted the attempt. Do not present installation, login or waiting as measured coding time.",
+  "tool_calls": 46,
+  "tool_calls_measurement": "Approximate assistant-reported total, not a tool transcript count: 25 in the blocked attempt plus 21 in recovery.",
+  "attempts": [
+    {
+      "status": "blocked_by_permissions",
+      "tool_calls_reported_approx": 25,
+      "active_seconds": null,
+      "outputs_created": false
+    },
+    {
+      "status": "completed",
+      "tool_calls_reported_approx": 21,
+      "displayed_completion_duration_seconds": 241,
+      "duration_source": "Operator-supplied screenshot: Baked for 4m 1s; not the combined maintenance time."
+    }
+  ],
+  "scope": "One interrupted AI maintenance round using only the three-author development sample; no held-out cases or model outputs.",
+  "a3_plus_commit": "dc4c433",
+  "diff": {
+    "a3_lines": 419,
+    "a3_plus_lines": 536,
+    "inserted_lines": 130,
+    "deleted_lines": 13,
+    "a3_plus_sha256": "54bd5acb5d37a742402c9409cc3399376463e8ccbc649193cebfe5b68d8402ec"
+  },
+  "notes": "Generic component-status handling, failure/recovery tracking, vocabulary additions and access-log route fallback. The comparator was not changed during the subsequent review. Missing model identity and total active time limit the maintenance-cost claim.",
+  "review_artifacts": {
+    "experiments/phase4_irreplaceability/audit.py": "7b1fca0be844434a474e47f586edd2531024c331a3db1b5570145cdfb24dd83b",
+    "experiments/phase4_irreplaceability/PROVIDER_AUDIT.md": "20b29c6a6be83b94dedcdc6ab434c848c57a8afa5c2f3134ff90c9bcaadb7498",
+    "tests/test_phase4_audit.py": "2bb033f67bf71959cfb3731c95838f40bb02205304073380480b9b301a59de58"
+  },
+  "dev_result_files": {
+    "data/phase4/dev-results/A3.json": "a296b2f2a4ee83dc308e191eef4087eb2f058eaf93e6448f469f7003b5942c01",
+    "data/phase4/dev-results/A3plus.json": "bbe6561245232a6f59e9a44995e8de19c5a8cd873cd47cc47d00576e0a78ce40"
+  }
+}

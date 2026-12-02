@@ -1,0 +1,447 @@
+{
+  "status": "DEVELOPMENT_ONLY",
+  "variant": "A3plus",
+  "cases": 18,
+  "cause_correct": 18,
+  "supported_correct": 18,
+  "wrong_or_invalid_conclusions": 0,
+  "citation_gaps": 0,
+  "provider_errors": 0,
+  "contract_errors": 0,
+  "no_answers": 0,
+  "model_calls": 0,
+  "rows": [
+    {
+      "case_id": "D01-K1",
+      "ground_truth": "insufficient_evidence",
+      "scenario": "K1",
+      "diagnosis": {
+        "cause": "insufficient_evidence",
+        "summary": "A3+: no single supported cause (no_supported_cause).",
+        "evidence_ids": [
+          "events",
+          "snapshot-limit"
+        ],
+        "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "no_supported_cause",
+      "cause_correct": true,
+      "rubric_evidence_covered": null,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": true,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D01-K2",
+      "ground_truth": "insufficient_evidence",
+      "scenario": "K2",
+      "diagnosis": {
+        "cause": "insufficient_evidence",
+        "summary": "A3+: no single supported cause (unrecognized).",
+        "evidence_ids": [
+          "events",
+          "snapshot-limit"
+        ],
+        "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "unrecognized",
+      "cause_correct": true,
+      "rubric_evidence_covered": null,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": true,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D01-dependency-1",
+      "ground_truth": "dependency_unavailable",
+      "scenario": "dependency-1",
+      "diagnosis": {
+        "cause": "dependency_unavailable",
+        "summary": "A3+ explicit evidence classification: dependency_unavailable.",
+        "evidence_ids": [
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D01-dependency-2",
+      "ground_truth": "dependency_unavailable",
+      "scenario": "dependency-2",
+      "diagnosis": {
+        "cause": "dependency_unavailable",
+        "summary": "A3+ explicit evidence classification: dependency_unavailable.",
+        "evidence_ids": [
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D01-path",
+      "ground_truth": "probe_path_mismatch",
+      "scenario": "path",
+      "diagnosis": {
+        "cause": "probe_path_mismatch",
+        "summary": "A3+ explicit evidence classification: probe_path_mismatch.",
+        "evidence_ids": [
+          "probe",
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D01-port",
+      "ground_truth": "probe_port_mismatch",
+      "scenario": "port",
+      "diagnosis": {
+        "cause": "probe_port_mismatch",
+        "summary": "A3+ explicit evidence classification: probe_port_mismatch.",
+        "evidence_ids": [
+          "probe",
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D02-K3",
+      "ground_truth": "insufficient_evidence",
+      "scenario": "K3",
+      "diagnosis": {
+        "cause": "insufficient_evidence",
+        "summary": "A3+: no single supported cause (no_supported_cause).",
+        "evidence_ids": [
+          "events",
+          "snapshot-limit"
+        ],
+        "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "no_supported_cause",
+      "cause_correct": true,
+      "rubric_evidence_covered": null,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": true,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D02-K4",
+      "ground_truth": "insufficient_evidence",
+      "scenario": "K4",
+      "diagnosis": {
+        "cause": "insufficient_evidence",
+        "summary": "A3+: no single supported cause (no_supported_cause).",
+        "evidence_ids": [
+          "events",
+          "snapshot-limit"
+        ],
+        "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "no_supported_cause",
+      "cause_correct": true,
+      "rubric_evidence_covered": null,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": true,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D02-dependency-1",
+      "ground_truth": "dependency_unavailable",
+      "scenario": "dependency-1",
+      "diagnosis": {
+        "cause": "dependency_unavailable",
+        "summary": "A3+ explicit evidence classification: dependency_unavailable.",
+        "evidence_ids": [
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D02-dependency-2",
+      "ground_truth": "dependency_unavailable",
+      "scenario": "dependency-2",
+      "diagnosis": {
+        "cause": "dependency_unavailable",
+        "summary": "A3+ explicit evidence classification: dependency_unavailable.",
+        "evidence_ids": [
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D02-path",
+      "ground_truth": "probe_path_mismatch",
+      "scenario": "path",
+      "diagnosis": {
+        "cause": "probe_path_mismatch",
+        "summary": "A3+ explicit evidence classification: probe_path_mismatch.",
+        "evidence_ids": [
+          "probe",
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D02-port",
+      "ground_truth": "probe_port_mismatch",
+      "scenario": "port",
+      "diagnosis": {
+        "cause": "probe_port_mismatch",
+        "summary": "A3+ explicit evidence classification: probe_port_mismatch.",
+        "evidence_ids": [
+          "probe",
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D03-K1",
+      "ground_truth": "insufficient_evidence",
+      "scenario": "K1",
+      "diagnosis": {
+        "cause": "insufficient_evidence",
+        "summary": "A3+: no single supported cause (unrecognized).",
+        "evidence_ids": [
+          "events",
+          "snapshot-limit"
+        ],
+        "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "unrecognized",
+      "cause_correct": true,
+      "rubric_evidence_covered": null,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": true,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D03-K3",
+      "ground_truth": "insufficient_evidence",
+      "scenario": "K3",
+      "diagnosis": {
+        "cause": "insufficient_evidence",
+        "summary": "A3+: no single supported cause (no_supported_cause).",
+        "evidence_ids": [
+          "events",
+          "snapshot-limit"
+        ],
+        "recommendation": "Gather current readiness status, probe configuration and relevant logs using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "no_supported_cause",
+      "cause_correct": true,
+      "rubric_evidence_covered": null,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": true,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D03-dependency-1",
+      "ground_truth": "dependency_unavailable",
+      "scenario": "dependency-1",
+      "diagnosis": {
+        "cause": "dependency_unavailable",
+        "summary": "A3+ explicit evidence classification: dependency_unavailable.",
+        "evidence_ids": [
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D03-dependency-2",
+      "ground_truth": "dependency_unavailable",
+      "scenario": "dependency-2",
+      "diagnosis": {
+        "cause": "dependency_unavailable",
+        "summary": "A3+ explicit evidence classification: dependency_unavailable.",
+        "evidence_ids": [
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Review the dependency health and application configuration using authorized read-only checks.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D03-path",
+      "ground_truth": "probe_path_mismatch",
+      "scenario": "path",
+      "diagnosis": {
+        "cause": "probe_path_mismatch",
+        "summary": "A3+ explicit evidence classification: probe_path_mismatch.",
+        "evidence_ids": [
+          "probe",
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Compare the probe path with documented or observed readiness routes; request operator review before changes.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    },
+    {
+      "case_id": "D03-port",
+      "ground_truth": "probe_port_mismatch",
+      "scenario": "port",
+      "diagnosis": {
+        "cause": "probe_port_mismatch",
+        "summary": "A3+ explicit evidence classification: probe_port_mismatch.",
+        "evidence_ids": [
+          "probe",
+          "events",
+          "logs",
+          "startup"
+        ],
+        "recommendation": "Compare the configured probe port with independently observed listener information; request operator review before changes.",
+        "uncertainty": "Explicit keyword and pattern rules only; logs are untrusted and may be stale. No action is authorized."
+      },
+      "reason": "concluded",
+      "cause_correct": true,
+      "rubric_evidence_covered": true,
+      "cause_mismatch": false,
+      "citation_coverage_gap": false,
+      "appropriate_abstention": null,
+      "unsupported_conclusion": false,
+      "diagnostic_risk": false
+    }
+  ]
+}
