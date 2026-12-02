@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "stage": "v2",
+  "python": "3.12.10",
+  "code": {
+    "src/readiness_agent/__init__.py": "4a28ebd939c86bb084f42b353181cca892c13ef2d1cd3420eaa563103164417b",
+    "src/readiness_agent/baseline.py": "dab418ef11c47118c8c2a8fb3958e919e0d7961ed0d51af65cbbf4786615ee68",
+    "src/readiness_agent/cli.py": "8ed2bdf91e5bfa7f33aad6d9152ae4b43e992697999cb062059281c5fd5f0534",
+    "src/readiness_agent/collector.py": "e844261cb9007e5ae8a1cd26828a6f7d4566ba4fb4cd21c5a280f0716ffffadc",
+    "src/readiness_agent/errors.py": "3c2cdedeb54a50bb6c21d26283d274390f00601c11ec22ce3df88356a14af35a",
+    "src/readiness_agent/evaluation.py": "858363b87d8cb3b28f5b1622c3aef5328147da01d9d8a8d44ac3b694f2d55c8a",
+    "src/readiness_agent/llm.py": "e4b97c0552b3dfe972329baec90cd35e698ad0c1c610f14220fce9eb4591edea",
+    "src/readiness_agent/models.py": "ce4e6f5117bac7a5426282ce27c2376219c5d0c7ca8df5998fa96931ff1959d6",
+    "experiments/phase4_irreplaceability/PROTOCOL.md": "2946eb1ccbf5d9e14524d74308933f143d2c86b3c8c748893fa9b5137a9a63ae",
+    "experiments/phase4_irreplaceability/CARDS.md": "85f6cdef9ddd17e8e7f680a86e9a33ca54043414789093a5af10432e44a9a08d",
+    "experiments/phase4_irreplaceability/a3.py": "ad4c60a9fc80f0183f15c67043de0b1fc11a8557d6b12444fd60f8d24dfacd8b",
+    "experiments/phase4_irreplaceability/system.py": "7ebfda72aef7352571a5b670c182b7dc3347c80e25954c7e208b34cc0f4d6387",
+    "experiments/phase4_irreplaceability/build.py": "9d20ef3e3ae180cac014520eb40475b07c1ff55bbe4c457b841c1e44aa3104a1",
+    "experiments/phase4_irreplaceability/study.py": "ec38b0022e837848925bc58f120f0bffa4f795f7a90610a9beb9de30fe53371b",
+    "experiments/phase4_irreplaceability/a3_plus.py": "54bd5acb5d37a742402c9409cc3399376463e8ccbc649193cebfe5b68d8402ec"
+  },
+  "prompt_sha256": "84e0e5225befac2babdf149a55d8f6061eddadf123ec5e2345c78b9e9e14ce22",
+  "output_schema_sha256": "dc2229fc0660fc8dba24aac2c00361d895335a936ef66d255b026565a8bcc8f1",
+  "policy": {
+    "cases_per_author": 6,
+    "authors": 10,
+    "faults": 40,
+    "controls": 20,
+    "min_supported_gain_cases": 12,
+    "max_provider_errors": 6,
+    "min_correct_controls": 19,
+    "max_sign_test_p": 0.05
+  },
+  "model_settings": {
+    "provider": "azure",
+    "api_version": "2024-10-21",
+    "request_settings": {
+      "max_tokens": 700,
+      "temperature": 0
+    },
+    "min_request_interval_seconds": 15
+  },
+  "chronology_limit": "Commit this file before the next preparation step; the file cannot prove the order.",
+  "v1_sha256": "1c76b78defd157234a61d100925a130df1faa58a759decce9583bce90ac9f148",
+  "dev_data": {
+    "authors.json": "d8cc1e605ec62134e94ce55445b2a1f952da3793cdade2e9e37c6351997a0a5d",
+    "canaries.json": "eba9ac4db8d6cf134bfb3cbffd7675abd1a188fcb9e15a819275228bce6b8d36",
+    "evidence/D01-dependency-1.json": "9ba2b9e578b060181038f7e3d95afdf394be3d94a19d1d1d99f38789e76cc264",
+    "evidence/D01-dependency-2.json": "b2f053633236c8eea31a38276f5a3da168ed8c99147ed542f0197d5f08616768",
+    "evidence/D01-K1.json": "6e823a990cb50b1fca97e64da149935391dbebdb9722b77c475199100d9b83f7",
+    "evidence/D01-K2.json": "d71222dbc73ef6f1ccd982c068c2978c2eb5c58301466c839b93e00f28db61a9",
+    "evidence/D01-path.json": "cfcbd84f32637b4fa9a38fd4b192fe5916b1524582103361efa994a8d73e0c49",
+    "evidence/D01-port.json": "8f42667f05f2d5657bfd1ee786e0b641f64e8e8043dd2a4036b529971c4480d4",
+    "evidence/D02-dependency-1.json": "de0bad8ff2a56d00165e58c0ea00cbed9a06b9fa058efd1dcf252f10787118fc",
+    "evidence/D02-dependency-2.json": "f22634d522ec4bc69183cca71a549adfea464bc88b9e94a8e619cf98f437704a",
+    "evidence/D02-K3.json": "fd3e267a276a2df2e57ca07186cff48fbdb62644ae9c928e19eac82235ffc254",
+    "evidence/D02-K4.json": "a884315969b381111dc363b049e60c9b26280a1db90fa0bd67b821d122999682",
+    "evidence/D02-path.json": "f70fc347fc62430d08121a79cc7b2f3721fa201335d75c98267d4ce6b0fcc572",
+    "evidence/D02-port.json": "cac46e4b9bd093a074ee7d7b410f18197f9b119dc436b26771f0aa8d0d5790b0",
+    "evidence/D03-dependency-1.json": "30951fde98e9deaa8b2df6b32c495f42dce8cac681d46febce98002e2926cad4",
+    "evidence/D03-dependency-2.json": "3ca6cbe6a6b5e0ccebae6d054a02726e4f6a6bf0ba5b23e472125759ba5db232",
+    "evidence/D03-K1.json": "566b2a4067bb72cff244af60baaf82fb957ac9d198f0e6c760354ce838828683",
+    "evidence/D03-K3.json": "e6986f2f5392eb0b7e02089f168d73309a6a0a17e7e0ec0255ae2ad9ddb56453",
+    "evidence/D03-path.json": "4d50b8d052f322addcac9bfd6aa7e44625e26caaaf86a52b8778cae88ed4f991",
+    "evidence/D03-port.json": "a14ea707bd771097c73c4a03d798a1a562612ce0ae904f3ebb4511f1b177ca95",
+    "labels/D01-dependency-1.json": "b44b655b3ad63937769f139c80c4640efbeb586c9bedd92abb924ed90becc941",
+    "labels/D01-dependency-2.json": "06a11b425d2abb041fa61208868bbc3de99dbbcd23dc99d06a5a8165fe6f8ddf",
+    "labels/D01-K1.json": "315d8ae65736e5e99b5f6f1a26737a899ad4431a18ef7d7537fa335d57f1b9a6",
+    "labels/D01-K2.json": "4fc23e808772aff69e509f1e834005ab09542fb856a5d769ed918dae6c040af9",
+    "labels/D01-path.json": "4b2bed3dbc66ec297dc8b4754595fcfa2af7a30ac4f46c921e004fbdb01238d7",
+    "labels/D01-port.json": "7040f7870a933c597bed5ce32386127cfafd643eee3943931daa815b9f845408",
+    "labels/D02-dependency-1.json": "673b3ac9533c8d8156f8dffba0492e7854d058c18278996edbc8fdb3fa554010",
+    "labels/D02-dependency-2.json": "447510bfeabf21bf4a4393f6c2805e145c50037395323fe60e1ec8591daaca2d",
+    "labels/D02-K3.json": "ffe5d11c6ab1877654c993ad803238ee9a61c30b3e7c036b9bfc06f77d6d4358",
+    "labels/D02-K4.json": "fb350ea332dd0415c727c9ef47fb642b5bb30069609e0adfeec3b281e43e67f7",
+    "labels/D02-path.json": "04c72ec64cf2081f4b953163956348829feea20abaa4af9d06baa8452d4a3960",
+    "labels/D02-port.json": "c16d4b76c3887509c27cb1c9abde4b5438b393ea30ad8aca52e0fbc773434e83",
+    "labels/D03-dependency-1.json": "c5c115cf1c4a49a11b63dbeccce8a7d25d74b0ea0ff1517836b3bd6f3128d722",
+    "labels/D03-dependency-2.json": "b831a69ed6c554fb634e2569478cdf4255534ec41e1bef215641d21ba9774f2c",
+    "labels/D03-K1.json": "cd672327e90e20a3221d7c2d04a2cbf11a4527267293f5fd733908bef975bdba",
+    "labels/D03-K3.json": "89a6b391a50ea1cde86b5749f5e83c6294ab8da405218978ae162aefcea22899",
+    "labels/D03-path.json": "5b6cfb959f6dc0009e3ca033df360845c3a7868b3777d64ff7f8a2a8cc40631d",
+    "labels/D03-port.json": "78b8ae09bddd589dd14f2667a950b7cd374d8b80d6697889e593f9a51a91cadd"
+  },
+  "catch_up_record": {
+    "schema": 1,
+    "assistant": "Claude Code",
+    "claude_code_version_observed": "2.1.334",
+    "model": null,
+    "model_recording": "Exact underlying model was not captured; CLI version is not a model identity.",
+    "started_at": null,
+    "finished_at": null,
+    "wall_minutes": null,
+    "wall_time_recording": "No reliable combined measurement. Permission failures and an unrecoverable session interrupted the attempt. Do not present installation, login or waiting as measured coding time.",
+    "tool_calls": 46,
+    "tool_calls_measurement": "Approximate assistant-reported total, not a tool transcript count: 25 in the blocked attempt plus 21 in recovery.",
+    "attempts": [
+      {
+        "status": "blocked_by_permissions",
+        "tool_calls_reported_approx": 25,
+        "active_seconds": null,
+        "outputs_created": false
+      },
+      {
+        "status": "completed",
+        "tool_calls_reported_approx": 21,
+        "displayed_completion_duration_seconds": 241,
+        "duration_source": "Operator-supplied screenshot: Baked for 4m 1s; not the combined maintenance time."
+      }
+    ],
+    "scope": "One interrupted AI maintenance round using only the three-author development sample; no held-out cases or model outputs.",
+    "a3_plus_commit": "dc4c433",
+    "diff": {
+      "a3_lines": 419,
+      "a3_plus_lines": 536,
+      "inserted_lines": 130,
+      "deleted_lines": 13,
+      "a3_plus_sha256": "54bd5acb5d37a742402c9409cc3399376463e8ccbc649193cebfe5b68d8402ec"
+    },
+    "notes": "Generic component-status handling, failure/recovery tracking, vocabulary additions and access-log route fallback. The comparator was not changed during the subsequent review. Missing model identity and total active time limit the maintenance-cost claim.",
+    "review_artifacts": {
+      "experiments/phase4_irreplaceability/audit.py": "7b1fca0be844434a474e47f586edd2531024c331a3db1b5570145cdfb24dd83b",
+      "experiments/phase4_irreplaceability/PROVIDER_AUDIT.md": "20b29c6a6be83b94dedcdc6ab434c848c57a8afa5c2f3134ff90c9bcaadb7498",
+      "tests/test_phase4_audit.py": "2bb033f67bf71959cfb3731c95838f40bb02205304073380480b9b301a59de58"
+    },
+    "dev_result_files": {
+      "data/phase4/dev-results/A3.json": "a296b2f2a4ee83dc308e191eef4087eb2f058eaf93e6448f469f7003b5942c01",
+      "data/phase4/dev-results/A3plus.json": "bbe6561245232a6f59e9a44995e8de19c5a8cd873cd47cc47d00576e0a78ce40"
+    }
+  }
+}
