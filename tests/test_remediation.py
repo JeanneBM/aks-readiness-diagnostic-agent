@@ -102,6 +102,19 @@ class BoundedAgentTests(unittest.TestCase):
         self.assertEqual(result["escalation_source"], "verification")
         self.assertEqual(len(backend.writes), 1)
 
+    def test_patch_timeout_reports_an_attempt_with_an_unknown_outcome(self):
+        backend = Backend()
+        def uncertain_patch(value):
+            backend.writes.append(value)
+            raise TimeoutError("a request may have reached the API server")
+        backend.apply_patch = uncertain_patch
+        result = investigate(backend, ScriptedDriver(), policy(), allow_write=True)
+        self.assertEqual(result["status"], "ESCALATED")
+        self.assertEqual(result["writes"], 0)
+        self.assertEqual(result["write_attempts"], 1)
+        self.assertTrue(result["human_handoff"]["write_outcome_unknown"])
+        self.assertEqual(len(backend.writes), 1)
+
     def test_injected_command_and_missing_citations_never_execute(self):
         class BadDriver:
             name = "malformed"
@@ -148,6 +161,29 @@ class BoundedAgentTests(unittest.TestCase):
 
 
 class AdapterBoundaryTests(unittest.TestCase):
+    def test_azure_contract_drives_reads_and_one_repair_with_mocked_responses(self):
+        env = {"READINESS_ENDPOINT": "https://example.openai.azure.com", "READINESS_API_KEY": "unit-test-only",
+               "READINESS_MODEL": "test", "READINESS_PROVIDER": "azure", "READINESS_MIN_REQUEST_INTERVAL_SECONDS": "0"}
+        responses = []
+        for action, ids in (("read_service", ["client"]), ("read_workload", ["dependency_service"]),
+                            ("repair_selector", ["dependency_service", "dependency_workload"])):
+            responses.append(json.dumps({"choices": [{"finish_reason": "stop", "message": {
+                "content": json.dumps({"action": action, "evidence_ids": ids, "reason": "Contract fixture"})}}],
+                "usage": {"prompt_tokens": 30, "completion_tokens": 10, "total_tokens": 40, "untrusted": "discard"}}).encode())
+        with patch.dict("os.environ", env), patch("readiness_agent.remediation.model.build_opener") as opener:
+            opener.return_value.open.return_value.__enter__.return_value.read.side_effect = responses
+            driver = AzureDriver(allow_model_calls=True)
+            result = investigate(Backend(), driver, policy(), allow_write=True)
+            self.assertEqual(result["status"], "REPAIRED")
+            self.assertEqual(driver.calls, 3)
+            self.assertEqual(driver.usage, [{"prompt_tokens": 30, "completion_tokens": 10, "total_tokens": 40}] * 3)
+            requests = [call.args[0] for call in opener.return_value.open.call_args_list]
+            self.assertTrue(all(r.full_url.startswith("https://example.openai.azure.com/openai/deployments/test/") for r in requests))
+            self.assertNotIn("unit-test-only", requests[0].data.decode())
+            payload = json.loads(requests[-1].data)
+            self.assertEqual(payload["response_format"]["json_schema"]["schema"]["properties"]["evidence_ids"]["items"]["enum"],
+                             ["client", "dependency_service", "dependency_workload"])
+
     def test_arbitrary_patch_fields_and_production_context_are_rejected(self):
         with self.assertRaises(PolicyViolation):
             KubeBackend("http://127.0.0.1:8080/work", context="production")

@@ -132,8 +132,9 @@ def run_lab(args):
     created = False
     try:
         print("Creating disposable kind lab", flush=True)
-        command("kind", "create", "cluster", "--name", CLUSTER, "--wait", "120s", timeout=240)
+        # Also clean up our own partially created cluster if kind times out.
         created = True
+        command("kind", "create", "cluster", "--name", CLUSTER, "--wait", "120s", timeout=240)
         command("docker", "build", "-t", IMAGE, str(ROOT / "lab/remediation"), timeout=300)
         command("kind", "load", "docker-image", IMAGE, "--name", CLUSTER, timeout=180)
         kube("apply", "-f", "-", data=json.dumps(resources(run_id)))

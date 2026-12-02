@@ -66,13 +66,16 @@ def investigate(backend, driver, policy, *, allow_write=False, max_steps=4):
     require(type(max_steps) is int and 1 <= max_steps <= 4, "Step budget must be 1..4")
     observations, trace = {}, []
     writes = 0
+    write_attempts = 0
 
     def finish(status, reason, verification=None, source=None):
         return {"schema": 1, "status": status, "driver": driver.name, "reason": reason,
-                "escalation_source": source, "writes": writes, "trace": trace,
+                "escalation_source": source, "writes": writes, "write_attempts": write_attempts,
+                "write_outcome_unknown": write_attempts > writes, "trace": trace,
                 "observations": observations, "verification": verification,
                 "human_handoff": ({"reason": reason, "evidence_ids": list(observations),
                                    "attempted_actions": [t["decision"]["action"] for t in trace if "decision" in t],
+                                   "write_outcome_unknown": write_attempts > writes,
                                    "next_step": "Review the captured service, endpoint and workload evidence before authorizing a broader repair."}
                                   if status == "ESCALATED" else None)}
 
@@ -99,6 +102,8 @@ def investigate(backend, driver, policy, *, allow_write=False, max_steps=4):
             patch = policy.patch(observations, fresh_service, fresh_workload)
             event["policy"] = "allowed"
             event["patch"] = patch
+            write_attempts += 1
+            event["write_attempted"] = True
             backend.apply_patch(patch)
             writes += 1
             event["applied"] = True

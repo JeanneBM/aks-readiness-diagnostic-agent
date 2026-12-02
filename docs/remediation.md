@@ -19,6 +19,8 @@ selector. It chooses from two additional read tools, the single repair and escal
 There are at most four decisions and one write per incident. A refused write,
 provider/contract failure, exhausted budget or failed business verification stops
 the loop and creates a human handoff.
+If a patch request fails without a confirmed response, the handoff records a write
+attempt with an unknown outcome; it never promises that nothing changed.
 
 The executor independently checks identity, current resourceVersion, empty ready
 endpoints and ready Pods matching the approved reference. It applies a JSON Patch
@@ -62,6 +64,17 @@ No kubeconfig, provider key or raw provider error body is included in evidence.
 [The CI workflow](../.github/workflows/remediation-kind.yml) runs the scripted
 cases on a real disposable kind cluster for relevant pull requests. Its manual
 Azure mode requires explicit `allow_model_calls` and configured provider secrets.
+
+For GitHub-only execution, configure repository Actions secrets `READINESS_ENDPOINT`
+(the HTTPS Azure OpenAI resource root), `READINESS_API_KEY` and `READINESS_MODEL`
+(deployment name). After the workflow is on the default branch, open **Actions →
+Bounded remediation kind PoC → Run workflow**, select `azure` and enable
+`allow_model_calls`. Kubernetes runs in kind on the GitHub runner; Azure is used
+only for model requests. Scripted CI receives no provider secrets.
+
+Current validation: local contract tests pass. Live kind execution and Azure
+decisions remain pending until their Actions runs complete. A generated workflow
+or a mocked provider response does not constitute a successful live run.
 
 The expected successful result has native recovery, one verified repair and one
 chosen escalation with zero writes. Failed functional verification never counts
