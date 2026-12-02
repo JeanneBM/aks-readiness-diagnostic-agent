@@ -1,0 +1,74 @@
+{
+  "author": "T04",
+  "requested_model": "sonnet",
+  "session_id": "ad86e6c2-0886-4b42-9d0e-01c42c71b225",
+  "card_sha256": "c5c5e43d5cf03009c6f8fd3e224d597b9e2c95a389287ec7f7dc79e14e0e46e4",
+  "started_at": "2026-12-02T11:50:30.022239+00:00",
+  "attempts": [
+    {
+      "attempt": 0,
+      "actual_model": "claude-sonnet-5-5",
+      "tool_calls": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1526,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 7532,
+        "output_tokens_details": {
+          "thinking_tokens": 551
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1526,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 7532,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1526,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1526
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 7532,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 1526,
+          "webSearchRequests": 0,
+          "costUSD": 0.081428,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 551,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 1526,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "estimated_cost_usd_cumulative": 0.081428,
+      "validation_error": null
+    }
+  ],
+  "status": "VALIDATED",
+  "validation_retries": 0,
+  "finished_at": "2026-12-02T11:51:13.619466+00:00",
+  "seconds": 43.594,
+  "tool_calls": 0,
+  "spec_sha256": "90e6f4165a45a893ca8f80585571ab230e649e3ce7b8be271cf7c204b5a72d0c"
+}

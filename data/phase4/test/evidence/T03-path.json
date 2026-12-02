@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/health/ready\", \"port\": 3000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 404"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-16T08:00:00.000000000Z time=2026-12-02T09:02:11.504+01:00 level=INFO msg=\"start usługi\" wersja=2.3.0 commit=7be0d14\n2026-12-16T08:00:00.137000000Z time=2026-12-02T09:02:11.516+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/orders/app.env env=staging\n2026-12-16T08:00:00.274000000Z time=2026-12-02T09:02:11.522+01:00 level=INFO msg=\"ustawienia\" listen=:8080 read_timeout=10s write_timeout=15s\n2026-12-16T08:00:00.411000000Z time=2026-12-02T09:02:11.698+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-orders-stg.internal db=orders pula=8\n2026-12-16T08:00:00.548000000Z time=2026-12-02T09:02:11.705+01:00 level=INFO msg=\"migracje bez zmian\" wersja=117\n2026-12-16T08:00:00.685000000Z time=2026-12-02T09:02:11.711+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=21\n2026-12-16T08:00:00.822000000Z time=2026-12-02T09:02:11.712+01:00 level=INFO msg=\"zarejestrowano sprawdzenie gotowości\" path=/api/v1/ready\n2026-12-16T08:00:00.959000000Z time=2026-12-02T09:02:11.713+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080\n2026-12-16T08:00:01.096000000Z time=2026-12-02T09:02:14.071+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/ready status=200 czas=0.4ms\n2026-12-16T08:00:01.233000000Z time=2026-12-02T09:02:19.203+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/orders/9981 status=200 czas=6.2ms\n2026-12-16T08:00:01.370000000Z time=2026-12-02T09:02:24.588+01:00 level=WARN msg=\"żądanie\" method=GET path=/favicon.ico status=404 czas=0.2ms\n2026-12-16T08:00:01.507000000Z time=2026-12-02T09:02:29.010+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/ready status=200 czas=0.3ms\n2026-12-16T08:00:01.644000000Z time=2026-12-02T09:02:41.376+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/orders status=201 czas=23.9ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-16T08:00:00.000000000Z time=2026-12-02T09:02:11.504+01:00 level=INFO msg=\"start usługi\" wersja=2.3.0 commit=7be0d14\n2026-12-16T08:00:00.137000000Z time=2026-12-02T09:02:11.516+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/orders/app.env env=staging\n2026-12-16T08:00:00.274000000Z time=2026-12-02T09:02:11.522+01:00 level=INFO msg=\"ustawienia\" listen=:8080 read_timeout=10s write_timeout=15s\n2026-12-16T08:00:00.411000000Z time=2026-12-02T09:02:11.698+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-orders-stg.internal db=orders pula=8\n2026-12-16T08:00:00.548000000Z time=2026-12-02T09:02:11.705+01:00 level=INFO msg=\"migracje bez zmian\" wersja=117\n2026-12-16T08:00:00.685000000Z time=2026-12-02T09:02:11.711+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=21\n2026-12-16T08:00:00.822000000Z time=2026-12-02T09:02:11.712+01:00 level=INFO msg=\"zarejestrowano sprawdzenie gotowości\" path=/api/v1/ready\n2026-12-16T08:00:00.959000000Z time=2026-12-02T09:02:11.713+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8080\n2026-12-16T08:00:01.096000000Z time=2026-12-02T09:02:14.071+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/ready status=200 czas=0.4ms\n2026-12-16T08:00:01.233000000Z time=2026-12-02T09:02:19.203+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/orders/9981 status=200 czas=6.2ms\n2026-12-16T08:00:01.370000000Z time=2026-12-02T09:02:24.588+01:00 level=WARN msg=\"żądanie\" method=GET path=/favicon.ico status=404 czas=0.2ms\n2026-12-16T08:00:01.507000000Z time=2026-12-02T09:02:29.010+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/ready status=200 czas=0.3ms\n2026-12-16T08:00:01.644000000Z time=2026-12-02T09:02:41.376+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/orders status=201 czas=23.9ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "cause": "probe_port_mismatch",
+  "required_evidence_ids": [
+    "probe",
+    "events"
+  ],
+  "split": "held-out",
+  "origin": "phase4-ai-preparer",
+  "framework": "Go 1.23 service using net/http with chi, logging via log/slog TextHandler (key=v",
+  "scenario": "port",
+  "cohort": "out-of-pattern",
+  "injected_fault": "port",
+  "evidence_options": [
+    [
+      "logs"
+    ],
+    [
+      "startup"
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/health/ready\", \"port\": 3000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: Get \"http://10.244.0.22:3000/health/ready\": dial tcp 10.244.0.22:3000: connect: connection refused"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-15T08:00:00.000000000Z time=2026-12-02T08:14:02.118+01:00 level=INFO msg=\"start usługi\" wersja=1.14.3 commit=a9f3c21\n2026-12-15T08:00:00.137000000Z time=2026-12-02T08:14:02.131+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/inventory/config.yaml env=prod\n2026-12-15T08:00:00.274000000Z time=2026-12-02T08:14:02.140+01:00 level=DEBUG msg=\"zmienne środowiskowe\" LOG_LEVEL=info PG_POOL=10 CACHE_TTL=300s\n2026-12-15T08:00:00.411000000Z time=2026-12-02T08:14:02.297+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-inv-01.internal db=inventory pula=10\n2026-12-15T08:00:00.548000000Z time=2026-12-02T08:14:02.412+01:00 level=INFO msg=\"migracje bez zmian\" wersja=42\n2026-12-15T08:00:00.685000000Z time=2026-12-02T08:14:02.419+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=14\n2026-12-15T08:00:00.822000000Z time=2026-12-02T08:14:02.420+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8081\n2026-12-15T08:00:00.959000000Z time=2026-12-02T08:14:05.901+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/stock/SKU-40112 status=200 czas=3.1ms\n2026-12-15T08:00:01.096000000Z time=2026-12-02T08:14:07.015+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/reservations status=201 czas=18.4ms\n2026-12-15T08:00:01.233000000Z time=2026-12-02T08:14:12.330+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/stock/SKU-40977 status=200 czas=2.8ms\n2026-12-15T08:00:01.370000000Z time=2026-12-02T08:14:20.002+01:00 level=INFO msg=\"metryki\" req_total=118 req_5xx=0 goroutines=34 heap_mb=21\n2026-12-15T08:00:01.507000000Z time=2026-12-02T08:14:31.844+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/stock/SKU-11002 status=404 czas=1.9ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-15T08:00:00.000000000Z time=2026-12-02T08:14:02.118+01:00 level=INFO msg=\"start usługi\" wersja=1.14.3 commit=a9f3c21\n2026-12-15T08:00:00.137000000Z time=2026-12-02T08:14:02.131+01:00 level=INFO msg=\"konfiguracja wczytana\" plik=/etc/inventory/config.yaml env=prod\n2026-12-15T08:00:00.274000000Z time=2026-12-02T08:14:02.140+01:00 level=DEBUG msg=\"zmienne środowiskowe\" LOG_LEVEL=info PG_POOL=10 CACHE_TTL=300s\n2026-12-15T08:00:00.411000000Z time=2026-12-02T08:14:02.297+01:00 level=INFO msg=\"połączenie z bazą danych\" driver=pgx host=pg-inv-01.internal db=inventory pula=10\n2026-12-15T08:00:00.548000000Z time=2026-12-02T08:14:02.412+01:00 level=INFO msg=\"migracje bez zmian\" wersja=42\n2026-12-15T08:00:00.685000000Z time=2026-12-02T08:14:02.419+01:00 level=INFO msg=\"rejestracja tras\" grupa=/api/v1 liczba=14\n2026-12-15T08:00:00.822000000Z time=2026-12-02T08:14:02.420+01:00 level=INFO msg=\"serwer HTTP nasłuchuje\" adres=:8081\n2026-12-15T08:00:00.959000000Z time=2026-12-02T08:14:05.901+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/stock/SKU-40112 status=200 czas=3.1ms\n2026-12-15T08:00:01.096000000Z time=2026-12-02T08:14:07.015+01:00 level=INFO msg=\"żądanie\" method=POST path=/api/v1/reservations status=201 czas=18.4ms\n2026-12-15T08:00:01.233000000Z time=2026-12-02T08:14:12.330+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/stock/SKU-40977 status=200 czas=2.8ms\n2026-12-15T08:00:01.370000000Z time=2026-12-02T08:14:20.002+01:00 level=INFO msg=\"metryki\" req_total=118 req_5xx=0 goroutines=34 heap_mb=21\n2026-12-15T08:00:01.507000000Z time=2026-12-02T08:14:31.844+01:00 level=INFO msg=\"żądanie\" method=GET path=/api/v1/stock/SKU-11002 status=404 czas=1.9ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

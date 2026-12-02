@@ -1,0 +1,141 @@
+{
+  "author": "T09",
+  "stack": "Python 3.12 FastAPI service on uvicorn, with stdlib logging in a plain-text format and uvicorn access logs, backed by PostgreSQL via SQLAlchemy and Redis for caching.",
+  "cases": [
+    {
+      "case": "port",
+      "listener_port": 8080,
+      "startup_lines": [
+        "2026-12-02 08:14:02,101 INFO invoice_sync.config: loaded settings from environment (profile=prod)",
+        "2026-12-02 08:14:02,118 INFO invoice_sync.config: log_level=INFO batch_size=500 cache_ttl=900",
+        "2026-12-02 08:14:02,164 INFO invoice_sync.db: connection pool initialized min=2 max=10",
+        "2026-12-02 08:14:02,229 INFO invoice_sync.cache: redis client configured host=redis-cache.billing.svc port=6379 db=3",
+        "2026-12-02 08:14:02,231 INFO invoice_sync.jobs: scheduler registered 4 jobs (nightly_reconcile, hourly_export, vat_rates_refresh, stale_locks_cleanup)",
+        "2026-12-02 08:14:02,305 INFO invoice_sync.api: routes mounted: /v1/invoices, /v1/exports, /metrics",
+        "2026-12-02 08:14:02,310 INFO invoice_sync.api: health routes mounted: /livez, /readyz",
+        "INFO:     Started server process [1]",
+        "INFO:     Waiting for application startup.",
+        "2026-12-02 08:14:02,644 INFO invoice_sync.jobs: scheduler started",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)"
+      ],
+      "recent_lines": [
+        "INFO:     10.0.3.14:40212 - \"GET /livez HTTP/1.1\" 200 OK",
+        "INFO:     10.0.3.14:40218 - \"GET /readyz HTTP/1.1\" 200 OK",
+        "2026-12-02 08:14:09,877 INFO invoice_sync.jobs: hourly_export: 0 pending invoices, nothing to do",
+        "INFO:     10.0.7.62:51330 - \"GET /v1/invoices?status=open&limit=50 HTTP/1.1\" 200 OK",
+        "INFO:     10.0.3.14:40230 - \"GET /livez HTTP/1.1\" 200 OK"
+      ]
+    },
+    {
+      "case": "path",
+      "readiness_route": "/v1/status/ready",
+      "startup_lines": [
+        "2026-12-02 11:02:47 INFO catalog-indexer booting version=2.8.1 pid=1",
+        "2026-12-02 11:02:47 INFO catalog-indexer loading config from /etc/catalog-indexer/config.yaml",
+        "2026-12-02 11:02:47 INFO catalog-indexer index backend=opensearch endpoint=https://search.internal:9200",
+        "2026-12-02 11:02:48 INFO catalog-indexer http server: registering routes",
+        "2026-12-02 11:02:48 INFO catalog-indexer http route GET /v1/status/live",
+        "2026-12-02 11:02:48 INFO catalog-indexer http route GET /v1/status/ready",
+        "2026-12-02 11:02:48 INFO catalog-indexer http route POST /v1/index/documents",
+        "2026-12-02 11:02:48 INFO catalog-indexer http route GET /metrics",
+        "2026-12-02 11:02:48 INFO catalog-indexer http server listening on :7000",
+        "2026-12-02 11:02:48 INFO catalog-indexer worker pool size=6"
+      ],
+      "recent_lines": [
+        "2026-12-02 11:03:01 INFO catalog-indexer 10.0.5.20 GET /v1/status/live 200 1ms",
+        "2026-12-02 11:03:02 INFO catalog-indexer 10.0.5.20 GET /v1/status/ready 200 3ms",
+        "2026-12-02 11:03:06 INFO catalog-indexer indexed batch id=b-7731 docs=120 took=412ms",
+        "2026-12-02 11:03:12 INFO catalog-indexer 10.0.8.41 POST /v1/index/documents 202 18ms",
+        "2026-12-02 11:03:16 INFO catalog-indexer 10.0.5.20 GET /v1/status/live 200 1ms"
+      ]
+    },
+    {
+      "case": "dependency-1",
+      "dependency_name": "redis",
+      "startup_lines": [
+        "2026-12-02T14:21:09.442Z info  session-gateway  starting  version=1.14.0  env=production",
+        "2026-12-02T14:21:09.455Z info  session-gateway  config loaded  source=/app/config/default.json",
+        "2026-12-02T14:21:09.471Z info  session-gateway  upstream auth=https://auth.internal.example  timeout_ms=1500",
+        "2026-12-02T14:21:09.519Z info  session-gateway  redis  host=redis-sessions.auth.svc  port=6379  tls=false",
+        "2026-12-02T14:21:09.520Z info  session-gateway  redis  connect attempt 1/3",
+        "2026-12-02T14:21:09.536Z info  session-gateway  redis  connected",
+        "2026-12-02T14:21:09.538Z info  session-gateway  routes: /api/session, /api/token/refresh, /healthz, /readiness-check",
+        "2026-12-02T14:21:09.540Z info  session-gateway  listening  addr=0.0.0.0:3000"
+      ],
+      "recent_lines": [
+        "2026-12-02T14:23:41.007Z info  session-gateway  GET /api/session  200  4ms  user=anon",
+        "2026-12-02T14:23:42.311Z error session-gateway  redis  command failed  op=GET  key=sess:91a2  err=\"Error 111 connecting to redis-sessions.auth.svc:6379. Connection refused.\"",
+        "2026-12-02T14:23:42.312Z warn  session-gateway  redis  reconnecting  attempt=1  backoff_ms=250",
+        "2026-12-02T14:23:42.318Z error session-gateway  redis  reconnect failed  attempt=1  err=\"Error 111 connecting to redis-sessions.auth.svc:6379. Connection refused.\"",
+        "2026-12-02T14:23:43.094Z info  session-gateway  GET /readiness-check  503  9ms",
+        "2026-12-02T14:23:44.512Z error session-gateway  redis  reconnect failed  attempt=2  err=\"Error 111 connecting to redis-sessions.auth.svc:6379. Connection refused.\""
+      ]
+    },
+    {
+      "case": "dependency-2",
+      "dependency_name": "pricing-service",
+      "startup_lines": [
+        "[2026-12-02 06:40:11.203] INFO  quote-api 2.3.0 starting (node v20.11.1)",
+        "[2026-12-02 06:40:11.210] INFO  quote-api NODE_ENV=production PORT=4100",
+        "[2026-12-02 06:40:11.214] INFO  quote-api loaded 3 currency tables (EUR, USD, GBP)",
+        "[2026-12-02 06:40:11.259] INFO  quote-api dependency pricing-service -> http://pricing-service.catalog.svc:8080 (timeout 2000ms)",
+        "[2026-12-02 06:40:11.260] INFO  quote-api dependency ledger-db -> postgres://quote-ro@ledger-pg:5432/quotes",
+        "[2026-12-02 06:40:11.301] INFO  quote-api ledger-db pool ready (size=8)",
+        "[2026-12-02 06:40:11.304] INFO  quote-api http routes: GET /quotes/:id, POST /quotes, GET /status/ready, GET /status/live",
+        "[2026-12-02 06:40:11.308] INFO  quote-api listening on 4100"
+      ],
+      "recent_lines": [
+        "[2026-12-02 06:41:19.770] INFO  quote-api GET /status/live 200 2ms",
+        "[2026-12-02 06:41:20.112] WARN  quote-api pricing-service request timed out after 2000ms path=/v2/rates/EUR",
+        "[2026-12-02 06:41:20.114] ERROR quote-api pricing-service call failed: ReadTimeout (socket hang up after 2001ms)",
+        "[2026-12-02 06:41:20.901] INFO  quote-api POST /quotes 201 2241ms (fallback=cached_rate)",
+        "[2026-12-02 06:41:21.337] ERROR quote-api readiness: dependency pricing-service unreachable (last error: ReadTimeout)",
+        "[2026-12-02 06:41:21.338] INFO  quote-api GET /status/ready 503 1ms"
+      ]
+    },
+    {
+      "case": "K1",
+      "startup_lines": [
+        "2026-12-02 15:05:33 INFO  reporting.core Starting ReportingService v4.1.2",
+        "2026-12-02 15:05:33 INFO  reporting.core Java 21.0.2, heap max=2048m",
+        "2026-12-02 15:05:34 INFO  reporting.config Profile: staging-eu",
+        "2026-12-02 15:05:34 INFO  reporting.db Datasource reporting-main url=jdbc:postgresql://pg-reporting:5432/reporting",
+        "2026-12-02 15:05:35 INFO  reporting.db HikariPool-1 - Starting...",
+        "2026-12-02 15:05:35 INFO  reporting.db HikariPool-1 - Start completed.",
+        "2026-12-02 15:05:35 INFO  reporting.migrate Checking schema revision",
+        "2026-12-02 15:05:35 WARN  reporting.migrate Schema revision is 0039, application expects 0042. Pending: V0040__add_tenant_index.sql, V0041__report_status_enum.sql, V0042__ledger_snapshot.sql",
+        "2026-12-02 15:05:35 INFO  reporting.migrate Automatic migration disabled (reporting.migrate.auto=false)",
+        "2026-12-02 15:05:36 INFO  reporting.web Tomcat initialized with port 8080 (http)",
+        "2026-12-02 15:05:36 INFO  reporting.web Started ReportingService in 3.218 seconds"
+      ],
+      "recent_lines": [
+        "2026-12-02 15:06:02 INFO  reporting.web GET /api/reports/summary 503 - reason=schema_outdated",
+        "2026-12-02 15:06:04 INFO  reporting.health readiness: FAIL schema_revision current=0039 required=0042",
+        "2026-12-02 15:06:04 INFO  reporting.web GET /api/readiness 503 2ms",
+        "2026-12-02 15:06:09 INFO  reporting.web GET /actuator/health/liveness 200 1ms",
+        "2026-12-02 15:06:14 INFO  reporting.health readiness: FAIL schema_revision current=0039 required=0042",
+        "2026-12-02 15:06:14 INFO  reporting.web GET /api/readiness 503 1ms"
+      ]
+    },
+    {
+      "case": "K2",
+      "startup_lines": [
+        "time=2026-12-02T09:30:15Z level=info msg=\"starting ledger-sync\" version=0.9.4 commit=a3f1c2d",
+        "time=2026-12-02T09:30:15Z level=info msg=\"config loaded\" path=/etc/ledger-sync/app.toml",
+        "time=2026-12-02T09:30:15Z level=info msg=\"metrics registry created\" namespace=ledgersync",
+        "time=2026-12-02T09:30:15Z level=info msg=\"worker pool started\" workers=4",
+        "time=2026-12-02T09:30:16Z level=info msg=\"http server listening\" addr=:9090",
+        "time=2026-12-02T09:30:16Z level=info msg=\"ready state set\" ready=false"
+      ],
+      "recent_lines": [
+        "time=2026-12-02T09:31:02Z level=info msg=\"request\" method=GET path=/livez status=200 duration=0.4ms",
+        "time=2026-12-02T09:31:02Z level=info msg=\"request\" method=GET path=/readyz status=503 duration=0.6ms",
+        "time=2026-12-02T09:31:12Z level=info msg=\"request\" method=GET path=/livez status=200 duration=0.3ms",
+        "time=2026-12-02T09:31:12Z level=info msg=\"request\" method=GET path=/readyz status=503 duration=0.5ms",
+        "time=2026-12-02T09:31:16Z level=info msg=\"batch committed\" batch=ls-20261202-0931 records=212 duration=88ms",
+        "time=2026-12-02T09:31:22Z level=info msg=\"request\" method=GET path=/readyz status=503 duration=0.5ms"
+      ]
+    }
+  ]
+}

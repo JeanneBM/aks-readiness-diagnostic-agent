@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/status/ready\", \"port\": 5000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 404"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-14T08:00:00.000000000Z 2026-12-02T14:03:55.217Z level=info msg=\"starting inventory-svc\" version=2.4.0 python=3.11.7\n2026-12-14T08:00:00.137000000Z 2026-12-02T14:03:55.229Z level=info msg=\"config loaded\" source=env redis_url=set queue=inventory-events\n2026-12-14T08:00:00.274000000Z 2026-12-02T14:03:55.240Z level=info msg=\"registered readiness route\" path=/_internal/readyz\n2026-12-14T08:00:00.411000000Z 2026-12-02T14:03:55.244Z level=info msg=\"registered health route\" path=/_internal/healthz\n2026-12-14T08:00:00.548000000Z 2026-12-02T14:03:55.251Z level=info msg=\"registered metrics route\" path=/metrics\n2026-12-14T08:00:00.685000000Z 2026-12-02T14:03:55.410Z level=info msg=\"event consumer started\" group=inventory-workers concurrency=4\n2026-12-14T08:00:00.822000000Z INFO:     Started server process [1]\n2026-12-14T08:00:00.959000000Z INFO:     Waiting for application startup.\n2026-12-14T08:00:01.096000000Z INFO:     Application startup complete.\n2026-12-14T08:00:01.233000000Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n2026-12-14T08:00:01.370000000Z INFO:     10.42.1.5:47712 - \"GET /_internal/readyz HTTP/1.1\" 200 OK\n2026-12-14T08:00:01.507000000Z INFO:     10.42.1.9:39014 - \"GET /v1/stock/SKU-44120 HTTP/1.1\" 200 OK\n2026-12-14T08:00:01.644000000Z 2026-12-02T14:04:01.338Z level=info msg=\"stock adjusted\" sku=SKU-44120 delta=-2 reason=order\n2026-12-14T08:00:01.781000000Z INFO:     10.42.1.5:47720 - \"GET /_internal/healthz HTTP/1.1\" 200 OK\n2026-12-14T08:00:01.918000000Z 2026-12-02T14:04:06.913Z level=debug msg=\"event received\" queue=inventory-events type=order.placed\n2026-12-14T08:00:02.055000000Z INFO:     10.42.1.9:39020 - \"GET /v1/stock/SKU-10033 HTTP/1.1\" 200 OK\n2026-12-14T08:00:02.192000000Z INFO:     10.42.1.5:47730 - \"GET /_internal/readyz HTTP/1.1\" 200 OK\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-14T08:00:00.000000000Z 2026-12-02T14:03:55.217Z level=info msg=\"starting inventory-svc\" version=2.4.0 python=3.11.7\n2026-12-14T08:00:00.137000000Z 2026-12-02T14:03:55.229Z level=info msg=\"config loaded\" source=env redis_url=set queue=inventory-events\n2026-12-14T08:00:00.274000000Z 2026-12-02T14:03:55.240Z level=info msg=\"registered readiness route\" path=/_internal/readyz\n2026-12-14T08:00:00.411000000Z 2026-12-02T14:03:55.244Z level=info msg=\"registered health route\" path=/_internal/healthz\n2026-12-14T08:00:00.548000000Z 2026-12-02T14:03:55.251Z level=info msg=\"registered metrics route\" path=/metrics\n2026-12-14T08:00:00.685000000Z 2026-12-02T14:03:55.410Z level=info msg=\"event consumer started\" group=inventory-workers concurrency=4\n2026-12-14T08:00:00.822000000Z INFO:     Started server process [1]\n2026-12-14T08:00:00.959000000Z INFO:     Waiting for application startup.\n2026-12-14T08:00:01.096000000Z INFO:     Application startup complete.\n2026-12-14T08:00:01.233000000Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n2026-12-14T08:00:01.370000000Z INFO:     10.42.1.5:47712 - \"GET /_internal/readyz HTTP/1.1\" 200 OK\n2026-12-14T08:00:01.507000000Z INFO:     10.42.1.9:39014 - \"GET /v1/stock/SKU-44120 HTTP/1.1\" 200 OK\n2026-12-14T08:00:01.644000000Z 2026-12-02T14:04:01.338Z level=info msg=\"stock adjusted\" sku=SKU-44120 delta=-2 reason=order\n2026-12-14T08:00:01.781000000Z INFO:     10.42.1.5:47720 - \"GET /_internal/healthz HTTP/1.1\" 200 OK\n2026-12-14T08:00:01.918000000Z 2026-12-02T14:04:06.913Z level=debug msg=\"event received\" queue=inventory-events type=order.placed\n2026-12-14T08:00:02.055000000Z INFO:     10.42.1.9:39020 - \"GET /v1/stock/SKU-10033 HTTP/1.1\" 200 OK\n2026-12-14T08:00:02.192000000Z INFO:     10.42.1.5:47730 - \"GET /_internal/readyz HTTP/1.1\" 200 OK\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

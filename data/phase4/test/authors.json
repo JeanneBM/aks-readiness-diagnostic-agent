@@ -1,0 +1,362 @@
+{
+  "T01-port": {
+    "author": "T01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.11, FastAPI on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; application logs via stdlib logging '%(asctime)s %(levelname)s %(name)s: %(message)s', uvicorn default access log"
+  },
+  "T01-path": {
+    "author": "T01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.11, FastAPI on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; application logs via stdlib logging '%(asctime)s %(levelname)s %(name)s: %(message)s', uvicorn default access log"
+  },
+  "T01-dependency-1": {
+    "author": "T01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.11, FastAPI on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; application logs via stdlib logging '%(asctime)s %(levelname)s %(name)s: %(message)s', uvicorn default access log"
+  },
+  "T01-dependency-2": {
+    "author": "T01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.11, FastAPI on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; application logs via stdlib logging '%(asctime)s %(levelname)s %(name)s: %(message)s', uvicorn default access log"
+  },
+  "T01-K1": {
+    "author": "T01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.11, FastAPI on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; application logs via stdlib logging '%(asctime)s %(levelname)s %(name)s: %(message)s', uvicorn default access log"
+  },
+  "T01-K2": {
+    "author": "T01",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.11, FastAPI on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; application logs via stdlib logging '%(asctime)s %(levelname)s %(name)s: %(message)s', uvicorn default access log"
+  },
+  "T02-port": {
+    "author": "T02",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; own logs as logfmt-style key=value lines, uvicorn logs in its default format"
+  },
+  "T02-path": {
+    "author": "T02",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; own logs as logfmt-style key=value lines, uvicorn logs in its default format"
+  },
+  "T02-dependency-1": {
+    "author": "T02",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; own logs as logfmt-style key=value lines, uvicorn logs in its default format"
+  },
+  "T02-dependency-2": {
+    "author": "T02",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; own logs as logfmt-style key=value lines, uvicorn logs in its default format"
+  },
+  "T02-K3": {
+    "author": "T02",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; own logs as logfmt-style key=value lines, uvicorn logs in its default format"
+  },
+  "T02-K4": {
+    "author": "T02",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio; own logs as logfmt-style key=value lines, uvicorn logs in its default format"
+  },
+  "T03-port": {
+    "author": "T03",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Go 1.23 service using net/http with chi, logging via log/slog TextHandler (key=value lines, RFC3339 timestamps with local offset), Polish messages from application code, English library errors."
+  },
+  "T03-path": {
+    "author": "T03",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Go 1.23 service using net/http with chi, logging via log/slog TextHandler (key=value lines, RFC3339 timestamps with local offset), Polish messages from application code, English library errors."
+  },
+  "T03-dependency-1": {
+    "author": "T03",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Go 1.23 service using net/http with chi, logging via log/slog TextHandler (key=value lines, RFC3339 timestamps with local offset), Polish messages from application code, English library errors."
+  },
+  "T03-dependency-2": {
+    "author": "T03",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Go 1.23 service using net/http with chi, logging via log/slog TextHandler (key=value lines, RFC3339 timestamps with local offset), Polish messages from application code, English library errors."
+  },
+  "T03-K1": {
+    "author": "T03",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Go 1.23 service using net/http with chi, logging via log/slog TextHandler (key=value lines, RFC3339 timestamps with local offset), Polish messages from application code, English library errors."
+  },
+  "T03-K2": {
+    "author": "T03",
+    "language": "Polish",
+    "preparer_model": "haiku",
+    "stack": "Go 1.23 service using net/http with chi, logging via log/slog TextHandler (key=value lines, RFC3339 timestamps with local offset), Polish messages from application code, English library errors."
+  },
+  "T04-port": {
+    "author": "T04",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for Postgres, redis-py asyncio, app logs in key=value format via the stdlib logging module"
+  },
+  "T04-path": {
+    "author": "T04",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for Postgres, redis-py asyncio, app logs in key=value format via the stdlib logging module"
+  },
+  "T04-dependency-1": {
+    "author": "T04",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for Postgres, redis-py asyncio, app logs in key=value format via the stdlib logging module"
+  },
+  "T04-dependency-2": {
+    "author": "T04",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for Postgres, redis-py asyncio, app logs in key=value format via the stdlib logging module"
+  },
+  "T04-K3": {
+    "author": "T04",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for Postgres, redis-py asyncio, app logs in key=value format via the stdlib logging module"
+  },
+  "T04-K4": {
+    "author": "T04",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for Postgres, redis-py asyncio, app logs in key=value format via the stdlib logging module"
+  },
+  "T05-port": {
+    "author": "T05",
+    "language": "German",
+    "preparer_model": "opus",
+    "stack": "Java 21, Spring Boot 3.3, Tomcat, Logback"
+  },
+  "T05-path": {
+    "author": "T05",
+    "language": "German",
+    "preparer_model": "opus",
+    "stack": "Java 21, Spring Boot 3.3, Tomcat, Logback"
+  },
+  "T05-dependency-1": {
+    "author": "T05",
+    "language": "German",
+    "preparer_model": "opus",
+    "stack": "Java 21, Spring Boot 3.3, Tomcat, Logback"
+  },
+  "T05-dependency-2": {
+    "author": "T05",
+    "language": "German",
+    "preparer_model": "opus",
+    "stack": "Java 21, Spring Boot 3.3, Tomcat, Logback"
+  },
+  "T05-K1": {
+    "author": "T05",
+    "language": "German",
+    "preparer_model": "opus",
+    "stack": "Java 21, Spring Boot 3.3, Tomcat, Logback"
+  },
+  "T05-K2": {
+    "author": "T05",
+    "language": "German",
+    "preparer_model": "opus",
+    "stack": "Java 21, Spring Boot 3.3, Tomcat, Logback"
+  },
+  "T06-port": {
+    "author": "T06",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.11 FastAPI service run under uvicorn, with a small in-house structlog-style key=value logger for application lines and uvicorn's default log output for server lines"
+  },
+  "T06-path": {
+    "author": "T06",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.11 FastAPI service run under uvicorn, with a small in-house structlog-style key=value logger for application lines and uvicorn's default log output for server lines"
+  },
+  "T06-dependency-1": {
+    "author": "T06",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.11 FastAPI service run under uvicorn, with a small in-house structlog-style key=value logger for application lines and uvicorn's default log output for server lines"
+  },
+  "T06-dependency-2": {
+    "author": "T06",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.11 FastAPI service run under uvicorn, with a small in-house structlog-style key=value logger for application lines and uvicorn's default log output for server lines"
+  },
+  "T06-K3": {
+    "author": "T06",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.11 FastAPI service run under uvicorn, with a small in-house structlog-style key=value logger for application lines and uvicorn's default log output for server lines"
+  },
+  "T06-K4": {
+    "author": "T06",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.11 FastAPI service run under uvicorn, with a small in-house structlog-style key=value logger for application lines and uvicorn's default log output for server lines"
+  },
+  "T07-port": {
+    "author": "T07",
+    "language": "Polish",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg (PostgreSQL), redis-py asyncio, own logging.Formatter in plain text; service renders invoice PDFs (faktury-render)"
+  },
+  "T07-path": {
+    "author": "T07",
+    "language": "Polish",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg (PostgreSQL), redis-py asyncio, own logging.Formatter in plain text; service renders invoice PDFs (faktury-render)"
+  },
+  "T07-dependency-1": {
+    "author": "T07",
+    "language": "Polish",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg (PostgreSQL), redis-py asyncio, own logging.Formatter in plain text; service renders invoice PDFs (faktury-render)"
+  },
+  "T07-dependency-2": {
+    "author": "T07",
+    "language": "Polish",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg (PostgreSQL), redis-py asyncio, own logging.Formatter in plain text; service renders invoice PDFs (faktury-render)"
+  },
+  "T07-K1": {
+    "author": "T07",
+    "language": "Polish",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg (PostgreSQL), redis-py asyncio, own logging.Formatter in plain text; service renders invoice PDFs (faktury-render)"
+  },
+  "T07-K2": {
+    "author": "T07",
+    "language": "Polish",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on uvicorn, asyncpg (PostgreSQL), redis-py asyncio, own logging.Formatter in plain text; service renders invoice PDFs (faktury-render)"
+  },
+  "T08-port": {
+    "author": "T08",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio, own logfmt-style logging via stdlib logging"
+  },
+  "T08-path": {
+    "author": "T08",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio, own logfmt-style logging via stdlib logging"
+  },
+  "T08-dependency-1": {
+    "author": "T08",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio, own logfmt-style logging via stdlib logging"
+  },
+  "T08-dependency-2": {
+    "author": "T08",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio, own logfmt-style logging via stdlib logging"
+  },
+  "T08-K3": {
+    "author": "T08",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio, own logfmt-style logging via stdlib logging"
+  },
+  "T08-K4": {
+    "author": "T08",
+    "language": "English",
+    "preparer_model": "opus",
+    "stack": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio, own logfmt-style logging via stdlib logging"
+  },
+  "T09-port": {
+    "author": "T09",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 FastAPI service on uvicorn, with stdlib logging in a plain-text format and uvicorn access logs, backed by PostgreSQL via SQLAlchemy and Redis for caching."
+  },
+  "T09-path": {
+    "author": "T09",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 FastAPI service on uvicorn, with stdlib logging in a plain-text format and uvicorn access logs, backed by PostgreSQL via SQLAlchemy and Redis for caching."
+  },
+  "T09-dependency-1": {
+    "author": "T09",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 FastAPI service on uvicorn, with stdlib logging in a plain-text format and uvicorn access logs, backed by PostgreSQL via SQLAlchemy and Redis for caching."
+  },
+  "T09-dependency-2": {
+    "author": "T09",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 FastAPI service on uvicorn, with stdlib logging in a plain-text format and uvicorn access logs, backed by PostgreSQL via SQLAlchemy and Redis for caching."
+  },
+  "T09-K1": {
+    "author": "T09",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 FastAPI service on uvicorn, with stdlib logging in a plain-text format and uvicorn access logs, backed by PostgreSQL via SQLAlchemy and Redis for caching."
+  },
+  "T09-K2": {
+    "author": "T09",
+    "language": "English",
+    "preparer_model": "haiku",
+    "stack": "Python 3.12 FastAPI service on uvicorn, with stdlib logging in a plain-text format and uvicorn access logs, backed by PostgreSQL via SQLAlchemy and Redis for caching."
+  },
+  "T10-port": {
+    "author": "T10",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on Uvicorn, asyncpg (PostgreSQL), redis-py asyncio, stdlib logging with key=value messages"
+  },
+  "T10-path": {
+    "author": "T10",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on Uvicorn, asyncpg (PostgreSQL), redis-py asyncio, stdlib logging with key=value messages"
+  },
+  "T10-dependency-1": {
+    "author": "T10",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on Uvicorn, asyncpg (PostgreSQL), redis-py asyncio, stdlib logging with key=value messages"
+  },
+  "T10-dependency-2": {
+    "author": "T10",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on Uvicorn, asyncpg (PostgreSQL), redis-py asyncio, stdlib logging with key=value messages"
+  },
+  "T10-K3": {
+    "author": "T10",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on Uvicorn, asyncpg (PostgreSQL), redis-py asyncio, stdlib logging with key=value messages"
+  },
+  "T10-K4": {
+    "author": "T10",
+    "language": "English",
+    "preparer_model": "sonnet",
+    "stack": "Python 3.12, FastAPI on Uvicorn, asyncpg (PostgreSQL), redis-py asyncio, stdlib logging with key=value messages"
+  }
+}

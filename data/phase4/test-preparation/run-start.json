@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "started_at": "2026-12-02T11:49:57.554581+00:00",
+  "commit_before_preparation": "5a2d52f5f266d62f2b9cb122d6bd553cb65e6ea7",
+  "freeze_v2_sha256": "f76fd064f90c5c8309da3d4671fd939bb50848d6ad67f26c03150197634aaba4",
+  "runner_sha256": "304ec365a3efd8c0c7980ecaef5a05d392c82bef9ede0a03f706659a2e3d5296",
+  "claude_version": "2.1.334 (Claude Code)",
+  "workers": 3,
+  "validation_retries_per_author": 2,
+  "tools_enabled": false,
+  "working_directory": "separate empty system temporary directory per author"
+}

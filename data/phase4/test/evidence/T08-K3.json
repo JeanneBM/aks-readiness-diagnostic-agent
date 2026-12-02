@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/_ready\", \"port\": 4000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 404"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-09T08:00:00.000000000Z ts=2026-12-02T13:41:02.415Z level=info logger=invoicer.config msg=\"loaded configuration\" env=production version=2.16.0-rc1 commit=b7720fe\n2026-12-09T08:00:00.137000000Z ts=2026-12-02T13:41:02.416Z level=info logger=invoicer.config msg=\"http settings\" host=0.0.0.0 port=4000 workers=1 root_path=\"\"\n2026-12-09T08:00:00.274000000Z INFO:     Started server process [1]\n2026-12-09T08:00:00.411000000Z INFO:     Waiting for application startup.\n2026-12-09T08:00:00.548000000Z ts=2026-12-02T13:41:02.640Z level=info logger=invoicer.db msg=\"connection pool ready\" size=2\n2026-12-09T08:00:00.685000000Z ts=2026-12-02T13:41:02.655Z level=info logger=invoicer.cache msg=\"redis connected\" url=redis://invoicer-redis:6379/0\n2026-12-09T08:00:00.822000000Z ts=2026-12-02T13:41:02.661Z level=info logger=invoicer.app msg=\"registered health route\" method=GET path=/healthz\n2026-12-09T08:00:00.959000000Z ts=2026-12-02T13:41:02.661Z level=info logger=invoicer.app msg=\"registered readiness route\" method=GET path=/_ready\n2026-12-09T08:00:01.096000000Z ts=2026-12-02T13:41:02.662Z level=info logger=invoicer.app msg=\"routes registered\" count=14\n2026-12-09T08:00:01.233000000Z INFO:     Application startup complete.\n2026-12-09T08:00:01.370000000Z INFO:     Uvicorn running on http://0.0.0.0:4000 (Press CTRL+C to quit)\n2026-12-09T08:00:01.507000000Z INFO:     10.42.0.1:46102 - \"GET /_ready HTTP/1.1\" 404 Not Found\n2026-12-09T08:00:01.644000000Z INFO:     10.42.0.1:46110 - \"GET /healthz HTTP/1.1\" 200 OK\n2026-12-09T08:00:01.781000000Z INFO:     10.42.0.1:46118 - \"GET /_ready HTTP/1.1\" 404 Not Found\n2026-12-09T08:00:01.918000000Z INFO:     10.42.0.1:46130 - \"GET /_ready HTTP/1.1\" 404 Not Found\n2026-12-09T08:00:02.055000000Z ts=2026-12-02T13:41:32.663Z level=info logger=invoicer.metrics msg=\"stats\" requests=4 errors=0 render_queue=0 db_pool_in_use=0\n2026-12-09T08:00:02.192000000Z INFO:     10.42.0.1:46142 - \"GET /healthz HTTP/1.1\" 200 OK\n2026-12-09T08:00:02.329000000Z INFO:     10.42.0.1:46150 - \"GET /_ready HTTP/1.1\" 404 Not Found\n2026-12-09T08:00:02.466000000Z INFO:     10.42.0.1:46164 - \"GET /_ready HTTP/1.1\" 404 Not Found\n2026-12-09T08:00:02.603000000Z ts=2026-12-02T13:42:02.664Z level=info logger=invoicer.metrics msg=\"stats\" requests=7 errors=0 render_queue=0 db_pool_in_use=0\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-09T08:00:00.000000000Z ts=2026-12-02T13:41:02.415Z level=info logger=invoicer.config msg=\"loaded configuration\" env=production version=2.16.0-rc1 commit=b7720fe\n2026-12-09T08:00:00.137000000Z ts=2026-12-02T13:41:02.416Z level=info logger=invoicer.config msg=\"http settings\" host=0.0.0.0 port=4000 workers=1 root_path=\"\"\n2026-12-09T08:00:00.274000000Z INFO:     Started server process [1]\n2026-12-09T08:00:00.411000000Z INFO:     Waiting for application startup.\n2026-12-09T08:00:00.548000000Z ts=2026-12-02T13:41:02.640Z level=info logger=invoicer.db msg=\"connection pool ready\" size=2\n2026-12-09T08:00:00.685000000Z ts=2026-12-02T13:41:02.655Z level=info logger=invoicer.cache msg=\"redis connected\" url=redis://invoicer-redis:6379/0\n2026-12-09T08:00:00.822000000Z ts=2026-12-02T13:41:02.661Z level=info logger=invoicer.app msg=\"registered health route\" method=GET path=/healthz\n2026-12-09T08:00:00.959000000Z ts=2026-12-02T13:41:02.661Z level=info logger=invoicer.app msg=\"registered readiness route\" method=GET path=/_ready\n2026-12-09T08:00:01.096000000Z ts=2026-12-02T13:41:02.662Z level=info logger=invoicer.app msg=\"routes registered\" count=14\n2026-12-09T08:00:01.233000000Z INFO:     Application startup complete.\n2026-12-09T08:00:01.370000000Z INFO:     Uvicorn running on http://0.0.0.0:4000 (Press CTRL+C to quit)\n2026-12-09T08:00:01.507000000Z INFO:     10.42.0.1:46102 - \"GET /_ready HTTP/1.1\" 404 Not Found\n2026-12-09T08:00:01.644000000Z INFO:     10.42.0.1:46110 - \"GET /healthz HTTP/1.1\" 200 OK\n2026-12-09T08:00:01.781000000Z INFO:     10.42.0.1:46118 - \"GET /_ready HTTP/1.1\" 404 Not Found\n2026-12-09T08:00:01.918000000Z INFO:     10.42.0.1:46130 - \"GET /_ready HTTP/1.1\" 404 Not Found\n2026-12-09T08:00:02.055000000Z ts=2026-12-02T13:41:32.663Z level=info logger=invoicer.metrics msg=\"stats\" requests=4 errors=0 render_queue=0 db_pool_in_use=0\n2026-12-09T08:00:02.192000000Z INFO:     10.42.0.1:46142 - \"GET /healthz HTTP/1.1\" 200 OK\n2026-12-09T08:00:02.329000000Z INFO:     10.42.0.1:46150 - \"GET /_ready HTTP/1.1\" 404 Not Found\n2026-12-09T08:00:02.466000000Z INFO:     10.42.0.1:46164 - \"GET /_ready HTTP/1.1\" 404 Not Found\n2026-12-09T08:00:02.603000000Z ts=2026-12-02T13:42:02.664Z level=info logger=invoicer.metrics msg=\"stats\" requests=7 errors=0 render_queue=0 db_pool_in_use=0\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

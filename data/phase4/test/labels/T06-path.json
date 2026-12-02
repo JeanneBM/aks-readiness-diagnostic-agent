@@ -1,0 +1,21 @@
+{
+  "cause": "probe_path_mismatch",
+  "required_evidence_ids": [
+    "probe",
+    "events"
+  ],
+  "split": "held-out",
+  "origin": "phase4-ai-preparer",
+  "framework": "Python 3.11 FastAPI service run under uvicorn, with a small in-house structlog-s",
+  "scenario": "path",
+  "cohort": "out-of-pattern",
+  "injected_fault": "path",
+  "evidence_options": [
+    [
+      "logs"
+    ],
+    [
+      "startup"
+    ]
+  ]
+}

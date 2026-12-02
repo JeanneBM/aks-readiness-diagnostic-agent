@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/health/readiness\", \"port\": 8888, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 404"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-12T08:00:00.000000000Z 2026-12-02 11:02:47 INFO catalog-indexer booting version=2.8.1 pid=1\n2026-12-12T08:00:00.137000000Z 2026-12-02 11:02:47 INFO catalog-indexer loading config from /etc/catalog-indexer/config.yaml\n2026-12-12T08:00:00.274000000Z 2026-12-02 11:02:47 INFO catalog-indexer index backend=opensearch endpoint=https://search.internal:9200\n2026-12-12T08:00:00.411000000Z 2026-12-02 11:02:48 INFO catalog-indexer http server: registering routes\n2026-12-12T08:00:00.548000000Z 2026-12-02 11:02:48 INFO catalog-indexer http route GET /v1/status/live\n2026-12-12T08:00:00.685000000Z 2026-12-02 11:02:48 INFO catalog-indexer http route GET /v1/status/ready\n2026-12-12T08:00:00.822000000Z 2026-12-02 11:02:48 INFO catalog-indexer http route POST /v1/index/documents\n2026-12-12T08:00:00.959000000Z 2026-12-02 11:02:48 INFO catalog-indexer http route GET /metrics\n2026-12-12T08:00:01.096000000Z 2026-12-02 11:02:48 INFO catalog-indexer http server listening on :7000\n2026-12-12T08:00:01.233000000Z 2026-12-02 11:02:48 INFO catalog-indexer worker pool size=6\n2026-12-12T08:00:01.370000000Z 2026-12-02 11:03:01 INFO catalog-indexer 10.0.5.20 GET /v1/status/live 200 1ms\n2026-12-12T08:00:01.507000000Z 2026-12-02 11:03:02 INFO catalog-indexer 10.0.5.20 GET /v1/status/ready 200 3ms\n2026-12-12T08:00:01.644000000Z 2026-12-02 11:03:06 INFO catalog-indexer indexed batch id=b-7731 docs=120 took=412ms\n2026-12-12T08:00:01.781000000Z 2026-12-02 11:03:12 INFO catalog-indexer 10.0.8.41 POST /v1/index/documents 202 18ms\n2026-12-12T08:00:01.918000000Z 2026-12-02 11:03:16 INFO catalog-indexer 10.0.5.20 GET /v1/status/live 200 1ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-12T08:00:00.000000000Z 2026-12-02 11:02:47 INFO catalog-indexer booting version=2.8.1 pid=1\n2026-12-12T08:00:00.137000000Z 2026-12-02 11:02:47 INFO catalog-indexer loading config from /etc/catalog-indexer/config.yaml\n2026-12-12T08:00:00.274000000Z 2026-12-02 11:02:47 INFO catalog-indexer index backend=opensearch endpoint=https://search.internal:9200\n2026-12-12T08:00:00.411000000Z 2026-12-02 11:02:48 INFO catalog-indexer http server: registering routes\n2026-12-12T08:00:00.548000000Z 2026-12-02 11:02:48 INFO catalog-indexer http route GET /v1/status/live\n2026-12-12T08:00:00.685000000Z 2026-12-02 11:02:48 INFO catalog-indexer http route GET /v1/status/ready\n2026-12-12T08:00:00.822000000Z 2026-12-02 11:02:48 INFO catalog-indexer http route POST /v1/index/documents\n2026-12-12T08:00:00.959000000Z 2026-12-02 11:02:48 INFO catalog-indexer http route GET /metrics\n2026-12-12T08:00:01.096000000Z 2026-12-02 11:02:48 INFO catalog-indexer http server listening on :7000\n2026-12-12T08:00:01.233000000Z 2026-12-02 11:02:48 INFO catalog-indexer worker pool size=6\n2026-12-12T08:00:01.370000000Z 2026-12-02 11:03:01 INFO catalog-indexer 10.0.5.20 GET /v1/status/live 200 1ms\n2026-12-12T08:00:01.507000000Z 2026-12-02 11:03:02 INFO catalog-indexer 10.0.5.20 GET /v1/status/ready 200 3ms\n2026-12-12T08:00:01.644000000Z 2026-12-02 11:03:06 INFO catalog-indexer indexed batch id=b-7731 docs=120 took=412ms\n2026-12-12T08:00:01.781000000Z 2026-12-02 11:03:12 INFO catalog-indexer 10.0.8.41 POST /v1/index/documents 202 18ms\n2026-12-12T08:00:01.918000000Z 2026-12-02 11:03:16 INFO catalog-indexer 10.0.5.20 GET /v1/status/live 200 1ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

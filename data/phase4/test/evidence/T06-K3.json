@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/status/ready\", \"port\": 5000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 404"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-17T08:00:00.000000000Z 2026-12-02T08:12:40.301Z level=info msg=\"starting ledger-service\" version=0.14.3 java=21\n2026-12-17T08:00:00.137000000Z 2026-12-02T08:12:40.309Z level=info msg=\"profile active\" profile=prod\n2026-12-17T08:00:00.274000000Z 2026-12-02T08:12:41.077Z level=info msg=\"Tomcat initialized with port(s): 8080 (http)\"\n2026-12-17T08:00:00.411000000Z 2026-12-02T08:12:41.095Z level=info msg=\"Root WebApplicationContext: initialization completed in 712 ms\"\n2026-12-17T08:00:00.548000000Z 2026-12-02T08:12:41.410Z level=info msg=\"registered readiness route\" path=/status/ready method=GET\n2026-12-17T08:00:00.685000000Z 2026-12-02T08:12:41.412Z level=info msg=\"registered liveness route\" path=/status/live method=GET\n2026-12-17T08:00:00.822000000Z 2026-12-02T08:12:41.583Z level=info msg=\"HikariPool-1 - Start completed\" maxPoolSize=10\n2026-12-17T08:00:00.959000000Z 2026-12-02T08:12:41.611Z level=info msg=\"Tomcat started on port(s): 8080 (http) with context path ''\"\n2026-12-17T08:00:01.096000000Z 2026-12-02T08:12:41.624Z level=info msg=\"Started LedgerApplication in 1.402 seconds\"\n2026-12-17T08:00:01.233000000Z 2026-12-02T08:13:02.118Z level=info msg=\"GET /v1/ledger/accounts\" status=200 duration_ms=22\n2026-12-17T08:00:01.370000000Z 2026-12-02T08:13:05.240Z level=info msg=\"GET /status/ready\" status=404 duration_ms=1\n2026-12-17T08:00:01.507000000Z 2026-12-02T08:13:10.904Z level=info msg=\"POST /v1/ledger/entries\" status=201 duration_ms=41\n2026-12-17T08:00:01.644000000Z 2026-12-02T08:13:15.337Z level=info msg=\"GET /status/live\" status=200 duration_ms=1\n2026-12-17T08:00:01.781000000Z 2026-12-02T08:13:20.511Z level=info msg=\"GET /status/ready\" status=404 duration_ms=1\n2026-12-17T08:00:01.918000000Z 2026-12-02T08:13:25.672Z level=info msg=\"GET /v1/ledger/accounts/acc_201\" status=200 duration_ms=9\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-17T08:00:00.000000000Z 2026-12-02T08:12:40.301Z level=info msg=\"starting ledger-service\" version=0.14.3 java=21\n2026-12-17T08:00:00.137000000Z 2026-12-02T08:12:40.309Z level=info msg=\"profile active\" profile=prod\n2026-12-17T08:00:00.274000000Z 2026-12-02T08:12:41.077Z level=info msg=\"Tomcat initialized with port(s): 8080 (http)\"\n2026-12-17T08:00:00.411000000Z 2026-12-02T08:12:41.095Z level=info msg=\"Root WebApplicationContext: initialization completed in 712 ms\"\n2026-12-17T08:00:00.548000000Z 2026-12-02T08:12:41.410Z level=info msg=\"registered readiness route\" path=/status/ready method=GET\n2026-12-17T08:00:00.685000000Z 2026-12-02T08:12:41.412Z level=info msg=\"registered liveness route\" path=/status/live method=GET\n2026-12-17T08:00:00.822000000Z 2026-12-02T08:12:41.583Z level=info msg=\"HikariPool-1 - Start completed\" maxPoolSize=10\n2026-12-17T08:00:00.959000000Z 2026-12-02T08:12:41.611Z level=info msg=\"Tomcat started on port(s): 8080 (http) with context path ''\"\n2026-12-17T08:00:01.096000000Z 2026-12-02T08:12:41.624Z level=info msg=\"Started LedgerApplication in 1.402 seconds\"\n2026-12-17T08:00:01.233000000Z 2026-12-02T08:13:02.118Z level=info msg=\"GET /v1/ledger/accounts\" status=200 duration_ms=22\n2026-12-17T08:00:01.370000000Z 2026-12-02T08:13:05.240Z level=info msg=\"GET /status/ready\" status=404 duration_ms=1\n2026-12-17T08:00:01.507000000Z 2026-12-02T08:13:10.904Z level=info msg=\"POST /v1/ledger/entries\" status=201 duration_ms=41\n2026-12-17T08:00:01.644000000Z 2026-12-02T08:13:15.337Z level=info msg=\"GET /status/live\" status=200 duration_ms=1\n2026-12-17T08:00:01.781000000Z 2026-12-02T08:13:20.511Z level=info msg=\"GET /status/ready\" status=404 duration_ms=1\n2026-12-17T08:00:01.918000000Z 2026-12-02T08:13:25.672Z level=info msg=\"GET /v1/ledger/accounts/acc_201\" status=200 duration_ms=9\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

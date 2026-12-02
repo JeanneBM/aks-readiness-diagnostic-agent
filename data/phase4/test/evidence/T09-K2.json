@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/health/readiness\", \"port\": 8888, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: HTTP probe failed with statuscode: 503"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-16T08:00:00.000000000Z time=2026-12-02T09:30:15Z level=info msg=\"starting ledger-sync\" version=0.9.4 commit=a3f1c2d\n2026-12-16T08:00:00.137000000Z time=2026-12-02T09:30:15Z level=info msg=\"config loaded\" path=/etc/ledger-sync/app.toml\n2026-12-16T08:00:00.274000000Z time=2026-12-02T09:30:15Z level=info msg=\"metrics registry created\" namespace=ledgersync\n2026-12-16T08:00:00.411000000Z time=2026-12-02T09:30:15Z level=info msg=\"worker pool started\" workers=4\n2026-12-16T08:00:00.548000000Z time=2026-12-02T09:30:16Z level=info msg=\"http server listening\" addr=:9090\n2026-12-16T08:00:00.685000000Z time=2026-12-02T09:30:16Z level=info msg=\"ready state set\" ready=false\n2026-12-16T08:00:00.822000000Z time=2026-12-02T09:31:02Z level=info msg=\"request\" method=GET path=/livez status=200 duration=0.4ms\n2026-12-16T08:00:00.959000000Z time=2026-12-02T09:31:02Z level=info msg=\"request\" method=GET path=/readyz status=503 duration=0.6ms\n2026-12-16T08:00:01.096000000Z time=2026-12-02T09:31:12Z level=info msg=\"request\" method=GET path=/livez status=200 duration=0.3ms\n2026-12-16T08:00:01.233000000Z time=2026-12-02T09:31:12Z level=info msg=\"request\" method=GET path=/readyz status=503 duration=0.5ms\n2026-12-16T08:00:01.370000000Z time=2026-12-02T09:31:16Z level=info msg=\"batch committed\" batch=ls-20261202-0931 records=212 duration=88ms\n2026-12-16T08:00:01.507000000Z time=2026-12-02T09:31:22Z level=info msg=\"request\" method=GET path=/readyz status=503 duration=0.5ms\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-16T08:00:00.000000000Z time=2026-12-02T09:30:15Z level=info msg=\"starting ledger-sync\" version=0.9.4 commit=a3f1c2d\n2026-12-16T08:00:00.137000000Z time=2026-12-02T09:30:15Z level=info msg=\"config loaded\" path=/etc/ledger-sync/app.toml\n2026-12-16T08:00:00.274000000Z time=2026-12-02T09:30:15Z level=info msg=\"metrics registry created\" namespace=ledgersync\n2026-12-16T08:00:00.411000000Z time=2026-12-02T09:30:15Z level=info msg=\"worker pool started\" workers=4\n2026-12-16T08:00:00.548000000Z time=2026-12-02T09:30:16Z level=info msg=\"http server listening\" addr=:9090\n2026-12-16T08:00:00.685000000Z time=2026-12-02T09:30:16Z level=info msg=\"ready state set\" ready=false\n2026-12-16T08:00:00.822000000Z time=2026-12-02T09:31:02Z level=info msg=\"request\" method=GET path=/livez status=200 duration=0.4ms\n2026-12-16T08:00:00.959000000Z time=2026-12-02T09:31:02Z level=info msg=\"request\" method=GET path=/readyz status=503 duration=0.6ms\n2026-12-16T08:00:01.096000000Z time=2026-12-02T09:31:12Z level=info msg=\"request\" method=GET path=/livez status=200 duration=0.3ms\n2026-12-16T08:00:01.233000000Z time=2026-12-02T09:31:12Z level=info msg=\"request\" method=GET path=/readyz status=503 duration=0.5ms\n2026-12-16T08:00:01.370000000Z time=2026-12-02T09:31:16Z level=info msg=\"batch committed\" batch=ls-20261202-0931 records=212 duration=88ms\n2026-12-16T08:00:01.507000000Z time=2026-12-02T09:31:22Z level=info msg=\"request\" method=GET path=/readyz status=503 duration=0.5ms\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}

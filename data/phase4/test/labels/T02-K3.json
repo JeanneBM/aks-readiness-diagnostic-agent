@@ -1,0 +1,10 @@
+{
+  "cause": "insufficient_evidence",
+  "required_evidence_ids": [],
+  "split": "held-out",
+  "origin": "phase4-ai-preparer",
+  "framework": "Python 3.12, FastAPI 0.115 on uvicorn, asyncpg for PostgreSQL, redis-py asyncio;",
+  "scenario": "K3",
+  "cohort": "control",
+  "injected_fault": "K3"
+}

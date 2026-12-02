@@ -1,0 +1,133 @@
+{
+  "author": "T06",
+  "requested_model": "haiku",
+  "session_id": "747eeabd-33b9-4513-b8fd-31c151283a00",
+  "card_sha256": "39646095274bc175498cddde034ee009e2aff6b7fc6a39ffd288787bca262fd7",
+  "started_at": "2026-12-02T11:51:13.635049+00:00",
+  "attempts": [
+    {
+      "attempt": 0,
+      "actual_model": "claude-haiku-5-5",
+      "tool_calls": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1554,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 7303,
+        "output_tokens_details": {
+          "thinking_tokens": 2481
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1554,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 7303,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1554,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1554
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 7303,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 1554,
+          "webSearchRequests": 0,
+          "costUSD": 0.0039625,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2481,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 1554,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "estimated_cost_usd_cumulative": 0.0039625,
+      "validation_error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "attempt": 1,
+      "actual_model": "claude-haiku-5-5",
+      "tool_calls": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7375,
+        "cache_read_input_tokens": 1554,
+        "output_tokens": 5220,
+        "output_tokens_details": {
+          "thinking_tokens": 645
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7375,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 5220,
+            "cache_read_input_tokens": 1554,
+            "cache_creation_input_tokens": 7375,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 7375
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 4,
+          "outputTokens": 12523,
+          "thinkingTokens": 3126,
+          "cacheReadInputTokens": 1554,
+          "cacheCreationInputTokens": 8929,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 8929,
+          "webSearchRequests": 0,
+          "costUSD": 0.00806324,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "estimated_cost_usd_cumulative": 0.00806324,
+      "validation_error": null
+    }
+  ],
+  "status": "VALIDATED",
+  "validation_retries": 1,
+  "finished_at": "2026-12-02T11:52:01.365062+00:00",
+  "seconds": 47.735,
+  "tool_calls": 0,
+  "spec_sha256": "58ec6c50ab29679a89265df877b5794efed9a083549112ee546c884de4d42443"
+}

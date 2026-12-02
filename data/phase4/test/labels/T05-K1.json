@@ -1,0 +1,10 @@
+{
+  "cause": "insufficient_evidence",
+  "required_evidence_ids": [],
+  "split": "held-out",
+  "origin": "phase4-ai-preparer",
+  "framework": "Java 21, Spring Boot 3.3, Tomcat, Logback",
+  "scenario": "K1",
+  "cohort": "control",
+  "injected_fault": "K1"
+}

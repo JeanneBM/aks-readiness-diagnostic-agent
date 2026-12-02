@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "selected-pod/selected-container",
+  "observations": [
+    {
+      "id": "status",
+      "kind": "pod_status",
+      "source": "pod/status",
+      "text": "Ready=False"
+    },
+    {
+      "id": "probe",
+      "kind": "probe_config",
+      "source": "pod/spec/readinessProbe",
+      "text": "{\"path\": \"/status/ready\", \"port\": 5000, \"scheme\": \"HTTP\"}"
+    },
+    {
+      "id": "events",
+      "kind": "probe_result",
+      "source": "pod/events/time-ordered",
+      "text": "Readiness probe failed: Get \"http://10.244.0.40:5000/status/ready\": dial tcp 10.244.0.40:5000: connect: connection refused"
+    },
+    {
+      "id": "logs",
+      "kind": "app_log",
+      "source": "container/logs/recent-10m",
+      "text": "2026-12-13T08:00:00.000000000Z 2026-12-02T09:41:12.004Z level=info msg=\"config loaded\" service=orders-api env=prod log_level=INFO\n2026-12-13T08:00:00.137000000Z 2026-12-02T09:41:12.011Z level=info msg=\"connecting to database\" host=orders-db.internal db=orders\n2026-12-13T08:00:00.274000000Z 2026-12-02T09:41:12.089Z level=info msg=\"database pool ready\" size=10 timeout_ms=3000\n2026-12-13T08:00:00.411000000Z 2026-12-02T09:41:12.091Z level=info msg=\"loading routes\" module=orders\n2026-12-13T08:00:00.548000000Z 2026-12-02T09:41:12.097Z level=info msg=\"loading routes\" module=customers\n2026-12-13T08:00:00.685000000Z 2026-12-02T09:41:12.102Z level=info msg=\"migrations up to date\" version=0142\n2026-12-13T08:00:00.822000000Z INFO:     Started server process [1]\n2026-12-13T08:00:00.959000000Z INFO:     Waiting for application startup.\n2026-12-13T08:00:01.096000000Z 2026-12-02T09:41:12.318Z level=info msg=\"application startup complete\" version=3.8.1 build=a41f9c2\n2026-12-13T08:00:01.233000000Z INFO:     Application startup complete.\n2026-12-13T08:00:01.370000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-13T08:00:01.507000000Z INFO:     10.42.0.17:51234 - \"GET /v1/orders?limit=20 HTTP/1.1\" 200 OK\n2026-12-13T08:00:01.644000000Z 2026-12-02T09:41:19.406Z level=debug msg=\"query finished\" name=orders.list rows=20 duration_ms=14\n2026-12-13T08:00:01.781000000Z INFO:     10.42.0.21:33880 - \"GET /v1/customers/8812 HTTP/1.1\" 200 OK\n2026-12-13T08:00:01.918000000Z INFO:     10.42.0.17:51240 - \"POST /v1/orders HTTP/1.1\" 201 Created\n2026-12-13T08:00:02.055000000Z 2026-12-02T09:41:24.771Z level=info msg=\"order created\" order_id=ord_7f31ac customer_id=8812 total_cents=4590\n2026-12-13T08:00:02.192000000Z INFO:     10.42.0.21:33890 - \"GET /v1/orders/ord_7f31ac HTTP/1.1\" 200 OK\n2026-12-13T08:00:02.329000000Z 2026-12-02T09:41:30.002Z level=info msg=\"metrics flushed\" series=214 interval_s=30\n"
+    },
+    {
+      "id": "startup",
+      "kind": "app_log",
+      "source": "container/logs/available-prefix",
+      "text": "2026-12-13T08:00:00.000000000Z 2026-12-02T09:41:12.004Z level=info msg=\"config loaded\" service=orders-api env=prod log_level=INFO\n2026-12-13T08:00:00.137000000Z 2026-12-02T09:41:12.011Z level=info msg=\"connecting to database\" host=orders-db.internal db=orders\n2026-12-13T08:00:00.274000000Z 2026-12-02T09:41:12.089Z level=info msg=\"database pool ready\" size=10 timeout_ms=3000\n2026-12-13T08:00:00.411000000Z 2026-12-02T09:41:12.091Z level=info msg=\"loading routes\" module=orders\n2026-12-13T08:00:00.548000000Z 2026-12-02T09:41:12.097Z level=info msg=\"loading routes\" module=customers\n2026-12-13T08:00:00.685000000Z 2026-12-02T09:41:12.102Z level=info msg=\"migrations up to date\" version=0142\n2026-12-13T08:00:00.822000000Z INFO:     Started server process [1]\n2026-12-13T08:00:00.959000000Z INFO:     Waiting for application startup.\n2026-12-13T08:00:01.096000000Z 2026-12-02T09:41:12.318Z level=info msg=\"application startup complete\" version=3.8.1 build=a41f9c2\n2026-12-13T08:00:01.233000000Z INFO:     Application startup complete.\n2026-12-13T08:00:01.370000000Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)\n2026-12-13T08:00:01.507000000Z INFO:     10.42.0.17:51234 - \"GET /v1/orders?limit=20 HTTP/1.1\" 200 OK\n2026-12-13T08:00:01.644000000Z 2026-12-02T09:41:19.406Z level=debug msg=\"query finished\" name=orders.list rows=20 duration_ms=14\n2026-12-13T08:00:01.781000000Z INFO:     10.42.0.21:33880 - \"GET /v1/customers/8812 HTTP/1.1\" 200 OK\n2026-12-13T08:00:01.918000000Z INFO:     10.42.0.17:51240 - \"POST /v1/orders HTTP/1.1\" 201 Created\n2026-12-13T08:00:02.055000000Z 2026-12-02T09:41:24.771Z level=info msg=\"order created\" order_id=ord_7f31ac customer_id=8812 total_cents=4590\n2026-12-13T08:00:02.192000000Z INFO:     10.42.0.21:33890 - \"GET /v1/orders/ord_7f31ac HTTP/1.1\" 200 OK\n2026-12-13T08:00:02.329000000Z 2026-12-02T09:41:30.002Z level=info msg=\"metrics flushed\" series=214 interval_s=30\n"
+    },
+    {
+      "id": "snapshot-limit",
+      "kind": "limitation",
+      "source": "collector",
+      "text": "Sequential reads are not atomic. Logs may be stale or rotated; the prefix is the beginning of available current-container logs, not guaranteed original startup."
+    }
+  ]
+}
