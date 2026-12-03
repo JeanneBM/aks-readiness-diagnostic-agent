@@ -8,6 +8,7 @@ from urllib.error import HTTPError
 from readiness_agent.remediation.agent import Policy, PolicyViolation, ScriptedDriver, investigate
 from readiness_agent.remediation.kube import KubeBackend
 from readiness_agent.remediation.model import AzureDriver
+from tools import run_remediation_lab as lab
 
 
 def policy():
@@ -158,6 +159,41 @@ class BoundedAgentTests(unittest.TestCase):
                 raise RuntimeError("credential-should-not-be-published")
         result = investigate(Backend(), ErrorDriver(), policy())
         self.assertNotIn("credential-should-not-be-published", json.dumps(result))
+
+
+class LabFaultTests(unittest.TestCase):
+    def test_escalation_waits_for_old_pods_and_business_failure(self):
+        backend = unittest.mock.Mock()
+        backend.verify.side_effect = [
+            {"healthy": False, "business": {"status": 200, "value": 42}},
+            {"healthy": True, "business": {"status": 200, "value": 42}},
+            {"healthy": False, "business": {"status": 503, "value": None}},
+        ]
+        retired = False
+        def kube(*args):
+            nonlocal retired
+            if args[:2] == ("wait", "--for=delete"):
+                self.assertIn("pod/old-inventory", args)
+                retired = True
+        def verify(**kwargs):
+            self.assertTrue(retired, "Old healthy Pods must be gone before checking the fault")
+            return backend.verify(**kwargs)
+        observer = unittest.mock.Mock(verify=verify)
+        with patch.object(lab, "get", return_value={"items": [{"metadata": {"name": "old-inventory"}}]}), \
+             patch.object(lab, "kube", side_effect=kube), patch.object(lab.time, "sleep"):
+            lab.inject_schema_failure(observer)
+        self.assertEqual(backend.verify.call_count, 3)
+
+    def test_failed_rollout_cleanup_stops_before_business_check(self):
+        backend = unittest.mock.Mock()
+        def kube(*args):
+            if args[:2] == ("wait", "--for=delete"):
+                raise RuntimeError("Old inventory Pod did not terminate")
+        with patch.object(lab, "get", return_value={"items": [{"metadata": {"name": "old-inventory"}}]}), \
+             patch.object(lab, "kube", side_effect=kube):
+            with self.assertRaises(RuntimeError):
+                lab.inject_schema_failure(backend)
+        backend.verify.assert_not_called()
 
 
 class AdapterBoundaryTests(unittest.TestCase):
