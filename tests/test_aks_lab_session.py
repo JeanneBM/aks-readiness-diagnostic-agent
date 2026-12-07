@@ -1,0 +1,176 @@
+"""Budget and cleanup contracts; fake cloud commands never create Azure resources."""
+import argparse
+import base64
+from contextlib import contextmanager
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from tools import run_aks_lab_session as lab
+from readiness_agent.remediation.agent import PolicyViolation
+
+
+def rates():
+    def row(product, meter, price, unit):
+        return {"productName": product, "meterName": meter, "retailPrice": price,
+                "unitOfMeasure": unit, "currencyCode": "EUR"}
+    return ([row("Virtual Machines Dasv4 Series", "D4as v4", 0.1896, "1 Hour")],
+            [row("Container Registry", "Basic Registry Unit", 0.1519, "1/Day"),
+             row("Container Registry", "Task vCPU Duration", 0.0001, "1 Second")])
+
+
+class SessionTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.args = argparse.Namespace(output=str(self.root / "evidence"), allow_model_calls=False,
+                                       model_account=None, model_deployment=None, client_ip="8.8.8.8")
+        self.plan = lab.quote(*rates())
+        self.session = lab.Session(self.args, self.plan)
+
+    def test_quote_has_margin_and_rejects_missing_or_ambiguous_prices(self):
+        self.assertAlmostEqual(self.plan["estimated_total"], 0.8997)
+        self.assertFalse(self.plan["hard_billing_cap"])
+        lab.admit(self.plan, 1)
+        with self.assertRaises(PolicyViolation):
+            lab.admit(self.plan, 0.9)
+        with self.assertRaises(PolicyViolation):
+            lab.quote([], rates()[1])
+        vm, acr = rates()
+        vm[0]["retailPrice"] = -1
+        with self.assertRaises(PolicyViolation):
+            lab.quote(vm, acr)
+
+    def test_default_is_a_plan_with_no_azure_or_session_execution(self):
+        with patch.object(lab, "prices", side_effect=rates()), patch.object(lab.Session, "run") as run:
+            self.assertEqual(lab.main([]), 0)
+        run.assert_not_called()
+
+    def test_over_budget_stops_even_with_execute(self):
+        with patch.object(lab, "prices", side_effect=rates()), patch.object(lab.Session, "run") as run:
+            self.assertEqual(lab.main(["--execute", "--budget-eur", "0.5"]), 2)
+        run.assert_not_called()
+
+    def test_cleanup_refuses_a_resource_group_without_our_ownership_tag(self):
+        self.session.created = True
+        calls = []
+        def az(label, *args, **kwargs):
+            calls.append(args)
+            return "true" if args[1] == "exists" else json.dumps({"readiness-lab-run": "another-run"})
+        with patch.object(self.session, "az", side_effect=az):
+            self.session.cleanup()
+        self.assertEqual(self.session.state["cleanup"], "UNCONFIRMED")
+        self.assertFalse(any(c[:2] == ("group", "delete") for c in calls))
+
+    def test_cleanup_works_after_the_work_deadline_and_verifies_both_groups(self):
+        self.session.created = True
+        self.session.deadline = 0
+        calls = []
+        exists = iter(["true", "false", "false"])
+        def az(label, *args, **kwargs):
+            self.assertTrue(kwargs["cleanup"])
+            calls.append(args)
+            if args[1] == "exists":
+                return next(exists)
+            if args[1] == "show":
+                return json.dumps({"readiness-lab-run": self.session.run_id})
+            return ""
+        with patch.object(self.session, "az", side_effect=az):
+            self.session.cleanup()
+        self.assertEqual(self.session.state["cleanup"], "VERIFIED_DELETED")
+        deletes = [c for c in calls if c[:2] == ("group", "delete")]
+        self.assertEqual(len(deletes), 1)
+        self.assertIn(self.session.group, deletes[0])
+        self.assertTrue(any(self.session.node_group in c for c in calls))
+
+    def test_preflight_failure_preserves_cause_and_restores_model_environment(self):
+        def fail():
+            self.session.task = "model resource lookup"
+            os.environ["READINESS_API_KEY"] = "temporary-do-not-publish"
+            raise PolicyViolation("No matching deployment")
+        with patch.dict(os.environ, {"READINESS_API_KEY": "previous-do-not-publish"}), \
+             patch.object(self.session, "preflight", side_effect=fail), patch.object(self.session, "provision") as provision:
+            self.assertEqual(self.session.run(), 2)
+            self.assertEqual(os.environ["READINESS_API_KEY"], "previous-do-not-publish")
+        provision.assert_not_called()
+        text = (self.session.output / "session.json").read_text()
+        self.assertNotIn("do-not-publish", text)
+        saved = json.loads(text)
+        self.assertEqual(saved["failed_task"], "model resource lookup")
+        self.assertEqual(saved["cleanup"], "NOT_NEEDED")
+
+    def test_provision_is_fixed_to_one_node_free_tier_and_digest_pinned_image(self):
+        self.session.output.mkdir()
+        self.session.operator_config = self.root / "operator.json"
+        calls = []
+        def az(label, *args, **kwargs):
+            calls.append(args)
+            return "sha256:" + "a" * 64 if label == "image digest" else ""
+        with patch.object(self.session, "az", side_effect=az), patch.object(self.session, "kube") as kube:
+            self.session.provision()
+        create = next(c for c in calls if c[:2] == ("aks", "create"))
+        self.assertEqual(create[create.index("--tier") + 1], "free")
+        self.assertEqual(create[create.index("--node-count") + 1], "1")
+        self.assertIn("--api-server-authorized-ip-ranges", create)
+        resources = json.loads(kube.call_args.kwargs["data"])
+        deployments = [i for i in resources["items"] if i["kind"] == "Deployment"]
+        self.assertTrue(all("@sha256:" in i["spec"]["template"]["spec"]["containers"][0]["image"] for i in deployments))
+
+    def test_three_scenarios_preserve_expected_results_with_fake_cluster(self):
+        s = self.session
+        s.output.mkdir()
+        s.credentials = self.root
+        s.operator_config = self.root / "operator.json"
+        state = {"pod": "old", "selector_bad": False, "schema_bad": False}
+        cluster = {"server": "https://lab.example.azmk8s.io", "certificate-authority-data": base64.b64encode(b"test CA").decode()}
+        def kube(*args, **kwargs):
+            if args[:2] == ("config", "view"):
+                return json.dumps({"clusters": [{"cluster": cluster}]})
+            if args[:2] == ("create", "token"):
+                return "fake-short-lived-token"
+            if args[:2] == ("delete", "pod"):
+                state["pod"] = "replacement"
+            if args[:2] == ("patch", "service"):
+                state["selector_bad"] = True
+            if args[:2] == ("set", "env"):
+                state["schema_bad"] = True
+            return ""
+        def get(kind, *args):
+            if kind == "pods":
+                return {"items": [{"metadata": {"name": state["pod"], "uid": state["pod"]}}]}
+            return {"spec": {"schema_bad": state["schema_bad"], "selector_bad": state["selector_bad"]}}
+        class Backend:
+            rbac = {"patch service/inventory": "yes", "get secrets": "no"}
+            def __init__(self, *args, **kwargs):
+                pass
+            def observe(self, name):
+                if name == "dependency_service":
+                    return {"uid": "service", "resource_version": "10", "run_id": s.run_id,
+                            "selector": {"app": "inventory-old" if state["selector_bad"] else "inventory", "lab-run": s.run_id},
+                            "ready_endpoints": 0 if state["selector_bad"] else 1}
+                return {"pods": [{"ready": True, "labels": {"app": "inventory", "lab-run": s.run_id}, "logs": "lab"}]}
+            def verify(self, *, wait):
+                healthy = not (state["selector_bad"] or state["schema_bad"])
+                return {"healthy": healthy, "business": {"status": 200 if healthy else 503, "value": 42 if healthy else None}}
+            def apply_patch(self, patch):
+                self.assert_patch = patch
+                state["selector_bad"] = False
+        @contextmanager
+        def tunnel():
+            yield "http://127.0.0.1:8080/work"
+        with patch.object(s, "kube", side_effect=kube), patch.object(s, "get", side_effect=get), \
+             patch.object(s, "tunnel", side_effect=tunnel), patch.object(lab, "AksLabBackend", Backend):
+            s.scenarios()
+        self.assertEqual(s.state["status"], "PASS")
+        self.assertEqual(s.state["model_requests"], 0)
+        self.assertFalse(s.state["model_validated"])
+        self.assertEqual(json.loads((s.output / "repair.json").read_text())["writes"], 1)
+        self.assertEqual(json.loads((s.output / "escalation.json").read_text())["write_attempts"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
