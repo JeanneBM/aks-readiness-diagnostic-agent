@@ -1,18 +1,19 @@
-# Isolated AKS lab: first operator-reported live pass
+# Isolated AKS lab: first live pass with reviewed evidence
 
 The [first Azure-model trial on kind](../eval/2026-12-07-remediation-azure/REPORT.md)
 passed. This adapter provides the same single-repair path for an existing,
-dedicated AKS lab. The [first operator-reported AKS session](../eval/2026-12-07-remediation-aks/REPORT.md)
-passed on 7 December 2026; detailed trace review/publication remains open.
+dedicated AKS lab. The [first AKS session](../eval/2026-12-07-remediation-aks/REPORT.md)
+passed on 7 December 2026. Recorded decisions, policy results and business checks
+have been reviewed and published; the agreed functional demonstration is complete.
 The adapter itself does not create an
 Azure cluster, grant Azure permissions, upload credentials, or run on a schedule.
 The original kind CLI and its fixed-context restrictions remain unchanged.
 
 For a new temporary cluster, the optional [single-session bootstrap](aks-session.md)
 prepares a retail estimate, provisions its own lab, runs all three scenarios and
-checks cleanup. It is plan-only by default. The operator reported `PASS` and
-`VERIFIED_DELETED` for its first successful live AKS session; see the linked
-report for evidence provenance and limits.
+checks cleanup. It is plan-only by default. Its first successful live AKS session recorded `PASS` and
+`VERIFIED_DELETED`; see the linked report and reviewed artifacts for provenance
+and limits. No additional paid run is planned.
 
 ## Connection and permission boundary
 
@@ -153,7 +154,9 @@ output directory after checking for any previous write outcome.
 
 The stage is complete only after a report preserves actual AKS outputs for all
 three scenarios, policy results, mutation counts and business checks. Current
-offline tests are not live evidence. Record the selected Azure resource, source
+offline tests are not live evidence. The [7 December report](../eval/2026-12-07-remediation-aks/REPORT.md)
+now preserves those scenario outputs and the review; no additional run is needed
+for the agreed functional scope. Record the selected Azure resource, source
 commit, deployment/model identity, durations and provider usage in that report.
 
 The operator stops the port-forward and deletes only the namespace whose

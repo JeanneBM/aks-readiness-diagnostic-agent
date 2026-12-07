@@ -27,12 +27,12 @@ The executor enforces permitted targets, actions and prerequisites; the model's 
 | Bounded collection, recording, replay and diagnostic checks | Implemented; tested on kind |
 | Classifier studies | Complete: A3+ 56/60 versus guarded cascade 55/60; no practical advantage |
 | Investigation loop, bounded repair executor and business verification | [Scripted integration](../eval/2026-12-02-remediation-kind/REPORT.md) and [the first live Azure trial](../eval/2026-12-07-remediation-azure/REPORT.md) passed on kind |
-| Isolated AKS adapter, connection/RBAC preflight and operator runbook | Implemented; [operator-reported live session passed](../eval/2026-12-07-remediation-aks/REPORT.md) |
-| End-to-end AKS repair and human-escalation demonstration | Operator-reported `PASS` on 7 December: six GPT-4.1 requests and verified resource deletion; detailed trace review/publication remains open |
+| Isolated AKS adapter, connection/RBAC preflight and operator runbook | Implemented; [live session passed with reviewed evidence](../eval/2026-12-07-remediation-aks/REPORT.md) |
+| End-to-end AKS repair and human-escalation demonstration | Complete in the designed lab on 7 December: native recovery, one approved repair, model-chosen escalation, six GPT-4.1 requests and verified deletion; recorded evidence reviewed and published |
 
 [Detailed status](status.md) · [Phase-4 evidence](../eval/2026-12-02-phase4/REPORT.md)
 
-**The diagnostic CLI is read-only.** The original remediation CLI remains kind-only; the separate explicit AKS lab adapter has one operator-reported live pass. Classifier results do not establish repair capability.
+**The diagnostic CLI is read-only.** The original remediation CLI remains kind-only; the separate explicit AKS lab adapter has one live pass with reviewed incident evidence. Classifier results do not establish repair capability.
 
 ## Original broader evaluation target
 
@@ -40,8 +40,8 @@ The executor enforces permitted targets, actions and prerequisites; the model's 
 2. Predeclared AKS scenarios demonstrate native recovery, successful agent repair and human escalation.
 3. Compare against Kubernetes automation plus scripted repairs under the same permissions/budgets; report recovery, wrong actions, escalation quality, time and cost.
 
-Close with **GO / NO-GO / INCONCLUSIVE**. A negative outcome is valid; this demonstration does not establish production readiness.
+The broader evaluation would close with **GO / NO-GO / INCONCLUSIVE**; it has not been performed. The functional demonstration below does not establish production readiness.
 
-**Delivered functional scope:** native recovery, one verified selector-restoration repair and one schema-error escalation. The Azure-driven kind path passed, and the same catalog has an [operator-reported pass on AKS](../eval/2026-12-07-remediation-aks/REPORT.md). Detailed AKS artifacts still need review and publication to complete the report. No additional paid run is planned for that closeout.
+**Delivered functional scope: complete.** Native recovery, one verified selector-restoration repair and one schema-error escalation passed on kind and [on AKS](../eval/2026-12-07-remediation-aks/REPORT.md). Detailed AKS artifacts have been reviewed privately; derived model-decision, policy, mutation-count and business-check summaries are published. Raw logs, cloud identifiers and workload configuration are not published. The AKS session reports verified resource deletion. No additional paid run is planned.
 
 The broader matched comparison of remediation time, cost and operator benefit was not performed. It is an optional future study, not a claim established by this functional demonstration. Completed classifier studies remain closed; their negative verdicts are unchanged.
