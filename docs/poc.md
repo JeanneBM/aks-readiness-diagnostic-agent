@@ -1,6 +1,6 @@
 # PoC brief: AKS remediation with human escalation
 
-Updated 2 December 2026. Historical studies remain unchanged.
+Updated 7 December 2026. Historical studies remain unchanged.
 
 ## Goal and hypothesis
 
@@ -26,12 +26,13 @@ The executor enforces permitted targets, actions and prerequisites; the model's 
 | --- | --- |
 | Bounded collection, recording, replay and diagnostic checks | Implemented; tested on kind |
 | Classifier studies | Complete: A3+ 56/60 versus guarded cascade 55/60; no practical advantage |
-| Investigation loop, bounded repair executor and business verification | [Three scripted cases passed on real kind](../eval/2026-12-02-remediation-kind/REPORT.md); Azure decisions remain unvalidated |
+| Investigation loop, bounded repair executor and business verification | [Scripted integration](../eval/2026-12-02-remediation-kind/REPORT.md) and [the first live Azure trial](../eval/2026-12-07-remediation-azure/REPORT.md) passed on kind |
+| Isolated AKS adapter, connection/RBAC preflight and operator runbook | [Prepared and tested offline](aks-remediation-lab.md); no live AKS run |
 | End-to-end AKS repair and human-escalation demonstration | Not validated |
 
 [Detailed status](status.md) · [Phase-4 evidence](../eval/2026-12-02-phase4/REPORT.md)
 
-**The diagnostic CLI is read-only.** The separate remediation module is kind-only; classifier results do not establish its repair capability.
+**The diagnostic CLI is read-only.** The original remediation CLI remains kind-only; a separate explicit AKS lab adapter is prepared but not live-validated. Classifier results do not establish repair capability.
 
 ## Definition of done
 
@@ -41,4 +42,4 @@ The executor enforces permitted targets, actions and prerequisites; the model's 
 
 Close with **GO / NO-GO / INCONCLUSIVE**. A negative outcome is valid; this demonstration does not establish production readiness.
 
-**Current implementation target:** native recovery, one verified selector-restoration repair and one schema-error escalation ([run and evidence](remediation.md)). Validate the Azure-driven path before expanding the repair catalog. Completed classifier studies remain closed.
+**Current implementation target:** native recovery, one verified selector-restoration repair and one schema-error escalation ([run and evidence](remediation.md)). The Azure-driven kind path has passed; next validate the same repair catalog in an isolated AKS lab. Completed classifier studies remain closed.
