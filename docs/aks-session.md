@@ -87,16 +87,23 @@ power loss, forced termination or loss of Azure access cannot guarantee it.
 1. Preflight pins the current subscription, checks tools, providers, SKU
    restrictions and both regional and DASv4 vCPU quotas. Both proposed resource
    group names must be absent. Model metadata/key validation is read-only.
-   The SKU lookup is limited to VM resources and has a separate 180-second
+   The SKU lookup is limited to VM resources and has a separate 600-second
    read timeout; this preflight time does not consume the paid work window.
+   A successful operator lookup took 162.662 seconds, too close to the previous
+   180-second limit. A timeout still stops before creating any lab resources.
    Quota counters can be JSON integers or decimal strings. Missing, malformed
    or ambiguous required counters stop preflight rather than assume capacity.
 2. The tool creates a uniquely named, ownership-tagged resource group and a
    Basic ACR with admin credentials disabled. It builds the existing lab app
    with a server-side build timeout and captures its immutable image digest.
+   Quick builds use the service's default CPU allocation; the estimate reserves
+   two CPUs. The task-create-only `--cpu` option is not passed to `az acr build`.
 3. It creates a one-node `Standard_D4as_v4` **Free-tier, base-SKU** AKS development
    cluster: managed 32 GiB OS disk, Azure CNI Overlay, Standard outbound load
-   balancer, disabled SSH and one authorized client IP. No monitoring add-on,
+   balancer, no operator SSH key and one authorized client IP. The tool uses
+   `--no-ssh-key` and omits the `--ssh-access` option unsupported by the operator's
+   Azure CLI 2.91. It does not claim that the node SSH service is disabled.
+   No monitoring add-on,
    separate user pool, autoscaler or application LoadBalancer is requested.
    The one-node choice follows the development quickstart; if Azure rejects
    this configuration, the session fails and cleans up instead of adding nodes.
