@@ -87,6 +87,8 @@ power loss, forced termination or loss of Azure access cannot guarantee it.
 1. Preflight pins the current subscription, checks tools, providers, SKU
    restrictions and both regional and DASv4 vCPU quotas. Both proposed resource
    group names must be absent. Model metadata/key validation is read-only.
+   The SKU lookup is limited to VM resources and has a separate 180-second
+   read timeout; this preflight time does not consume the paid work window.
 2. The tool creates a uniquely named, ownership-tagged resource group and a
    Basic ACR with admin credentials disabled. It builds the existing lab app
    with a server-side build timeout and captures its immutable image digest.

@@ -150,7 +150,10 @@ class Session:
         for provider in ("Microsoft.Compute", "Microsoft.Network", "Microsoft.ContainerService", "Microsoft.ContainerRegistry"):
             status = self.az("provider registration check", "provider", "show", "-n", provider, "--query", "registrationState", "-o", "tsv")
             require(status == "Registered", f"Register {provider} before executing; no resources created")
-        sizes = json.loads(self.az("VM availability", "vm", "list-skus", "--location", REGION, "--size", VM, "--all", "-o", "json"))
+        print("Checking VM availability (read-only, up to 180 seconds)", flush=True)
+        sizes = json.loads(self.az("VM availability", "vm", "list-skus", "--location", REGION, "--size", VM,
+                                  "--resource-type", "virtualMachines", "--all", "--query",
+                                  f"[?name=='{VM}'].{{name:name,restrictions:restrictions}}", "-o", "json", timeout=180))
         require(any(s["name"] == VM and not s["restrictions"] for s in sizes), "Selected VM is restricted")
         limits = json.loads(self.az("VM quotas", "vm", "list-usage", "--location", REGION, "-o", "json"))
         for family in ("cores", "standarddasv4family"):
