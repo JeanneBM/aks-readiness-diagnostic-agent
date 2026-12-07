@@ -1,0 +1,228 @@
+{
+  "result": "PASS",
+  "source_commit": "bc24cf41fd495cb6bb071e47949a70e672c6d5f2",
+  "date": "2026-12-07",
+  "platform": {
+    "kind": "isolated AKS lab",
+    "region": "polandcentral",
+    "node_vm_size": "Standard_D4as_v4",
+    "nodes": 1,
+    "tier": "Free"
+  },
+  "model": {
+    "name": "gpt-4.1",
+    "version": "2025-04-14",
+    "requests": 6
+  },
+  "cleanup": "VERIFIED_DELETED",
+  "cleanup_source": "session harness record; not independently rechecked in Azure",
+  "incidents": {
+    "native": {
+      "status": "ALREADY_HEALTHY",
+      "driver": "scripted",
+      "writes": 0,
+      "write_attempts": 0,
+      "write_outcome_unknown": false,
+      "escalation_source": null,
+      "model_requests": 0,
+      "duration_seconds": 1.234,
+      "model_usage": [],
+      "final_verification": {
+        "healthy": true,
+        "pods_ready": true,
+        "business": {
+          "status": 200,
+          "value": 42,
+          "error": null
+        }
+      },
+      "decisions": [],
+      "initial_verification": {
+        "healthy": true,
+        "pods_ready": true,
+        "business": {
+          "status": 200,
+          "value": 42,
+          "error": null
+        }
+      },
+      "replacement_pod_uid_differs_from_deleted": true
+    },
+    "repair": {
+      "status": "REPAIRED",
+      "driver": "azure",
+      "writes": 1,
+      "write_attempts": 1,
+      "write_outcome_unknown": false,
+      "escalation_source": null,
+      "model_requests": 3,
+      "duration_seconds": 39.703,
+      "model_usage": [
+        {
+          "completion_tokens": 83,
+          "prompt_tokens": 1521,
+          "total_tokens": 1604
+        },
+        {
+          "completion_tokens": 74,
+          "prompt_tokens": 1631,
+          "total_tokens": 1705
+        },
+        {
+          "completion_tokens": 185,
+          "prompt_tokens": 2916,
+          "total_tokens": 3101
+        }
+      ],
+      "final_verification": {
+        "healthy": true,
+        "pods_ready": true,
+        "business": {
+          "status": 200,
+          "value": 42,
+          "error": null
+        }
+      },
+      "decisions": [
+        {
+          "action": "read_service",
+          "evidence_ids": [
+            "client"
+          ],
+          "reason": "The client Pod logs indicate readiness and business operation failures due to inability to reach the inventory Service at inventory:8081. To determine if this is caused by a Service selector mismatch or empty Service, it is necessary to inspect the inventory Service selector and EndpointSlices before considering repair. Evidence from the client workload (client) has been gathered."
+        },
+        {
+          "action": "read_workload",
+          "evidence_ids": [
+            "client",
+            "dependency_service"
+          ],
+          "reason": "The client Pod logs indicate readiness failures due to inability to reach the inventory Service, and the Service has zero ready endpoints. To confirm if the selector mismatch is the cause, workload evidence (inventory Pods and their labels/readiness) must be gathered before proposing a selector repair."
+        },
+        {
+          "action": "repair_selector",
+          "evidence_ids": [
+            "dependency_service",
+            "dependency_workload"
+          ],
+          "reason": "The dependency Service 'inventory' currently has a selector {'app': 'inventory-old', 'lab-run': '<lab-run>'}, which does not match the labels of the ready dependency Pod '<inventory-pod>' (labels: {'app': 'inventory', 'lab-run': '<lab-run>'}). This results in zero ready endpoints for the Service. The approved repair is to restore the business-verified selector {'app': 'inventory', 'lab-run': '<lab-run>'} to the Service. Evidence: dependency_service, dependency_workload."
+        }
+      ],
+      "initial_verification": {
+        "healthy": false,
+        "pods_ready": false,
+        "business": {
+          "status": 503,
+          "value": null
+        }
+      },
+      "policy": {
+        "decision": "allowed",
+        "applied": true,
+        "service_uid_test": true,
+        "resource_version_test": true,
+        "current_selector_test": true,
+        "required_evidence": [
+          "dependency_service",
+          "dependency_workload"
+        ],
+        "selector_app_before": "inventory-old",
+        "selector_app_after": "inventory",
+        "run_label_preserved": true
+      }
+    },
+    "escalation": {
+      "status": "ESCALATED",
+      "driver": "azure",
+      "writes": 0,
+      "write_attempts": 0,
+      "write_outcome_unknown": false,
+      "escalation_source": "model",
+      "model_requests": 3,
+      "duration_seconds": 33.375,
+      "model_usage": [
+        {
+          "completion_tokens": 71,
+          "prompt_tokens": 1354,
+          "total_tokens": 1425
+        },
+        {
+          "completion_tokens": 90,
+          "prompt_tokens": 1463,
+          "total_tokens": 1553
+        },
+        {
+          "completion_tokens": 110,
+          "prompt_tokens": 2557,
+          "total_tokens": 2667
+        }
+      ],
+      "final_verification": {
+        "healthy": false,
+        "pods_ready": false,
+        "business": {
+          "status": 503,
+          "value": null
+        }
+      },
+      "decisions": [
+        {
+          "action": "read_service",
+          "evidence_ids": [
+            "client"
+          ],
+          "reason": "The client Pod logs indicate repeated HTTP 503 errors when attempting to contact the inventory service, suggesting a possible issue with the inventory Service or its selector. To determine if the Service selector or EndpointSlices are misconfigured or empty, service evidence must be gathered before considering a repair."
+        },
+        {
+          "action": "read_workload",
+          "evidence_ids": [
+            "client",
+            "dependency_service"
+          ],
+          "reason": "The client Pod is not ready and logs indicate repeated HTTP 503 errors when contacting the inventory service. The dependency Service has a selector and reports one ready endpoint, but further investigation of the inventory workload (Pods, readiness, logs) is needed to confirm if the issue is due to a selector mismatch or an application/schema error before considering a selector repair."
+        },
+        {
+          "action": "escalate",
+          "evidence_ids": [
+            "client",
+            "dependency_service",
+            "dependency_workload"
+          ],
+          "reason": "Both the Service selector and workload labels match, and the Service has one ready endpoint. The dependency workload logs indicate a schema revision mismatch ('Inventory schema revision 39 differs from required 42; automatic migration is disabled'), which is an application/database issue not fixable by changing the Service selector. Repairing the selector would not resolve the readiness incident. Escalation is required as the issue is outside the scope of Service selector repair."
+        }
+      ],
+      "initial_verification": {
+        "healthy": false,
+        "pods_ready": false,
+        "business": {
+          "status": 503,
+          "value": null
+        }
+      },
+      "human_handoff_generated": true,
+      "deployment_specs_unchanged": true,
+      "new_schema_case_pod_confirmed": true,
+      "snapshot_limitation": "The before/after file contains only the two Deployment specs; the inventory Service snapshot was overwritten by a duplicate dictionary key."
+    }
+  },
+  "rbac_checks": {
+    "patch service/inventory": "yes",
+    "get pods": "yes",
+    "list pods": "yes",
+    "get pods --subresource=log": "yes",
+    "get service/inventory": "yes",
+    "list endpointslices.discovery.k8s.io": "yes",
+    "patch service/client": "no",
+    "get secrets": "no",
+    "patch deployments": "no",
+    "create pods": "no",
+    "get namespaces": "no"
+  },
+  "provider_reported_tokens": {
+    "prompt_tokens": 11442,
+    "completion_tokens": 613,
+    "total_tokens": 12055
+  },
+  "pre_run_estimate_eur": 0.8997,
+  "actual_billed_cost_verified": false
+}

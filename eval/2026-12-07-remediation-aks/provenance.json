@@ -1,0 +1,23 @@
+{
+  "evidence_source": "Operator-uploaded aks-success-evidence.zip, reviewed privately",
+  "source_zip_sha256": "7c33333ff3aca9b461288f8b2e6d04c53e511bdc5491f62d8edf57b42108fc2b",
+  "source_manifest": "SOURCE-SHA256.json",
+  "original_hash_verification": {
+    "matched": 9,
+    "expected": 9,
+    "performed_before_redaction": true
+  },
+  "publication_scope": "Derived decision/business/policy/usage summary only; the original archive is not published",
+  "omitted_from_publication": [
+    "cloud endpoint",
+    "subscription ID",
+    "resource and Pod identifiers",
+    "raw application logs",
+    "full workload configuration",
+    "full incident observations"
+  ],
+  "model_reason_transformations": "Replace runtime run labels and generated Pod names with explicit placeholders; other decision text preserved",
+  "public_source_replay_possible": false,
+  "public_source_replay_note": "Full replay was performed privately against the original archive; public extracts are not the complete replay inputs",
+  "published_manifest": "SHA256.json"
+}

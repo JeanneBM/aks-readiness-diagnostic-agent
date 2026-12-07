@@ -1,7 +1,11 @@
 # One ephemeral AKS session
 
-This operator tool prepares the next [isolated AKS lab](aks-remediation-lab.md).
-**It is tested offline; no live provisioning or AKS scenario is claimed here.**
+This operator tool provisions an [isolated AKS lab](aks-remediation-lab.md).
+The [first live session](../eval/2026-12-07-remediation-aks/REPORT.md) passed on 7 December 2026 with
+six GPT-4.1 requests and `VERIFIED_DELETED` cleanup. All nine original artifact
+hashes were checked, saved model decisions replayed offline, and reviewed
+scenario/policy/business evidence published. The agreed functional PoC scope is
+complete; this does not establish reliability or superiority over scripts.
 It performs no mutations by default. `--execute` explicitly creates paid Azure
 resources, builds the lab image, runs the three scenarios and removes its own
 resource group. There is no workflow, schedule or automatic cloud execution.

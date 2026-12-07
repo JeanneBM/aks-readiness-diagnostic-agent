@@ -1,0 +1,48 @@
+{
+  "source_hashes_verified": 9,
+  "source_zip_sha256": "7c33333ff3aca9b461288f8b2e6d04c53e511bdc5491f62d8edf57b42108fc2b",
+  "recorded_replay": {
+    "native": {
+      "result": "MATCH",
+      "status": "ALREADY_HEALTHY",
+      "writes": 0,
+      "decisions": []
+    },
+    "repair": {
+      "result": "MATCH",
+      "status": "REPAIRED",
+      "writes": 1,
+      "decisions": [
+        "read_service",
+        "read_workload",
+        "repair_selector"
+      ]
+    },
+    "escalation": {
+      "result": "MATCH",
+      "status": "ESCALATED",
+      "writes": 0,
+      "decisions": [
+        "read_service",
+        "read_workload",
+        "escalate"
+      ]
+    }
+  },
+  "rbac_checks": 11,
+  "escalation_deployment_specs_unchanged": true,
+  "schema_pod_uids_disjoint_from_preceding_repair": true,
+  "provider_reported_tokens": {
+    "prompt_tokens": 11442,
+    "completion_tokens": 613,
+    "total_tokens": 12055
+  },
+  "incident_seconds": {
+    "native": 1.234,
+    "repair": 39.703,
+    "escalation": 33.375
+  },
+  "live_cloud_recheck_performed": false,
+  "cleanup_evidence": "session.json harness-reported VERIFIED_DELETED; no independent cloud recheck",
+  "actual_billed_cost_verified": false
+}
