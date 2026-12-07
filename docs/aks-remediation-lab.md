@@ -6,6 +6,10 @@ dedicated AKS lab. **No live AKS run has been performed.** It does not create an
 Azure cluster, grant Azure permissions, upload credentials, or run on a schedule.
 The original kind CLI and its fixed-context restrictions remain unchanged.
 
+For a new temporary cluster, the optional [single-session bootstrap](aks-session.md)
+prepares a retail estimate, provisions its own lab, runs all three scenarios and
+checks cleanup. It is plan-only by default and has not been validated on live AKS.
+
 ## Connection and permission boundary
 
 The operator must select a disposable cluster independently; a context name or
