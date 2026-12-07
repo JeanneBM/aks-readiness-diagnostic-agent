@@ -11,7 +11,7 @@
 - **What decided it:** rules recognized all 40 faults. Their four mistakes, and the cascade's five, were specific diagnoses on controls requiring abstention. All six H fallbacks were controls; this cohort provided no unresolved fault where the model could add coverage.
 - **Practical takeaway:** establish a strong rules baseline before adding a model. Deterministic checks improved the model's results, but neither rules nor the guarded cascade met the study's control-safety requirement. Not production-ready.
 
-The diagnostic CLI remains read-only. A separate [bounded remediation module](docs/remediation.md) implements one permitted repair and human escalation in a disposable kind lab. [Three scripted integration cases passed on real kind](eval/2026-12-02-remediation-kind/REPORT.md); live LLM decisions remain unvalidated. It does not enable writes on live AKS.
+The diagnostic CLI remains read-only. A separate [bounded remediation module](docs/remediation.md) implements one permitted repair and human escalation in a disposable kind lab. [Scripted integration](eval/2026-12-02-remediation-kind/REPORT.md) and [the first live Azure trial](eval/2026-12-07-remediation-azure/REPORT.md) passed on real kind: the model selected one policy-approved repair restoring business value 42 and one escalation with zero write attempts (6 model requests). It does not enable writes on live AKS.
 
 ## Final finding: strong rules covered the faults; controls remained unsafe
 

@@ -1,0 +1,19 @@
+{
+  "source_run": "https://github.com/JeanneBM/aks-readiness-diagnostic-agent/actions/runs/47812496570/attempts/3",
+  "job_id": 146629229312,
+  "source_commit": "5373940a572770b63531dc12d2e8d9b21dd0adfd",
+  "artifact_id": 16058518170,
+  "archive_sha256": "e16d6bfb005ea5e16576d1dab03f581e535182f2041a8ea1115df70940583964",
+  "omitted": [
+    "port-forward.log"
+  ],
+  "files": {
+    "escalation.json": "463c32d70e830f8c1d7a62aaedc56fb4790da548f07c33a03fcf5472e0d24273",
+    "native.json": "deeacd2176a3b1f9587b337f7a7631d7dfbb4b9c3372a8418141bfafd2551061",
+    "policy.json": "8699294dea6d42feb15bbf5f3ae98dc9b969eb6af3a5e34696106eb7579e7ac4",
+    "rbac.json": "b6d39ca8132dbb64ccf264f7ffd38d1aca12e5cc7309d55db295ecc669e26ddf",
+    "repair.json": "c6b152fb34050eaf235ae2b1f7701a6cecd1367518d2033132f28103269548fc",
+    "run.json": "8aecf149c6154b18baee0aad4cc578a03e3ca942abcb12113f0641422c087574",
+    "summary.json": "d6c2317d55f1edbdd9ff4a11782e75fa5e69ad78082c1d789ca90a4b0a88eb24"
+  }
+}
