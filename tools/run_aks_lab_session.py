@@ -32,6 +32,7 @@ from tools.run_aks_remediation import manifest
 
 REGION = "polandcentral"
 VM = "Standard_D4as_v4"
+SKU_READ_SECONDS = 10 * 60
 WORK_SECONDS = 45 * 60
 CLEANUP_SECONDS = 15 * 60
 
@@ -168,10 +169,10 @@ class Session:
         for provider in ("Microsoft.Compute", "Microsoft.Network", "Microsoft.ContainerService", "Microsoft.ContainerRegistry"):
             status = self.az("provider registration check", "provider", "show", "-n", provider, "--query", "registrationState", "-o", "tsv")
             require(status == "Registered", f"Register {provider} before executing; no resources created")
-        print("Checking VM availability (read-only, up to 180 seconds)", flush=True)
+        print(f"Checking VM availability (read-only, up to {SKU_READ_SECONDS} seconds; no lab resources created)", flush=True)
         sizes = json.loads(self.az("VM availability", "vm", "list-skus", "--location", REGION, "--size", VM,
                                   "--resource-type", "virtualMachines", "--all", "--query",
-                                  f"[?name=='{VM}'].{{name:name,restrictions:restrictions}}", "-o", "json", timeout=180))
+                                  f"[?name=='{VM}'].{{name:name,restrictions:restrictions}}", "-o", "json", timeout=SKU_READ_SECONDS))
         require(any(s["name"] == VM and not s["restrictions"] for s in sizes), "Selected VM is restricted")
         limits = json.loads(self.az("VM quotas", "vm", "list-usage", "--location", REGION, "-o", "json"))
         for family in ("cores", "standarddasv4family"):
@@ -204,7 +205,7 @@ class Session:
         self.az("create owned resource group", "group", "create", "-n", self.group, "-l", REGION, "--tags", f"readiness-lab-run={self.run_id}")
         print("Creating ACR and building the lab image", flush=True)
         self.az("create Basic registry", "acr", "create", "-g", self.group, "-n", self.registry, "-l", REGION, "--sku", "Basic", "--admin-enabled", "false", timeout=180)
-        self.az("bounded image build", "acr", "build", "-r", self.registry, "-t", "readiness-ops:lab", "--cpu", "2", "--timeout", "300", str(ROOT / "lab/remediation"), timeout=360)
+        self.az("bounded image build", "acr", "build", "-r", self.registry, "-t", "readiness-ops:lab", "--timeout", "300", str(ROOT / "lab/remediation"), timeout=360)
         digest = self.az("image digest", "acr", "repository", "show", "-n", self.registry, "--image", "readiness-ops:lab", "--query", "digest", "-o", "tsv")
         image = f"{self.registry}.azurecr.io/readiness-ops@{digest}"
         resources = manifest(image, self.run_id)  # reject a malformed digest before AKS creation
@@ -215,7 +216,7 @@ class Session:
                 "--node-osdisk-type", "Managed", "--node-osdisk-size", "32", "--os-sku", "Ubuntu",
                 "--load-balancer-sku", "standard", "--outbound-type", "loadBalancer", "--network-plugin", "azure",
                 "--network-plugin-mode", "overlay", "--node-resource-group", self.node_group,
-                "--attach-acr", self.registry, "--no-ssh-key", "--ssh-access", "disabled",
+                "--attach-acr", self.registry, "--no-ssh-key",
                 "--api-server-authorized-ip-ranges", self.args.client_ip + "/32", timeout=1200)
         self.az("private operator kubeconfig", "aks", "get-credentials", "-g", self.group, "-n", self.cluster, "--admin",
                 "--file", str(self.operator_config))

@@ -129,7 +129,8 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(saved["cleanup"], "NOT_NEEDED")
 
     def test_slow_sku_read_has_a_separate_budget_and_never_starts_provisioning_on_timeout(self):
-        for duration in (75, 185):
+        # The operator measured 162.662 seconds; a previous 180-second cap was unreliable.
+        for duration in (163, 240, 601):
             calls = []
             def execute(command, **kwargs):
                 calls.append(command)
@@ -157,7 +158,7 @@ class SessionTests(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0, value, "")
             with self.subTest(duration=duration), patch.object(lab.shutil, "which", return_value="test-binary"), \
                  patch.object(lab.subprocess, "run", side_effect=execute), patch.object(self.session, "provision") as provision:
-                if duration == 75:
+                if duration < 600:
                     self.session.preflight()
                     self.assertIsNone(self.session.deadline, "Paid work clock starts only at provisioning")
                 else:
@@ -174,6 +175,12 @@ class SessionTests(unittest.TestCase):
         calls = []
         context = [lab.AKS_CONTEXT + "-admin"]
         def az(label, *args, **kwargs):
+            if args[:2] == ("acr", "build"):
+                self.assertNotIn("--cpu", args, "Quick builds do not accept this task-create option")
+                self.assertEqual(args[args.index("--timeout") + 1], "300")
+            if args[:2] == ("aks", "create"):
+                self.assertNotIn("--ssh-access", args, "Keep compatibility with the operator's Azure CLI")
+                self.assertIn("--no-ssh-key", args)
             calls.append(args)
             return "sha256:" + "a" * 64 if label == "image digest" else ""
         def config_command(label, command, **kwargs):
