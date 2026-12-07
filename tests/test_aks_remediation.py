@@ -84,7 +84,7 @@ class AksAdapterTests(unittest.TestCase):
             backend = self.backend(allow_aks_lab=True)
             backend.command("get", "pods")
             args = run.call_args.args[0]
-            self.assertIn(str(self.kubeconfig), args)
+            self.assertTrue(self.kubeconfig.samefile(args[args.index("--kubeconfig") + 1]))
             self.assertIn(AKS_CONTEXT, args)
             self.assertNotIn("--as", args)
             self.assertTrue(any(c.args[0][-3:] == ["get", "pods", "--subresource=log"] for c in run.call_args_list))
