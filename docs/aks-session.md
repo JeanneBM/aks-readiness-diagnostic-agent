@@ -89,6 +89,8 @@ power loss, forced termination or loss of Azure access cannot guarantee it.
    group names must be absent. Model metadata/key validation is read-only.
    The SKU lookup is limited to VM resources and has a separate 180-second
    read timeout; this preflight time does not consume the paid work window.
+   Quota counters can be JSON integers or decimal strings. Missing, malformed
+   or ambiguous required counters stop preflight rather than assume capacity.
 2. The tool creates a uniquely named, ownership-tagged resource group and a
    Basic ACR with admin credentials disabled. It builds the existing lab app
    with a server-side build timeout and captures its immutable image digest.

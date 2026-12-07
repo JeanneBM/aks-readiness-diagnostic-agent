@@ -70,6 +70,24 @@ def admit(plan, budget):
     require(plan["estimated_total"] <= budget * 0.9, "Estimate leaves less than 10% budget margin; do not create resources")
 
 
+def quota_headroom(rows, family):
+    """Azure CLI can serialize usage counters as integers or decimal strings."""
+    require(isinstance(rows, list), "Expected a list of vCPU quota records")
+    matches = [row for row in rows if isinstance(row, dict) and isinstance(row.get("name"), dict)
+               and isinstance(row["name"].get("value"), str) and row["name"]["value"].lower() == family.lower()]
+    require(len(matches) == 1, "Missing or ambiguous vCPU quota record")
+
+    def counter(field):
+        value = matches[0].get(field)
+        if isinstance(value, str):
+            require(value.isascii() and value.isdecimal() and len(value) <= 12, "Invalid vCPU quota counter")
+            value = int(value)
+        require(type(value) is int and 0 <= value < 10**12, "Invalid vCPU quota counter")
+        return value
+
+    return counter("limit") - counter("currentValue")
+
+
 class Session:
     def __init__(self, args, plan):
         self.args, self.plan = args, plan
@@ -157,7 +175,7 @@ class Session:
         require(any(s["name"] == VM and not s["restrictions"] for s in sizes), "Selected VM is restricted")
         limits = json.loads(self.az("VM quotas", "vm", "list-usage", "--location", REGION, "-o", "json"))
         for family in ("cores", "standarddasv4family"):
-            require(any(s["name"]["value"].lower() == family and s["limit"] - s["currentValue"] >= 4 for s in limits), "Insufficient vCPU quota")
+            require(quota_headroom(limits, family) >= 4, "Insufficient vCPU quota")
         for group in (self.group, self.node_group):
             require(self.az("fresh resource group check", "group", "exists", "-n", group) == "false", "Refuse to reuse a resource group")
         if self.args.allow_model_calls:
