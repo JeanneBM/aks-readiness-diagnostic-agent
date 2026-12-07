@@ -57,6 +57,29 @@ class SessionTests(unittest.TestCase):
             self.assertEqual(lab.main(["--execute", "--budget-eur", "0.5"]), 2)
         run.assert_not_called()
 
+    def test_quota_counter_formats_and_insufficient_headroom(self):
+        for used, limit in ((0, 10), ("0", "10"), ("0", 10), (0, "10")):
+            with self.subTest(used=used, limit=limit):
+                rows = [{"name": {"value": "standardDASv4Family"}, "currentValue": used, "limit": limit}]
+                self.assertEqual(lab.quota_headroom(rows, "standarddasv4family"), 10)
+        rows = [{"name": {"value": "cores"}, "currentValue": "7", "limit": "10"}]
+        self.assertEqual(lab.quota_headroom(rows, "cores"), 3)
+        rows[0]["currentValue"] = "11"
+        self.assertEqual(lab.quota_headroom(rows, "cores"), -1)
+
+    def test_unknown_quota_values_are_rejected_without_assuming_available_capacity(self):
+        for value in (None, True, 0.0, -1, "-1", "1.5", "1e2", "", " 10", "unlimited", "١٠", "9" * 13):
+            for field in ("currentValue", "limit"):
+                with self.subTest(value=value, field=field):
+                    row = {"name": {"value": "cores"}, "currentValue": 0, "limit": 10}
+                    row[field] = value
+                    with self.assertRaises(PolicyViolation):
+                        lab.quota_headroom([row], "cores")
+        for rows in (None, {}, [], [{"name": "cores"}],
+                     [{"name": {"value": "cores"}, "limit": 10, "currentValue": 0}] * 2):
+            with self.subTest(rows=rows), self.assertRaises(PolicyViolation):
+                lab.quota_headroom(rows, "cores")
+
     def test_cleanup_refuses_a_resource_group_without_our_ownership_tag(self):
         self.session.created = True
         calls = []
@@ -123,7 +146,7 @@ class SessionTests(unittest.TestCase):
                     self.assertEqual(command[command.index("--resource-type") + 1], "virtualMachines")
                     value = json.dumps([{"name": lab.VM, "restrictions": []}])
                 elif "list-usage" in command:
-                    value = json.dumps([{"name": {"value": family}, "limit": 10, "currentValue": 0}
+                    value = json.dumps([{"name": {"value": family}, "limit": "10", "currentValue": "0"}
                                         for family in ("cores", "standardDASv4Family")])
                 elif "exists" in command:
                     value = "false"
