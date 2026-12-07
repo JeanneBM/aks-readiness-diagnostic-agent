@@ -118,6 +118,18 @@ class Session:
     def get(self, *args):
         return json.loads(self.kube("get", *args, "-o", "json"))
 
+    def normalize_operator_context(self):
+        # --admin can override az's --context and append an -admin suffix.
+        # Inspect only the fresh private file; never rename the user's kubeconfig.
+        config = [shutil.which("kubectl"), "--kubeconfig", str(self.operator_config), "config"]
+        names = self.command("downloaded operator contexts", [*config, "get-contexts", "-o", "name"]).splitlines()
+        current = self.command("downloaded operator current context", [*config, "current-context"])
+        require(len(names) == 1 and names[0] == current, "Expected one downloaded operator context")
+        if current != AKS_CONTEXT:
+            self.command("normalize operator context", [*config, "rename-context", current, AKS_CONTEXT])
+        require(self.command("verify operator context", [*config, "current-context"]) == AKS_CONTEXT,
+                "Operator context normalization failed")
+
     def wait(self, check, seconds=100):
         end = time.monotonic() + seconds
         while time.monotonic() < end:
@@ -185,7 +197,8 @@ class Session:
                 "--attach-acr", self.registry, "--no-ssh-key", "--ssh-access", "disabled",
                 "--api-server-authorized-ip-ranges", self.args.client_ip + "/32", timeout=1200)
         self.az("private operator kubeconfig", "aks", "get-credentials", "-g", self.group, "-n", self.cluster, "--admin",
-                "--file", str(self.operator_config), "--context", AKS_CONTEXT)
+                "--file", str(self.operator_config))
+        self.normalize_operator_context()
         self.kube("create", "-f", "-", data=json.dumps(resources))
 
     @contextmanager

@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -107,10 +108,20 @@ class SessionTests(unittest.TestCase):
         self.session.output.mkdir()
         self.session.operator_config = self.root / "operator.json"
         calls = []
+        context = [lab.AKS_CONTEXT + "-admin"]
         def az(label, *args, **kwargs):
             calls.append(args)
             return "sha256:" + "a" * 64 if label == "image digest" else ""
-        with patch.object(self.session, "az", side_effect=az), patch.object(self.session, "kube") as kube:
+        def config_command(label, command, **kwargs):
+            if command[-2:] == ["-o", "name"] or command[-1] == "current-context":
+                return context[0]
+            self.assertEqual(command[-3:], ["rename-context", lab.AKS_CONTEXT + "-admin", lab.AKS_CONTEXT])
+            context[0] = command[-1]
+            return "renamed"
+        def apply(*args, **kwargs):
+            self.assertEqual(context[0], lab.AKS_CONTEXT, "Normalize admin credentials before creating Kubernetes resources")
+        with patch.object(self.session, "az", side_effect=az), patch.object(self.session, "command", side_effect=config_command), \
+             patch.object(self.session, "kube", side_effect=apply) as kube:
             self.session.provision()
         create = next(c for c in calls if c[:2] == ("aks", "create"))
         self.assertEqual(create[create.index("--tier") + 1], "free")
@@ -119,6 +130,27 @@ class SessionTests(unittest.TestCase):
         resources = json.loads(kube.call_args.kwargs["data"])
         deployments = [i for i in resources["items"] if i["kind"] == "Deployment"]
         self.assertTrue(all("@sha256:" in i["spec"]["template"]["spec"]["containers"][0]["image"] for i in deployments))
+
+    def test_operator_context_rejects_ambiguous_download_without_renaming(self):
+        self.session.operator_config = self.root / "operator.json"
+        with patch.object(self.session, "command", side_effect=["first\nsecond", "first"]) as command:
+            with self.assertRaises(PolicyViolation):
+                self.session.normalize_operator_context()
+        self.assertEqual(command.call_count, 2)
+
+    @unittest.skipUnless(shutil.which("kubectl"), "requires kubectl for local-only config normalization")
+    def test_admin_context_normalization_with_real_kubectl_without_network(self):
+        self.session.operator_config = self.root / "operator.json"
+        name = lab.AKS_CONTEXT + "-admin"
+        self.session.operator_config.write_text(json.dumps({"apiVersion": "v1", "kind": "Config", "current-context": name,
+            "contexts": [{"name": name, "context": {"cluster": "test", "user": "test"}}],
+            "clusters": [{"name": "test", "cluster": {"server": "https://no-network.invalid"}}],
+            "users": [{"name": "test", "user": {}}]}))
+        self.session.normalize_operator_context()
+        self.session.normalize_operator_context()  # already-normalized files remain valid
+        name = self.session.command("check context", [shutil.which("kubectl"), "--kubeconfig", str(self.session.operator_config),
+                                                      "config", "current-context"])
+        self.assertEqual(name, lab.AKS_CONTEXT)
 
     def test_three_scenarios_preserve_expected_results_with_fake_cluster(self):
         s = self.session

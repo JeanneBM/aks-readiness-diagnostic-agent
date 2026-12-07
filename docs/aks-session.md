@@ -96,7 +96,8 @@ power loss, forced termination or loss of Azure access cannot guarantee it.
    separate user pool, autoscaler or application LoadBalancer is requested.
    The one-node choice follows the development quickstart; if Azure rejects
    this configuration, the session fails and cleans up instead of adding nodes.
-4. It obtains a temporary operator kubeconfig, deploys the digest-pinned lab,
+4. It obtains a temporary operator kubeconfig, normalizes its actual downloaded
+   admin context to the fixed lab name, then deploys the digest-pinned lab,
    and obtains a short-lived token for the restricted agent ServiceAccount.
    The [AKS adapter](aks-remediation-lab.md) checks endpoint, CA, actual identity
    and RBAC, then captures a business-verified baseline.
