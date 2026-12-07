@@ -4,14 +4,15 @@
 
 The [target PoC](poc.md) has three layers: native Kubernetes recovery, autonomous initial repairs by an LLM agent, and human escalation for larger or uncertain work. The diagnostic system remains read-only. A separate [kind-only remediation module](remediation.md) now implements a bounded investigation loop, one approved Service-selector repair, business verification and human handoff; scripted integration and live Azure decisions are explicitly distinguished.
 
-[Scripted integration passed on real kind](../eval/2026-12-02-remediation-kind/REPORT.md): native recovery, one verified repair and one human escalation with zero write attempts. Azure-driven decisions remain unvalidated.
+[Scripted integration passed on real kind](../eval/2026-12-02-remediation-kind/REPORT.md). On 7 December, [the first live Azure trial also passed](../eval/2026-12-07-remediation-azure/REPORT.md): native recovery, one model-selected and policy-approved selector repair (client Ready, business HTTP 200/value 42), and one model-chosen schema-mismatch escalation with zero write attempts. Six real model requests were made. This validates one designed kind lab path, not reliability, superiority over scripts or live AKS operation.
 
-I have implemented a read-only diagnostic experiment: explicit rules, one-call model diagnosis, a rules-first cascade, evidence recording and replay. The runtime has no third-party dependencies. The project has no mutation executor, human-authored held-out benchmark or live AKS validation. Phase 4 completed a held-out cohort from fresh AI preparers after a code freeze. Its final verdict is **`NO_PRACTICAL_ADVANTAGE`**: A3/A3+ 56/60 supported-correct, guarded cascade H 55/60, guarded model C1g 56/60, raw model C1 48/60. The study series supports neither production readiness nor practical LLM irreplaceability.
+I have implemented a read-only diagnostic experiment: explicit rules, one-call model diagnosis, a rules-first cascade, evidence recording and replay. The runtime has no third-party dependencies. The diagnostic experiment has no mutation executor; the separate remediation executor is kind-only. A human-authored held-out benchmark and live AKS validation remain absent. Phase 4 completed a held-out cohort from fresh AI preparers after a code freeze. Its final verdict is **`NO_PRACTICAL_ADVANTAGE`**: A3/A3+ 56/60 supported-correct, guarded cascade H 55/60, guarded model C1g 56/60, raw model C1 48/60. The study series supports neither production readiness nor practical LLM irreplaceability.
 
 ## Verified milestones
 
 | Date | Evidence | What it establishes |
 | --- | --- | --- |
+| 7 December 2026 | [First live Azure remediation trial](../eval/2026-12-07-remediation-azure/REPORT.md), Actions run 47812496570 attempt 3 | Six real model decisions: one policy-approved selector patch restored HTTP 200/value 42; schema mismatch was explicitly escalated with zero write attempts. One designed kind trial only |
 | 26 October 2026 | Offline contract, collector and scoring tests | Implementation consistency on development fixtures; not generalization |
 | October 2026 | [CI run 40381715977](https://github.com/JeanneBM/aks-readiness-diagnostic-agent/actions/runs/40381715977) and preserved Go output | Native Go compilation, HTTP behavior and log contract |
 | 2 November 2026 | [Kind recording run 41471820620](https://github.com/JeanneBM/aks-readiness-diagnostic-agent/actions/runs/41471820620), `data/recorded-dev/2026-11-02-kind` | Eight real, instrumented development cases and A1 24/24 attempts |

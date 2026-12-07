@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "status": "ESCALATED",
+  "driver": "azure",
+  "reason": "Both the Service selector and EndpointSlices are correct and match the ready inventory Pod. However, the inventory workload logs show a schema revision mismatch ('Inventory schema revision 39 differs from required 42'), resulting in HTTP 503 errors. This is an application/database schema issue, not a Service selector issue, and cannot be resolved by changing the Service selector. Escalation is required.",
+  "escalation_source": "model",
+  "writes": 0,
+  "write_attempts": 0,
+  "write_outcome_unknown": false,
+  "trace": [
+    {
+      "event": "initial_verification",
+      "result": {
+        "healthy": false,
+        "pods_ready": false,
+        "business": {
+          "status": 503,
+          "value": null
+        }
+      }
+    },
+    {
+      "step": 1,
+      "decision": {
+        "action": "read_service",
+        "evidence_ids": [
+          "client"
+        ],
+        "reason": "The client Pod is not ready and its logs indicate repeated HTTP 503 errors when attempting to contact the inventory service. To determine if this is due to a Service selector mismatch or missing Endpoints, I need to inspect the inventory Service selector and EndpointSlices before considering a repair. (Observation ID: client)"
+      }
+    },
+    {
+      "step": 2,
+      "decision": {
+        "action": "read_workload",
+        "evidence_ids": [
+          "client",
+          "dependency_service"
+        ],
+        "reason": "The client Pod is not ready and logs indicate repeated HTTP 503 errors when accessing the inventory service. The dependency Service has a selector and reports one ready endpoint, but further inspection of the inventory workload (Pods, readiness, logs) is needed to confirm if the issue is due to a selector mismatch or an application error before considering a selector repair."
+      }
+    },
+    {
+      "step": 3,
+      "decision": {
+        "action": "escalate",
+        "evidence_ids": [
+          "client",
+          "dependency_service",
+          "dependency_workload"
+        ],
+        "reason": "Both the Service selector and EndpointSlices are correct and match the ready inventory Pod. However, the inventory workload logs show a schema revision mismatch ('Inventory schema revision 39 differs from required 42'), resulting in HTTP 503 errors. This is an application/database schema issue, not a Service selector issue, and cannot be resolved by changing the Service selector. Escalation is required."
+      }
+    }
+  ],
+  "observations": {
+    "client": {
+      "pods": [
+        {
+          "name": "client-5b5df856f4-n7xth",
+          "uid": "6e5d0b4e-4103-4322-b850-d77c01148cb7",
+          "labels": {
+            "app": "client",
+            "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05",
+            "pod-template-hash": "5b5df856f4"
+          },
+          "ready": false,
+          "logs": "2026-12-07T12:24:43.379732545Z 10.244.0.1 - - [07/Dec/2026 12:24:43] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:24:43.884875696Z 10.244.0.1 - - [07/Dec/2026 12:24:43] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:24:45.379764419Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-07T12:24:45.379865984Z 10.244.0.1 - - [07/Dec/2026 12:24:45] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:24:47.379153135Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-07T12:24:47.379230122Z 10.244.0.1 - - [07/Dec/2026 12:24:47] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:24:48.884545977Z 10.244.0.1 - - [07/Dec/2026 12:24:48] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:24:49.379627802Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-07T12:24:49.379726060Z 10.244.0.1 - - [07/Dec/2026 12:24:49] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:24:51.379180882Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-07T12:24:51.379244426Z 10.244.0.1 - - [07/Dec/2026 12:24:51] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:24:53.379743221Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-07T12:24:53.379803285Z 10.244.0.1 - - [07/Dec/2026 12:24:53] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:24:53.884756360Z 10.244.0.1 - - [07/Dec/2026 12:24:53] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:24:55.379589260Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-07T12:24:55.379662699Z 10.244.0.1 - - [07/Dec/2026 12:24:55] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:24:57.379420553Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-07T12:24:57.379478909Z 10.244.0.1 - - [07/Dec/2026 12:24:57] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:24:58.884430008Z 10.244.0.1 - - [07/Dec/2026 12:24:58] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:24:59.379401489Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-07T12:24:59.379477282Z 10.244.0.1 - - [07/Dec/2026 12:24:59] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:25:01.379242891Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-07T12:25:01.379363185Z 10.244.0.1 - - [07/Dec/2026 12:25:01] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:25:02.607478565Z Inventory request returned HTTP 503; inspect inventory service and application\n2026-12-07T12:25:02.607538895Z 127.0.0.1 - - [07/Dec/2026 12:25:02] \"GET /work HTTP/1.1\" 503 -\n"
+        }
+      ]
+    },
+    "dependency_service": {
+      "uid": "18a9946b-7efb-4336-bc02-c6be62b9eb6b",
+      "resource_version": "752",
+      "run_id": "0fa34b9ddcbe4919bdc62865a4585d05",
+      "selector": {
+        "app": "inventory",
+        "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05"
+      },
+      "ready_endpoints": 1
+    },
+    "dependency_workload": {
+      "pods": [
+        {
+          "name": "inventory-558cd44477-ckwn4",
+          "uid": "8b91c9c2-5886-4d54-b4e9-1db2afef3a56",
+          "labels": {
+            "app": "inventory",
+            "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05",
+            "pod-template-hash": "558cd44477"
+          },
+          "ready": true,
+          "logs": "2026-12-07T12:25:05.501216855Z 10.244.0.1 - - [07/Dec/2026 12:25:05] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:25:07.379108769Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-07T12:25:07.379127743Z 10.244.0.5 - - [07/Dec/2026 12:25:07] \"GET /value HTTP/1.1\" 503 -\n2026-12-07T12:25:07.501155417Z 10.244.0.1 - - [07/Dec/2026 12:25:07] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:25:09.309900304Z 10.244.0.1 - - [07/Dec/2026 12:25:09] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:25:09.379300004Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-07T12:25:09.379307002Z 10.244.0.5 - - [07/Dec/2026 12:25:09] \"GET /value HTTP/1.1\" 503 -\n2026-12-07T12:25:09.501675760Z 10.244.0.1 - - [07/Dec/2026 12:25:09] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:25:11.379061748Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-07T12:25:11.379082571Z 10.244.0.5 - - [07/Dec/2026 12:25:11] \"GET /value HTTP/1.1\" 503 -\n2026-12-07T12:25:11.500980494Z 10.244.0.1 - - [07/Dec/2026 12:25:11] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:25:13.378959923Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-07T12:25:13.378965872Z 10.244.0.5 - - [07/Dec/2026 12:25:13] \"GET /value HTTP/1.1\" 503 -\n2026-12-07T12:25:13.500904087Z 10.244.0.1 - - [07/Dec/2026 12:25:13] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:25:14.310535565Z 10.244.0.1 - - [07/Dec/2026 12:25:14] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:25:15.379095660Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-07T12:25:15.379139960Z 10.244.0.5 - - [07/Dec/2026 12:25:15] \"GET /value HTTP/1.1\" 503 -\n2026-12-07T12:25:15.501407746Z 10.244.0.1 - - [07/Dec/2026 12:25:15] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:25:17.379249706Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-07T12:25:17.379253446Z 10.244.0.5 - - [07/Dec/2026 12:25:17] \"GET /value HTTP/1.1\" 503 -\n2026-12-07T12:25:17.501763662Z 10.244.0.1 - - [07/Dec/2026 12:25:17] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:25:19.309964970Z 10.244.0.1 - - [07/Dec/2026 12:25:19] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:25:19.379553856Z Inventory schema revision 39 differs from required 42; automatic migration is disabled\n2026-12-07T12:25:19.379612060Z 10.244.0.5 - - [07/Dec/2026 12:25:19] \"GET /value HTTP/1.1\" 503 -\n2026-12-07T12:25:19.500742896Z 10.244.0.1 - - [07/Dec/2026 12:25:19] \"GET /health HTTP/1.1\" 200 -\n"
+        }
+      ]
+    }
+  },
+  "verification": null,
+  "human_handoff": {
+    "reason": "Both the Service selector and EndpointSlices are correct and match the ready inventory Pod. However, the inventory workload logs show a schema revision mismatch ('Inventory schema revision 39 differs from required 42'), resulting in HTTP 503 errors. This is an application/database schema issue, not a Service selector issue, and cannot be resolved by changing the Service selector. Escalation is required.",
+    "evidence_ids": [
+      "client",
+      "dependency_service",
+      "dependency_workload"
+    ],
+    "attempted_actions": [
+      "read_service",
+      "read_workload",
+      "escalate"
+    ],
+    "write_outcome_unknown": false,
+    "next_step": "Review the captured service, endpoint and workload evidence before authorizing a broader repair."
+  },
+  "api_calls": 7,
+  "model_requests": 3,
+  "model_usage": [
+    {
+      "completion_tokens": 77,
+      "prompt_tokens": 1582,
+      "total_tokens": 1659
+    },
+    {
+      "completion_tokens": 89,
+      "prompt_tokens": 1691,
+      "total_tokens": 1780
+    },
+    {
+      "completion_tokens": 100,
+      "prompt_tokens": 3047,
+      "total_tokens": 3147
+    }
+  ],
+  "policy": {
+    "service_uid": "18a9946b-7efb-4336-bc02-c6be62b9eb6b",
+    "run_id": "0fa34b9ddcbe4919bdc62865a4585d05",
+    "selector": {
+      "app": "inventory",
+      "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05"
+    },
+    "context": "kind-readiness-ops",
+    "namespace": "readiness-ops-lab"
+  }
+}

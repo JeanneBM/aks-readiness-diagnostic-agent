@@ -72,9 +72,14 @@ Bounded remediation kind PoC → Run workflow**, select `azure` and enable
 `allow_model_calls`. Kubernetes runs in kind on the GitHub runner; Azure is used
 only for model requests. Scripted CI receives no provider secrets.
 
-Current validation: [all three scripted cases passed on real kind in Actions](../eval/2026-12-02-remediation-kind/REPORT.md).
-The exact outputs and their hashes are committed with the report. Azure decisions
-remain unvalidated; mocked provider responses do not constitute a live model run.
+Current validation: [scripted integration passed on real kind](../eval/2026-12-02-remediation-kind/REPORT.md), followed by [a successful live Azure trial on 7 December](../eval/2026-12-07-remediation-azure/REPORT.md).
+The model made six requests: it read Service and workload evidence, selected the
+approved selector repair, and separately chose a schema-mismatch escalation.
+Policy permitted one patch; the client became Ready and `/work` returned HTTP 200
+with value 42. The escalation made zero write attempts and left workload
+configuration unchanged. Unaltered outputs, decisions, patch and artifact hashes
+are preserved with the report. This is one designed live-model trial, not a
+reliability benchmark or live AKS validation.
 
 The expected successful result has native recovery, one verified repair and one
 chosen escalation with zero writes. Failed functional verification never counts

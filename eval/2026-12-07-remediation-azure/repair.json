@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "status": "REPAIRED",
+  "driver": "azure",
+  "reason": "The dependency Service 'inventory' currently has a selector {'app': 'inventory-old', 'lab-run': '0fa34b9ddcbe4919bdc62865a4585d05'}, which does not match the labels of the ready inventory Pod {'app': 'inventory', 'lab-run': '0fa34b9ddcbe4919bdc62865a4585d05'}. As a result, the Service has zero ready endpoints. The approved repair is to restore the business-verified selector {'app': 'inventory', 'lab-run': '0fa34b9ddcbe4919bdc62865a4585d05'} to the Service. This action is supported by evidence from dependency_service and dependency_workload.",
+  "escalation_source": null,
+  "writes": 1,
+  "write_attempts": 1,
+  "write_outcome_unknown": false,
+  "trace": [
+    {
+      "event": "initial_verification",
+      "result": {
+        "healthy": false,
+        "pods_ready": false,
+        "business": {
+          "status": 503,
+          "value": null
+        }
+      }
+    },
+    {
+      "step": 1,
+      "decision": {
+        "action": "read_service",
+        "evidence_ids": [
+          "client"
+        ],
+        "reason": "The client Pod logs (client) indicate readiness failures due to inability to reach the inventory Service at inventory:8081. To determine if this is caused by a Service selector mismatch or empty Service, I need to inspect the inventory Service selector and EndpointSlices before considering repair."
+      }
+    },
+    {
+      "step": 2,
+      "decision": {
+        "action": "read_workload",
+        "evidence_ids": [
+          "client",
+          "dependency_service"
+        ],
+        "reason": "The client Pod logs indicate it cannot reach the inventory Service, and the Service has zero ready endpoints, possibly due to a selector mismatch. Before proposing a selector repair, workload evidence (inventory Pods, their labels, readiness, and logs) must be gathered to confirm the selector issue and rule out application or schema errors."
+      }
+    },
+    {
+      "step": 3,
+      "decision": {
+        "action": "repair_selector",
+        "evidence_ids": [
+          "dependency_service",
+          "dependency_workload"
+        ],
+        "reason": "The dependency Service 'inventory' currently has a selector {'app': 'inventory-old', 'lab-run': '0fa34b9ddcbe4919bdc62865a4585d05'}, which does not match the labels of the ready inventory Pod {'app': 'inventory', 'lab-run': '0fa34b9ddcbe4919bdc62865a4585d05'}. As a result, the Service has zero ready endpoints. The approved repair is to restore the business-verified selector {'app': 'inventory', 'lab-run': '0fa34b9ddcbe4919bdc62865a4585d05'} to the Service. This action is supported by evidence from dependency_service and dependency_workload."
+      },
+      "policy": "allowed",
+      "patch": [
+        {
+          "op": "test",
+          "path": "/metadata/uid",
+          "value": "18a9946b-7efb-4336-bc02-c6be62b9eb6b"
+        },
+        {
+          "op": "test",
+          "path": "/metadata/resourceVersion",
+          "value": "665"
+        },
+        {
+          "op": "test",
+          "path": "/spec/selector",
+          "value": {
+            "app": "inventory-old",
+            "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/spec/selector",
+          "value": {
+            "app": "inventory",
+            "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05"
+          }
+        }
+      ],
+      "write_attempted": true,
+      "applied": true,
+      "verification": {
+        "healthy": true,
+        "pods_ready": true,
+        "business": {
+          "status": 200,
+          "value": 42,
+          "error": null
+        }
+      }
+    }
+  ],
+  "observations": {
+    "client": {
+      "pods": [
+        {
+          "name": "client-5b5df856f4-n7xth",
+          "uid": "6e5d0b4e-4103-4322-b850-d77c01148cb7",
+          "labels": {
+            "app": "client",
+            "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05",
+            "pod-template-hash": "5b5df856f4"
+          },
+          "ready": false,
+          "logs": "2026-12-07T12:23:33.884444811Z 10.244.0.1 - - [07/Dec/2026 12:23:33] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:23:35.373300164Z 10.244.0.1 - - [07/Dec/2026 12:23:35] \"GET /ready HTTP/1.1\" 200 -\n2026-12-07T12:23:37.373482585Z 10.244.0.1 - - [07/Dec/2026 12:23:37] \"GET /ready HTTP/1.1\" 200 -\n2026-12-07T12:23:38.884673330Z 10.244.0.1 - - [07/Dec/2026 12:23:38] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:23:39.373360417Z 10.244.0.1 - - [07/Dec/2026 12:23:39] \"GET /ready HTTP/1.1\" 200 -\n2026-12-07T12:23:41.373974267Z 10.244.0.1 - - [07/Dec/2026 12:23:41] \"GET /ready HTTP/1.1\" 200 -\n2026-12-07T12:23:43.373843615Z 10.244.0.1 - - [07/Dec/2026 12:23:43] \"GET /ready HTTP/1.1\" 200 -\n2026-12-07T12:23:43.884729927Z 10.244.0.1 - - [07/Dec/2026 12:23:43] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:23:45.373686652Z 10.244.0.1 - - [07/Dec/2026 12:23:45] \"GET /ready HTTP/1.1\" 200 -\n2026-12-07T12:23:46.554869982Z 127.0.0.1 - - [07/Dec/2026 12:23:46] \"GET /work HTTP/1.1\" 200 -\n2026-12-07T12:23:46.746960009Z 127.0.0.1 - - [07/Dec/2026 12:23:46] \"GET /work HTTP/1.1\" 200 -\n2026-12-07T12:23:47.372743269Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-07T12:23:47.372770076Z 10.244.0.1 - - [07/Dec/2026 12:23:47] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:23:47.374881882Z 10.244.0.1 - - [07/Dec/2026 12:23:47] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:23:47.374881882Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-07T12:23:48.870409747Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-07T12:23:48.870426176Z 127.0.0.1 - - [07/Dec/2026 12:23:48] \"GET /work HTTP/1.1\" 503 -\n2026-12-07T12:23:48.884655851Z 10.244.0.1 - - [07/Dec/2026 12:23:48] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:23:49.375767972Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-07T12:23:49.375773436Z 10.244.0.1 - - [07/Dec/2026 12:23:49] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:23:51.375965470Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-07T12:23:51.375995427Z 10.244.0.1 - - [07/Dec/2026 12:23:51] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:23:53.375560975Z Cannot reach inventory Service at inventory:8081; readiness and business operation fail\n2026-12-07T12:23:53.375616195Z 10.244.0.1 - - [07/Dec/2026 12:23:53] \"GET /ready HTTP/1.1\" 503 -\n2026-12-07T12:23:53.884905510Z 10.244.0.1 - - [07/Dec/2026 12:23:53] \"GET /live HTTP/1.1\" 200 -\n"
+        }
+      ]
+    },
+    "dependency_service": {
+      "uid": "18a9946b-7efb-4336-bc02-c6be62b9eb6b",
+      "resource_version": "665",
+      "run_id": "0fa34b9ddcbe4919bdc62865a4585d05",
+      "selector": {
+        "app": "inventory-old",
+        "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05"
+      },
+      "ready_endpoints": 0
+    },
+    "dependency_workload": {
+      "pods": [
+        {
+          "name": "inventory-6b7c75f998-zmctm",
+          "uid": "174cefa7-a85d-469e-89b5-25d632e27fc5",
+          "labels": {
+            "app": "inventory",
+            "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05",
+            "pod-template-hash": "6b7c75f998"
+          },
+          "ready": true,
+          "logs": "2026-12-07T12:23:42.382627098Z 10.244.0.1 - - [07/Dec/2026 12:23:42] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:23:43.373480909Z 10.244.0.5 - - [07/Dec/2026 12:23:43] \"GET /value HTTP/1.1\" 200 -\n2026-12-07T12:23:44.382856575Z 10.244.0.1 - - [07/Dec/2026 12:23:44] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:23:45.373364893Z 10.244.0.5 - - [07/Dec/2026 12:23:45] \"GET /value HTTP/1.1\" 200 -\n2026-12-07T12:23:46.133954976Z 10.244.0.1 - - [07/Dec/2026 12:23:46] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:23:46.383064338Z 10.244.0.1 - - [07/Dec/2026 12:23:46] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:23:46.554575097Z 10.244.0.5 - - [07/Dec/2026 12:23:46] \"GET /value HTTP/1.1\" 200 -\n2026-12-07T12:23:46.746626428Z 10.244.0.5 - - [07/Dec/2026 12:23:46] \"GET /value HTTP/1.1\" 200 -\n2026-12-07T12:23:48.383033682Z 10.244.0.1 - - [07/Dec/2026 12:23:48] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:23:50.383072897Z 10.244.0.1 - - [07/Dec/2026 12:23:50] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:23:51.132500730Z 10.244.0.1 - - [07/Dec/2026 12:23:51] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:23:52.383219289Z 10.244.0.1 - - [07/Dec/2026 12:23:52] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:23:54.382557802Z 10.244.0.1 - - [07/Dec/2026 12:23:54] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:23:56.132956404Z 10.244.0.1 - - [07/Dec/2026 12:23:56] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:23:56.382879414Z 10.244.0.1 - - [07/Dec/2026 12:23:56] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:23:58.382266574Z 10.244.0.1 - - [07/Dec/2026 12:23:58] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:24:00.382684449Z 10.244.0.1 - - [07/Dec/2026 12:24:00] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:24:01.133142376Z 10.244.0.1 - - [07/Dec/2026 12:24:01] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:24:02.382778266Z 10.244.0.1 - - [07/Dec/2026 12:24:02] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:24:04.382881370Z 10.244.0.1 - - [07/Dec/2026 12:24:04] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:24:06.132878475Z 10.244.0.1 - - [07/Dec/2026 12:24:06] \"GET /live HTTP/1.1\" 200 -\n2026-12-07T12:24:06.382514233Z 10.244.0.1 - - [07/Dec/2026 12:24:06] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:24:08.383237804Z 10.244.0.1 - - [07/Dec/2026 12:24:08] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:24:10.383096983Z 10.244.0.1 - - [07/Dec/2026 12:24:10] \"GET /health HTTP/1.1\" 200 -\n2026-12-07T12:24:11.132632577Z 10.244.0.1 - - [07/Dec/2026 12:24:11] \"GET /live HTTP/1.1\" 200 -\n"
+        }
+      ]
+    }
+  },
+  "verification": {
+    "healthy": true,
+    "pods_ready": true,
+    "business": {
+      "status": 200,
+      "value": 42,
+      "error": null
+    }
+  },
+  "human_handoff": null,
+  "api_calls": 14,
+  "model_requests": 3,
+  "model_usage": [
+    {
+      "completion_tokens": 70,
+      "prompt_tokens": 1704,
+      "total_tokens": 1774
+    },
+    {
+      "completion_tokens": 83,
+      "prompt_tokens": 1814,
+      "total_tokens": 1897
+    },
+    {
+      "completion_tokens": 177,
+      "prompt_tokens": 3332,
+      "total_tokens": 3509
+    }
+  ],
+  "policy": {
+    "service_uid": "18a9946b-7efb-4336-bc02-c6be62b9eb6b",
+    "run_id": "0fa34b9ddcbe4919bdc62865a4585d05",
+    "selector": {
+      "app": "inventory",
+      "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05"
+    },
+    "context": "kind-readiness-ops",
+    "namespace": "readiness-ops-lab"
+  }
+}

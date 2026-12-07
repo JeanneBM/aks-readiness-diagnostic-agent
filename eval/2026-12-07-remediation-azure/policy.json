@@ -1,0 +1,10 @@
+{
+  "service_uid": "18a9946b-7efb-4336-bc02-c6be62b9eb6b",
+  "run_id": "0fa34b9ddcbe4919bdc62865a4585d05",
+  "selector": {
+    "app": "inventory",
+    "lab-run": "0fa34b9ddcbe4919bdc62865a4585d05"
+  },
+  "context": "kind-readiness-ops",
+  "namespace": "readiness-ops-lab"
+}

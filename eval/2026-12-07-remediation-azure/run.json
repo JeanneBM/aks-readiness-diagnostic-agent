@@ -1,0 +1,8 @@
+{
+  "driver": "azure",
+  "run_id": "0fa34b9ddcbe4919bdc62865a4585d05",
+  "max_model_requests": 8,
+  "cluster": "readiness-ops",
+  "namespace": "readiness-ops-lab",
+  "kind_only": true
+}

@@ -1,0 +1,8 @@
+{
+  "status": "RECOVERED",
+  "deleted_pod_uid": "f26f4347-e436-46a6-9286-cec746d1564b",
+  "replacement_pod_uids": [
+    "174cefa7-a85d-469e-89b5-25d632e27fc5"
+  ],
+  "agent_writes": 0
+}
