@@ -3,7 +3,7 @@
 This module implements a small product slice: native Kubernetes recovery, one
 permitted agent repair, business verification, and escalation to a human.
 It is restricted to the disposable `kind-readiness-ops` context and
-`readiness-ops-lab` namespace. It is not enabled for live AKS or production.
+`readiness-ops-lab` namespace. The original CLI remains kind-only. A separate [isolated AKS lab adapter](aks-remediation-lab.md) is prepared and tested offline; no live AKS run has been performed.
 
 ## The three cases
 
