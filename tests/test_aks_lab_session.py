@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -103,6 +104,46 @@ class SessionTests(unittest.TestCase):
         saved = json.loads(text)
         self.assertEqual(saved["failed_task"], "model resource lookup")
         self.assertEqual(saved["cleanup"], "NOT_NEEDED")
+
+    def test_slow_sku_read_has_a_separate_budget_and_never_starts_provisioning_on_timeout(self):
+        for duration in (75, 185):
+            calls = []
+            def execute(command, **kwargs):
+                calls.append(command)
+                if "status" in command:
+                    value = ""
+                elif "rev-parse" in command:
+                    value = "a" * 40
+                elif "provider" in command:
+                    value = "Registered"
+                elif "list-skus" in command:
+                    if duration > kwargs["timeout"]:
+                        raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+                    self.assertIn("--resource-type", command)
+                    self.assertEqual(command[command.index("--resource-type") + 1], "virtualMachines")
+                    value = json.dumps([{"name": lab.VM, "restrictions": []}])
+                elif "list-usage" in command:
+                    value = json.dumps([{"name": {"value": family}, "limit": 10, "currentValue": 0}
+                                        for family in ("cores", "standardDASv4Family")])
+                elif "exists" in command:
+                    value = "false"
+                elif "account" in command:
+                    value = "selected-subscription"
+                else:
+                    self.fail("Unexpected command during read-only preflight")
+                return subprocess.CompletedProcess(command, 0, value, "")
+            with self.subTest(duration=duration), patch.object(lab.shutil, "which", return_value="test-binary"), \
+                 patch.object(lab.subprocess, "run", side_effect=execute), patch.object(self.session, "provision") as provision:
+                if duration == 75:
+                    self.session.preflight()
+                    self.assertIsNone(self.session.deadline, "Paid work clock starts only at provisioning")
+                else:
+                    self.assertEqual(self.session.run(), 2)
+                    saved = json.loads((self.session.output / "session.json").read_text())
+                    self.assertEqual(saved["failed_task"], "VM availability")
+                    self.assertEqual(saved["cleanup"], "NOT_NEEDED")
+                provision.assert_not_called()
+                self.assertFalse(self.session.created)
 
     def test_provision_is_fixed_to_one_node_free_tier_and_digest_pinned_image(self):
         self.session.output.mkdir()
