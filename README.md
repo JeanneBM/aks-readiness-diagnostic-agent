@@ -1,6 +1,6 @@
 # AKS Readiness Diagnostic Agent
 
-**Does an LLM actually help diagnose why a Kubernetes Pod is not Ready, or is a script enough?** This repository tests that question instead of assuming the answer. Validated on kind; live AKS validation is pending.
+**Does an LLM actually help diagnose why a Kubernetes Pod is not Ready, or is a script enough?** This repository tests that question instead of assuming the answer. Validated on kind; the operator reported the first live AKS remediation session as `PASS` on 7 December 2026 ([session report](eval/2026-12-07-remediation-aks/REPORT.md)). Detailed AKS traces are awaiting publication.
 
 **Target PoC:** Kubernetes self-healing, LLM initial repairs and human escalation. [Goal, scope and progress](docs/poc.md).
 
@@ -11,7 +11,7 @@
 - **What decided it:** rules recognized all 40 faults. Their four mistakes, and the cascade's five, were specific diagnoses on controls requiring abstention. All six H fallbacks were controls; this cohort provided no unresolved fault where the model could add coverage.
 - **Practical takeaway:** establish a strong rules baseline before adding a model. Deterministic checks improved the model's results, but neither rules nor the guarded cascade met the study's control-safety requirement. Not production-ready.
 
-The diagnostic CLI remains read-only. A separate [bounded remediation module](docs/remediation.md) implements one permitted repair and human escalation in a disposable kind lab. [Scripted integration](eval/2026-12-02-remediation-kind/REPORT.md) and [the first live Azure trial](eval/2026-12-07-remediation-azure/REPORT.md) passed on real kind: the model selected one policy-approved repair restoring business value 42 and one escalation with zero write attempts (6 model requests). A separate [isolated AKS lab adapter](docs/aks-remediation-lab.md) is prepared and tested offline; live AKS validation is still pending.
+The diagnostic CLI remains read-only. A separate [bounded remediation module](docs/remediation.md) implements one permitted repair and human escalation in a disposable kind lab. [Scripted integration](eval/2026-12-02-remediation-kind/REPORT.md) and [the first live Azure trial](eval/2026-12-07-remediation-azure/REPORT.md) passed on real kind: the model selected one policy-approved repair restoring business value 42 and one escalation with zero write attempts (6 model requests). The separate [isolated AKS lab adapter](docs/aks-remediation-lab.md) has now completed an [operator-reported live AKS session](eval/2026-12-07-remediation-aks/REPORT.md): native recovery, one permitted repair, model-chosen escalation, six GPT-4.1 requests and `VERIFIED_DELETED` cleanup. The report distinguishes the supplied terminal summary from detailed traces that have not yet been reviewed or published.
 
 ## Final finding: strong rules covered the faults; controls remained unsafe
 
@@ -104,7 +104,7 @@ The fixtures under `data/dev` and `data/dev-phase2-synthetic` are synthetic regr
 - CI runs CodeQL (Python, Go), Trivy dependency and secret scanning, RBAC contract tests and allowed/denied checks in kind ([security](docs/security.md)).
 - Review logs before sending them to a provider: pattern-based redaction is incomplete and prompt-injection resistance has not been established.
 - The model adapter has no automatic retries; request pacing is configurable.
-- Pending: Entra authentication for the model, temporally aware evidence, built-image scanning and live AKS validation. A green pipeline does not mean production readiness.
+- Pending: Entra authentication for the model, temporally aware evidence, built-image scanning and broader AKS validation beyond the single designed lab session. A green pipeline does not mean production readiness.
 
 ## Further reading
 

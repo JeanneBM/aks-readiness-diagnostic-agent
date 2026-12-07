@@ -1,14 +1,18 @@
-# Isolated AKS lab: prepared adapter, live validation pending
+# Isolated AKS lab: first operator-reported live pass
 
 The [first Azure-model trial on kind](../eval/2026-12-07-remediation-azure/REPORT.md)
-passed. This adapter prepares the same single-repair path for an existing,
-dedicated AKS lab. **No live AKS run has been performed.** It does not create an
+passed. This adapter provides the same single-repair path for an existing,
+dedicated AKS lab. The [first operator-reported AKS session](../eval/2026-12-07-remediation-aks/REPORT.md)
+passed on 7 December 2026; detailed trace review/publication remains open.
+The adapter itself does not create an
 Azure cluster, grant Azure permissions, upload credentials, or run on a schedule.
 The original kind CLI and its fixed-context restrictions remain unchanged.
 
 For a new temporary cluster, the optional [single-session bootstrap](aks-session.md)
 prepares a retail estimate, provisions its own lab, runs all three scenarios and
-checks cleanup. It is plan-only by default and has not been validated on live AKS.
+checks cleanup. It is plan-only by default. The operator reported `PASS` and
+`VERIFIED_DELETED` for its first successful live AKS session; see the linked
+report for evidence provenance and limits.
 
 ## Connection and permission boundary
 
